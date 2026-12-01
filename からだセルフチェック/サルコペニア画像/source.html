@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サルコペニア セルフチェック</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Four phone-sized images (480 CSS px wide, rendered at 2.25x = 1080 px) */
+:root{--ink:#14171f;--muted:#525a6b;--line:#d5d9e4;--panel:#f1f3fa;--main:#2340c8;--pen:#d93025;--soft:#dfe5fb}
+*{box-sizing:border-box}
+body{margin:0;background:#cfd5e6;padding:20px}
+.slide{width:480px;background:#fff;color:var(--ink);font:16px/1.7 "BIZ UDPGothic","IPAPGothic",sans-serif;margin:0 0 24px;overflow:hidden}
+.num{font-family:"Barlow Semi Condensed","BIZ UDPGothic",sans-serif}
+.hd{background:var(--main);color:#fff;padding:24px 24px 22px}
+.pg{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:#dfe5ff;margin-bottom:8px}
+.step{display:inline-block;background:#fff;color:var(--main);border-radius:6px;padding:2px 10px;font-size:15px;font-weight:700;margin-bottom:8px}
+h1{margin:0;font-size:29px;line-height:1.3;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:15px;line-height:1.65;color:#e9edff}
+.bd{padding:20px 20px 8px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px}
+.card h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:21px;line-height:1.3}
+.no{flex:none;width:32px;height:32px;border-radius:8px;background:var(--main);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.pic{width:84px;height:100px;color:var(--main)}
+ol{margin:0;padding-left:1.3em}
+ol li{margin:2px 0}
+.jd{margin-top:12px;border:2px solid var(--pen);border-radius:10px;padding:10px 12px;line-height:1.6}
+.jd .t{display:block;font-size:14px;font-weight:700;color:var(--pen);margin-bottom:2px}
+.jd strong{font-size:19px}
+.note{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.ft{padding:4px 20px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.rings svg{width:100%;height:86px}
+.rings b{display:block;font-size:15px;line-height:1.35}
+.chip{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700}
+.c-lo{background:var(--soft);color:var(--main)}
+.c-md{border:1.5px solid var(--pen);color:var(--pen)}
+.c-hi{background:var(--pen);color:#fff}
+/* flow */
+.flow{display:grid;gap:0}
+.fs{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding-bottom:22px}
+.fs:not(:last-child)::before{content:"";position:absolute;left:25px;top:58px;bottom:4px;width:2px;background:var(--main)}
+.fs:not(:last-child)::after{content:"";position:absolute;left:19px;bottom:0;border:7px solid transparent;border-top:9px solid var(--main)}
+.fn{width:52px;height:56px;border-radius:12px;background:var(--main);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1;text-align:center;padding-top:2px}
+.fn span{font-size:24px;display:block;margin-top:3px}
+.fb h3{margin:4px 0 6px;font-size:19px;line-height:1.35}
+.fb ul{margin:0;padding-left:1.1em}
+.fb li{margin:2px 0}
+.go{margin:8px 0 0;padding:6px 10px;background:var(--panel);border-radius:8px;font-weight:700;font-size:15px}
+.go.red{background:#fde9e7;color:#b3261e}
+.todo{background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.todo h2{margin:0 0 6px;font-size:18px}
+.todo ul{margin:0;padding-left:1.1em}
+/* SARC-F */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.legend div{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;line-height:1.4;text-align:center}
+.legend b{display:block;font-size:20px;color:var(--main)}
+.qs{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.qs li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;background:var(--panel);border-radius:10px}
+.qs .k{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--main);color:var(--main);display:grid;place-items:center;font-weight:700;font-size:16px}
+.qs p{margin:0;font-weight:700;line-height:1.5}
+.qs small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:2px}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.score div{border-radius:10px;padding:10px 12px;text-align:center;line-height:1.4}
+.score .ok{background:var(--soft);color:var(--main)}
+.score .ng{background:var(--pen);color:#fff}
+.score strong{display:block;font-size:22px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 10px;text-align:center}
+.tbl th{background:var(--panel)}
+.tbl td.r{color:var(--pen);font-weight:700;font-size:18px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ring" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M14 40V110M14 74H46M44 74V110M6 112H94"/></g><circle cx="57" cy="34" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 72L50 45"/><path d="M30 72H64V106H78"/><path d="M50 47L60 84"/></g><ellipse cx="64" cy="86" rx="11" ry="4.5" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M14 40V110M14 74H46M44 74V110M6 112H94"/></g><circle cx="57" cy="34" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 72L50 45"/><path d="M30 72H64V106H78"/><path d="M50 47L58 82"/></g><g fill="none" stroke="#d93025" stroke-width="4" stroke-linecap="round"><ellipse cx="64" cy="88" rx="11" ry="4.5"/><path d="M75 88L90 96"/></g><rect x="86" y="92" width="10" height="10" rx="2" fill="#d93025"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M14 112H86"/></g><circle cx="42" cy="16" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M42 29V68"/><path d="M42 68L35 110M42 68L49 110"/><path d="M42 35L32 60M42 35L58 60"/></g><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M50 64H76L73 92H53Z"/><path d="M56 64C56 54 70 54 70 64"/></g></symbol>
+    <symbol id="i-grip" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M14 112H86"/></g><circle cx="44" cy="16" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M44 29V68"/><path d="M44 68L37 110M44 68L51 110"/><path d="M44 35L33 62M44 35L59 60"/></g><g fill="none" stroke="currentColor" stroke-width="4"><rect x="56" y="56" width="20" height="30" rx="4"/><circle cx="66" cy="66" r="5"/></g></symbol>
+    <symbol id="i-chair" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round"><path d="M20 38V110M20 76H56M54 76V110M10 112H96"/></g><circle cx="37" cy="27" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M35 40L33 72L62 74L63 110"/><path d="M35 47L50 55M50 47L35 57"/><path d="M86 86V34M78 44L86 34L94 44M78 76L86 86L94 76"/></g></symbol>
+    <symbol id="i-walk" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="4" opacity=".45" stroke-linecap="round" stroke-dasharray="6 7"><path d="M8 112H92"/></g><circle cx="55" cy="15" r="9" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M53 28L48 64"/><path d="M48 64L61 86L67 110M48 64L39 88L27 106"/><path d="M52 34L38 54M52 34L63 52L71 58"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- 1 / 4 : overview -->
+<section class="slide" id="img1">
+  <div class="hd">
+    <div class="pg"><span>サルコペニア セルフチェック</span><span class="num">1 / 4</span></div>
+    <h1>3つのステップで<br>確かめる</h1>
+    <p class="sub">サルコペニアは、年をとるにつれて筋肉の量と力が落ちていく状態です。アジアの診断基準（AWGS 2019）にそって確かめます。</p>
+  </div>
+  <div class="bd">
+    <div class="flow">
+      <div class="fs"><div class="fn">STEP<span>1</span></div><div class="fb">
+        <h3>家でできるふるい分け</h3>
+        <ul><li>指輪っかテスト</li><li>ふくらはぎの太さ：男性34cm・女性33cm未満</li><li>SARC-F（5つの質問）：合計4点以上</li></ul>
+        <p class="go">どれか1つでも当てはまれば → STEP 2へ</p>
+      </div></div>
+      <div class="fs"><div class="fn">STEP<span>2</span></div><div class="fb">
+        <h3>筋力と動作のテスト</h3>
+        <ul><li>握力：男性28kg・女性18kg未満</li><li>椅子立ち上がり5回：12秒以上</li></ul>
+        <p class="go red">どちらかに当てはまれば「サルコペニアの可能性あり」→ 病院へ</p>
+      </div></div>
+      <div class="fs"><div class="fn">STEP<span>3</span></div><div class="fb">
+        <h3>病院で確定診断</h3>
+        <ul><li>専用の機器（DXA・医療用の体組成計）で手足の筋肉量を測ります</li><li>筋肉量が少なく、さらに筋力か動作が落ちている → サルコペニア</li><li>3つすべてが落ちている → 重症のサルコペニア</li></ul>
+      </div></div>
+    </div>
+    <div class="todo">
+      <h2>当てはまったら</h2>
+      <ul>
+        <li>相談先：かかりつけ医、老年内科、整形外科</li>
+        <li>筋力トレーニングを週2回以上（WHOのすすめ）</li>
+        <li>毎食、肉・魚・卵・大豆・乳製品でたんぱく質を</li>
+      </ul>
+    </div>
+  </div>
+  <p class="ft">出典：AWGS 2019（Chenら J Am Med Dir Assoc 2020）ほか。このチェックは目安で、医学的な診断ではありません。</p>
+</section>
+
+<!-- 2 / 4 : finger ring + calf -->
+<section class="slide" id="img2">
+  <div class="hd">
+    <div class="pg"><span>サルコペニア セルフチェック</span><span class="num">2 / 4</span></div>
+    <span class="step">STEP 1　家でできるふるい分け</span>
+    <h1>ふくらはぎで<br>筋肉の量をみる</h1>
+    <p class="sub">ふくらはぎの太さは、全身の筋肉量の目安です。</p>
+  </div>
+  <div class="bd">
+    <div class="card">
+      <h2><span class="no num">1</span>指輪っかテスト</h2>
+      <div class="row">
+        <svg class="pic" viewBox="0 0 100 120" aria-hidden="true"><use href="#i-ring"/></svg>
+        <ol><li>椅子に座り、ひざを直角に曲げて足の裏を床につけます。</li><li>両手の親指と人差し指で輪をつくります。</li><li>利き足でないほうのふくらはぎの、いちばん太い所を、力を入れずにそっと囲みます。</li></ol>
+      </div>
+      <div class="rings">
+        <div><svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="60" cy="50" r="36" fill="#dfe5fb"/><path d="M76 17.6A36 36 0 1 1 44 17.6" fill="none" stroke="#2340c8" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="50" r="5" fill="#2340c8" opacity=".35"/></svg><b>囲めない</b><span class="chip c-lo">リスク 低い</span></div>
+        <div><svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="60" cy="50" r="29" fill="#dfe5fb"/><circle cx="60" cy="50" r="29" fill="none" stroke="#2340c8" stroke-width="7"/><circle cx="60" cy="50" r="5" fill="#2340c8" opacity=".35"/></svg><b>ちょうど囲める</b><span class="chip c-md">リスク やや高い</span></div>
+        <div><svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="60" cy="50" r="19" fill="#dfe5fb"/><circle cx="60" cy="50" r="34" fill="none" stroke="#2340c8" stroke-width="7"/><circle cx="60" cy="50" r="5" fill="#2340c8" opacity=".35"/></svg><b>すき間ができる</b><span class="chip c-hi">リスク 高い</span></div>
+      </div>
+      <p class="note">図は、ふくらはぎ（水色）を指の輪（青線）で囲んだところを上から見たものです。</p>
+    </div>
+    <div class="card">
+      <h2><span class="no num">2</span>ふくらはぎの太さを測る</h2>
+      <div class="row">
+        <svg class="pic" viewBox="0 0 100 120" aria-hidden="true"><use href="#i-tape"/></svg>
+        <ol><li>椅子に座り、ひざを直角に曲げて足の裏を床につけます。</li><li>ふくらはぎのいちばん太い所に、メジャーを床と平行に1周巻いて測ります。</li></ol>
+      </div>
+      <div class="jd"><span class="t">注意のサイン</span>男性 <strong class="num">34cm</strong>未満　／　女性 <strong class="num">33cm</strong>未満</div>
+      <p class="note">太っている人やむくみがある人は、ふくらはぎが太く出るため、大まかな目安です。</p>
+    </div>
+  </div>
+  <p class="ft">出典：指輪っかテスト（東京大学 飯島勝矢らの研究、Tanakaら Geriatr Gerontol Int 2018）、AWGS 2019</p>
+</section>
+
+<!-- 3 / 4 : SARC-F -->
+<section class="slide" id="img3">
+  <div class="hd">
+    <div class="pg"><span>サルコペニア セルフチェック</span><span class="num">3 / 4</span></div>
+    <span class="step">STEP 1　家でできるふるい分け</span>
+    <h1>5つの質問<br>SARC-F</h1>
+    <p class="sub">世界で使われている質問票です。それぞれ0〜2点で答えて、合計します。</p>
+  </div>
+  <div class="bd">
+    <p style="margin:0 0 8px;font-weight:700">質問1〜4の答え方</p>
+    <div class="legend">
+      <div><b class="num">0点</b>まったく<br>難しくない</div>
+      <div><b class="num">1点</b>いくらか<br>難しい</div>
+      <div><b class="num">2点</b>とても難しい<br>・できない</div>
+    </div>
+    <ol class="qs">
+      <li><span class="k num">1</span><p>4.5kgくらいの物（2Lのペットボトル2本ほど）を持ち上げて運ぶのは？<small>筋力</small></p></li>
+      <li><span class="k num">2</span><p>部屋の中を歩いて移動するのは？<small>歩行（杖などが必要・歩けない＝2点）</small></p></li>
+      <li><span class="k num">3</span><p>椅子やベッドから立ち上がるのは？<small>立ち上がり（助けが必要＝2点）</small></p></li>
+      <li><span class="k num">4</span><p>階段を10段上るのは？<small>階段</small></p></li>
+      <li><span class="k num">5</span><p>この1年間に転んだ回数は？<small>なし＝0点　1〜3回＝1点　4回以上＝2点</small></p></li>
+    </ol>
+    <div class="score">
+      <div class="ok">合計 0〜3点<strong>今のところ心配なし</strong></div>
+      <div class="ng">合計 4点以上<strong>サルコペニアの疑い</strong></div>
+    </div>
+    <p class="note">4点以上なら、STEP 2 の筋力と動作のテストへ進みましょう。</p>
+  </div>
+  <p class="ft">出典：SARC-F（Malmstrom &amp; Morley 2013）。欧州（EWGSOP2）とアジア（AWGS 2019）の基準が最初のチェックにすすめています。</p>
+</section>
+
+<!-- 4 / 4 : grip + chair stand -->
+<section class="slide" id="img4">
+  <div class="hd">
+    <div class="pg"><span>サルコペニア セルフチェック</span><span class="num">4 / 4</span></div>
+    <span class="step">STEP 2　筋力と動作のテスト</span>
+    <h1>力と動きを<br>測る</h1>
+    <p class="sub">どちらかに当てはまれば「サルコペニアの可能性あり」です。医療機関に相談しましょう。</p>
+  </div>
+  <div class="bd">
+    <div class="card">
+      <h2><span class="no num">1</span>握力</h2>
+      <div class="row">
+        <svg class="pic" viewBox="0 0 100 120" aria-hidden="true"><use href="#i-grip"/></svg>
+        <ol><li>立って腕を自然に下ろし、握力計を力いっぱい握ります。</li><li>左右とも2回ずつ測り、いちばん良い記録を使います。</li></ol>
+      </div>
+      <table class="tbl"><tr><th></th><th>男性</th><th>女性</th></tr><tr><th>低下の基準</th><td class="r num">28kg未満</td><td class="r num">18kg未満</td></tr></table>
+      <p class="note">握力計は、自治体の体力測定会やスポーツジムでも使えます。</p>
+    </div>
+    <div class="card">
+      <h2><span class="no num">2</span>椅子立ち上がり5回</h2>
+      <div class="row">
+        <svg class="pic" viewBox="0 0 100 120" aria-hidden="true"><use href="#i-chair"/></svg>
+        <ol><li>ひじかけのない椅子に座り、腕を胸の前で組みます。</li><li>できるだけ速く「立つ→座る」を5回くり返し、5回目に立ち上がるまでの時間を測ります。</li></ol>
+      </div>
+      <div class="jd"><span class="t">低下の基準</span><strong class="num">12秒以上</strong>かかる</div>
+    </div>
+    <div class="card" style="border-style:dashed">
+      <h2><span class="no num" style="background:#525a6b">＋</span>参考：歩く速さ</h2>
+      <div class="row">
+        <svg class="pic" viewBox="0 0 100 120" aria-hidden="true"><use href="#i-walk"/></svg>
+        <div><p style="margin:0">ふだんの速さで6mを歩き、<b>6秒以上</b>かかる（秒速1.0m未満）と低下の目安です。横断歩道を青信号のうちに渡りきれないのもサインです。</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="ft">出典：AWGS 2019（握力・椅子立ち上がり5回・6m歩行の基準）。テストは安全な場所で、痛みが出たら中止してください。</p>
+</section>
+
+</body>
+</html>
