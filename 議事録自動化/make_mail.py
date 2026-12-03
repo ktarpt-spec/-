@@ -53,8 +53,21 @@ def main():
     pv += ["", "## やること"]
     pv += [f"- {plain(a['what'])}（{a.get('who', '未定')}／{a.get('due', '未定')}）" for a in data["actions"]]
     for i, a in enumerate(data["agendas"], 1):
-        pv += ["", f"## 議題{i} {plain(a['title'])}"]
+        pv += ["", f"## 議題{i} {plain(a['title'])}", "", "★ 要約"]
         pv += [f"- {plain(s)}" for s in a["summary"]]
+        if a.get("background"):
+            pv += ["", "● 背景・現状"] + [f"- {plain(s)}" for s in a["background"]]
+        if a.get("discussion"):
+            pv += ["", "● 議論のポイント"]
+            pv += [f"- 【{d[0]}】{plain(d[1])}" if isinstance(d, list) else f"- {plain(d)}" for d in a["discussion"]]
+        c = a.get("conclusion", {})
+        if c.get("done") or c.get("hold"):
+            pv += ["", "● 結論"] + [f"- ✅ {plain(s)}" for s in c.get("done", [])] + [f"- △ {plain(s)}" for s in c.get("hold", [])]
+        pv += ["", f"● 責任者：{'、'.join(plain(x) for x in as_list(a.get('owner', '未定')))}",
+               f"⏰ 期限：{'、'.join(plain(x) for x in as_list(a.get('due', '未定')))}"]
+        pv += ["➡ 次の一手："] + [f"- □ {plain(s)}" for s in as_list(a.get("next", ["未定"]))]
+        pv += ["⚠ リスク："] + [f"- {plain(s)}" for s in as_list(a.get("risks", ["特になし"]))]
+        pv += ["❓ 未決："] + [f"- {plain(s)}" for s in as_list(a.get("open", ["特になし"]))]
     pv += ["", "## 送り先"]
     pv += [f"- {n}（{m}）" for n, m in rcpt] or ["- （宛先表にない種類のため送りません）"]
     open(os.path.join(out, "preview.md"), "w", encoding="utf-8").write("\n".join(pv) + "\n")
@@ -66,10 +79,22 @@ def main():
         f"<td style='border:1px solid #c9d3e3;padding:6px'>{t(plain(a.get('who', '未定')))}</td>"
         f"<td style='border:1px solid #c9d3e3;padding:6px'>{t(plain(a.get('due', '未定')))}</td></tr>"
         for a in data["actions"])
-    agendas = "".join(
-        f"<h3 style='color:#1a3d6d;margin:16px 0 4px'>議題{i}　{t(plain(a['title']))}</h3>"
-        + "".join(f"<p style='margin:0'>▶ {t(plain(s))}</p>" for s in a["summary"])
-        for i, a in enumerate(data["agendas"], 1))
+    def li(items):
+        return "<ul style='margin:2px 0'>" + "".join(f"<li>{t(plain(x))}</li>" for x in items) + "</ul>"
+    def disc(items):
+        return li([f"【{d[0]}】{d[1]}" if isinstance(d, list) else d for d in items])
+    agendas = ""
+    for i, a in enumerate(data["agendas"], 1):
+        c = a.get("conclusion", {})
+        agendas += (f"<h3 style='color:#fff;background:#1a3d6d;padding:4px;margin:18px 0 4px'>議題{i}　{t(plain(a['title']))}</h3>"
+            + "<div style='background:#fff6d6;padding:6px'><b>★ 要約</b>" + li(a["summary"]) + "</div>"
+            + (f"<p style='margin:6px 0 0'><b>● 背景・現状</b></p>{li(a['background'])}" if a.get("background") else "")
+            + (f"<p style='margin:6px 0 0'><b>● 議論のポイント</b></p>{disc(a['discussion'])}" if a.get("discussion") else "")
+            + (f"<p style='margin:6px 0 0'><b>● 結論</b></p>{li(['✅ ' + x for x in c.get('done', [])] + ['△ ' + x for x in c.get('hold', [])])}" if (c.get('done') or c.get('hold')) else "")
+            + f"<p style='margin:6px 0 0'><b>● 責任者：</b>{t(plain('、'.join(as_list(a.get('owner', '未定')))))}　<b>⏰ 期限：</b>{t(plain('、'.join(as_list(a.get('due', '未定')))))}</p>"
+            + f"<p style='margin:6px 0 0'><b>➡ 次の一手</b></p>{li(as_list(a.get('next', ['未定'])))}"
+            + f"<p style='margin:6px 0 0'><b>⚠ リスク</b></p>{li(as_list(a.get('risks', ['特になし'])))}"
+            + f"<p style='margin:6px 0 0'><b>❓ 未決</b></p>{li(as_list(a.get('open', ['特になし'])))}")
     body = f"""<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;line-height:1.6">
 <p>お疲れさまです。{t(data['date'])}の{t(kind)}の議事録をお送りします。<br>詳しい内容は添付の議事録（HTMLファイル）をご覧ください。</p>
 <table style="border-collapse:collapse;width:100%;margin:8px 0">
