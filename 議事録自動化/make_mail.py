@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""議事録データ（JSON）から、配布前の確認用プレビューと配布メールを作る。
+
+使い方:
+    python3 make_mail.py data/xxx.json 会議の種類 出力フォルダ
+
+出力フォルダに作るもの:
+    preview.md   … 確認ポップアップに出す内容（要点・やること・議題ごとの要約・宛先）
+    mail.html    … メール本文（HTML）
+    mail.txt     … メール本文（テキスト版）
+    to.txt       … 宛先メールアドレス（1行に1つ）。宛先表にない種類なら空
+宛先は 宛先表.md から読む。
+"""
+import html
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def plain(s):
+    return re.sub(r"\*\*(.+?)\*\*", r"\1", str(s))
+
+
+def as_list(v):
+    return v if isinstance(v, list) else [v]
+
+
+def load_recipients(kind):
+    text = open(os.path.join(HERE, "宛先表.md"), encoding="utf-8").read()
+    addr = dict(re.findall(r"^\| (\S+) \| (\S+@\S+?)(?:（.*)? \|$", text, re.M))
+    for k, people in re.findall(r"^\| ([^|]+?ミーティング) \| ([^|（]+)", text, re.M):
+        if k.strip() == kind:
+            names = [n.strip() for n in people.split("、") if n.strip()]
+            return [(n, addr[n]) for n in names if n in addr]
+    return []
+
+
+def main():
+    data = json.load(open(sys.argv[1], encoding="utf-8"))
+    kind, out = sys.argv[2], sys.argv[3]
+    os.makedirs(out, exist_ok=True)
+    rcpt = load_recipients(kind)
+    title = f"【{kind}】{data['title']}"
+    people = "、".join(plain(p) for p in data["participants"])
+
+    # --- プレビュー（確認ポップアップ用） ---
+    pv = [f"# {title}", "", f"日付：{data['date']}", f"参加者：{people}", "",
+          "## 今日のポイント"]
+    pv += [f"{i}. {plain(p)}" for i, p in enumerate(data["points"], 1)]
+    pv += ["", "## やること"]
+    pv += [f"- {plain(a['what'])}（{a.get('who', '未定')}／{a.get('due', '未定')}）" for a in data["actions"]]
+    for i, a in enumerate(data["agendas"], 1):
+        pv += ["", f"## 議題{i} {plain(a['title'])}"]
+        pv += [f"- {plain(s)}" for s in a["summary"]]
+    pv += ["", "## 送り先"]
+    pv += [f"- {n}（{m}）" for n, m in rcpt] or ["- （宛先表にない種類のため送りません）"]
+    open(os.path.join(out, "preview.md"), "w", encoding="utf-8").write("\n".join(pv) + "\n")
+
+    # --- メール本文 ---
+    t = html.escape
+    rows = "".join(
+        f"<tr><td style='border:1px solid #c9d3e3;padding:6px'>{t(plain(a['what']))}</td>"
+        f"<td style='border:1px solid #c9d3e3;padding:6px'>{t(plain(a.get('who', '未定')))}</td>"
+        f"<td style='border:1px solid #c9d3e3;padding:6px'>{t(plain(a.get('due', '未定')))}</td></tr>"
+        for a in data["actions"])
+    agendas = "".join(
+        f"<h3 style='color:#1a3d6d;margin:16px 0 4px'>議題{i}　{t(plain(a['title']))}</h3>"
+        + "".join(f"<p style='margin:0'>▶ {t(plain(s))}</p>" for s in a["summary"])
+        for i, a in enumerate(data["agendas"], 1))
+    body = f"""<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;line-height:1.6">
+<p>お疲れさまです。{t(data['date'])}の{t(kind)}の議事録をお送りします。<br>詳しい内容は添付の議事録（HTMLファイル）をご覧ください。</p>
+<table style="border-collapse:collapse;width:100%;margin:8px 0">
+<tr><td style="background:#1a3d6d;color:#fff;padding:6px;width:18%"><b>会議</b></td><td style="background:#e8eef7;padding:6px"><b>{t(title)}</b></td></tr>
+<tr><td style="background:#1a3d6d;color:#fff;padding:6px"><b>日付</b></td><td style="background:#e8eef7;padding:6px">{t(data['date'])}</td></tr>
+<tr><td style="background:#1a3d6d;color:#fff;padding:6px"><b>参加者</b></td><td style="background:#e8eef7;padding:6px">{t(people)}</td></tr>
+</table>
+<h3 style="color:#1a3d6d;margin:16px 0 4px">■ 今日のポイント</h3>
+<div style="background:#fff6d6;padding:8px">{''.join(f'<p style="margin:0">{i}. {t(plain(p))}</p>' for i, p in enumerate(data['points'], 1))}</div>
+<h3 style="color:#1a3d6d;margin:16px 0 4px">✅ やること</h3>
+<table style="border-collapse:collapse;width:100%"><tr style="background:#1a3d6d;color:#fff"><td style="padding:6px">やること</td><td style="padding:6px">だれが</td><td style="padding:6px">いつまで</td></tr>{rows}</table>
+{agendas}
+<p style="font-size:12px;color:#888;margin-top:16px">※Plaudの録音からClaudeが作成し、確認のうえお送りしています。推定の項目には「（推定）」と書いています。</p>
+</div>"""
+    open(os.path.join(out, "mail.html"), "w", encoding="utf-8").write(body)
+    txt = [f"お疲れさまです。{data['date']}の{kind}の議事録をお送りします。", "", f"会議：{title}",
+           f"日付：{data['date']}", f"参加者：{people}", "", "■ 今日のポイント"]
+    txt += [f"{i}. {plain(p)}" for i, p in enumerate(data["points"], 1)]
+    txt += ["", "■ やること"]
+    txt += [f"・{plain(a['what'])}（{a.get('who', '未定')}／{a.get('due', '未定')}）" for a in data["actions"]]
+    txt += ["", "詳しい内容は添付の議事録をご覧ください。"]
+    open(os.path.join(out, "mail.txt"), "w", encoding="utf-8").write("\n".join(txt) + "\n")
+    open(os.path.join(out, "to.txt"), "w", encoding="utf-8").write("".join(m + "\n" for _, m in rcpt))
+
+
+if __name__ == "__main__":
+    main()
