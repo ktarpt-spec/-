@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>満足度調査 改訂案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Schibsted+Grotesk:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision document for the clinic's managers, calm and exact
+   IDEA a clinical questionnaire sheet (問診票) laid on a pain-scale ruler: every question is a cell you can count
+   PICTURE unit chart: each of the 37 current questions vs the 31 revised ones as one cell, coloured by what it measures
+   COLOUR white ground, near-black ink, emerald for outcomes (what should grow), pale pink block for the problem, grey for checklist items
+   TYPE BIZ UDPGothic (universal-design Japanese) for everything, Schibsted Grotesk for figures
+   LAYOUT title and conclusion across the top, unit chart full width beneath, four key figures; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#121615,#edf2ef);--mut:light-dark(#555d59,#a6b0ab);--line:light-dark(#e2e6e4,#27302c);--soft:light-dark(#f4f7f5,#161d1a);--em:light-dark(#00754f,#3ad69a);--emf:#00a86b;--pink:light-dark(#ffd6e0,#46222d);--pinkink:light-dark(#8c1238,#ffb7c9);--c-out:#00a86b;--c-q:light-dark(#86d9b4,#1d7a55);--c-s:light-dark(#f4a0b9,#b44a6b);--c-c:light-dark(#b8bfbb,#5c6460);--c-attr:light-dark(#e6eae8,#2b3430);--c-nps:light-dark(#121615,#edf2ef)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{word-break:auto-phrase}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.35;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:17px;max-width:68ch}
+.meta{color:var(--mut);font-size:14px;margin-top:6px}
+.num{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{border-bottom:1px solid var(--line)}
+.units{margin-top:26px;display:grid;gap:18px}
+.urow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
+.ulab{font-weight:700;line-height:1.3;padding-top:2px}
+.ulab .num{display:block;font-size:30px}
+.groups{display:flex;flex-wrap:wrap;gap:14px 18px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;max-width:260px}
+.cell{width:24px;height:24px;border-radius:4px;background:var(--c-attr)}
+.cell.free{background:transparent;border:2px dashed var(--mut)}
+.glab{font-size:13px;color:var(--mut);line-height:1.3;white-space:nowrap}
+.glab b{color:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.fig1{padding:14px 16px 4px 0}
+.fig1 .num{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.fig1 .arr{color:var(--mut);font-size:20px;margin:0 6px}
+.fig1 small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:4px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:12px 10px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--emf);outline:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px}
+.panel{background:var(--soft);border-radius:8px;padding:18px 20px}
+.pinkb{background:var(--pink);border-radius:8px;padding:18px 20px}
+.pinkb strong{color:var(--pinkink)}
+ul.ok{margin:0;padding-left:1.2em}
+ul.ok li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;white-space:nowrap}
+.t-del{background:var(--pink);color:var(--pinkink)}
+.t-mod{background:var(--c-attr);color:var(--ink)}
+.t-add{background:var(--emf);color:#fff}
+.t-keep{border:1px solid var(--mut);color:var(--mut)}
+.qsec{margin-top:26px}
+.qsec h3{display:flex;gap:10px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0}
+.qsec h3 span{font-weight:400;color:var(--mut);font-size:14px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.8fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .no{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:18px;color:var(--em)}
+.q .tt{font-weight:700;line-height:1.5}
+.q .ch{color:var(--mut);font-size:14px;line-height:1.5;margin-top:4px}
+.q .why{font-size:14px;line-height:1.5}
+.q .why .tag{margin-right:6px}
+.chart{position:relative;height:360px;margin:8px 0 6px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"BIZ UDPGothic",sans-serif}
+.note{font-size:14px;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:"Schibsted Grotesk",sans-serif;font-weight:800;display:grid;place-items:center;font-size:14px}
+pre{overflow-x:auto;background:var(--soft);border-radius:8px;padding:16px;font-size:13px;line-height:1.5;max-height:520px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--emf);outline-offset:2px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--em)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:36px minmax(0,1fr)}.q .why{grid-column:2}}
+@media(max-width:600px){.urow{grid-template-columns:minmax(0,1fr)}.ulab .num{display:inline;font-size:24px;margin-left:6px}.cell{width:20px;height:20px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>満足度調査を「治ったか」中心に作り直す</h1>
+<p class="lede">今の案（37問）は丁寧に作られています。ただ、設問の約半分が清掃・身だしなみ・挨拶の点検で、「改善率」を測る設問がありません。合否を決める基準値もないため、このままでは「日本一の基準に届いているか」を判定できません。改訂版は31問に絞り、治療の成果（QSCのQ）を軸にしました。回答が集まれば、合格ライン・日本一基準と自動で照合できます。</p>
+<p class="meta">整痛院ふっか ／ お客様満足度調査（2026年12月配布分）の改訂案 ／ 2026年12月7日作成</p>
+
+<div class="units" id="units" aria-label="現行案と改訂版の設問構成"></div>
+<div class="legend" id="legend"></div>
+
+<div class="figs">
+  <div class="fig1"><span class="num">18問</span><span class="arr">→</span><span class="num">3問</span><small>清掃・身だしなみ・挨拶の点検。細目はスタッフ用チェックリストへ</small></div>
+  <div class="fig1"><span class="num">3問</span><span class="arr">→</span><span class="num">10問</span><small>治療の成果と質。改善率・痛みの軽減・説明・引き継ぎ</small></div>
+  <div class="fig1"><span class="num">9問</span><span class="arr">→</span><span class="num">3問</span><small>自由記述。60〜80代の回答者が答え切れる量に</small></div>
+  <div class="fig1"><span class="num">0</span><span class="arr">→</span><span class="num">11指標</span><small>合格ラインと日本一基準を決め、集計時に自動で判定</small></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="目次">
+  <a href="#diag">現行案の診断</a><a href="#changes">削除・追加・修正</a><a href="#survey">改訂版の31問</a><a href="#kpi">基準値</a><a href="#ops">運用の仕方</a><a href="#script">フォームを自動作成</a>
+</nav>
+
+<section class="band" id="diag">
+<div class="wrap">
+<h2>現行案は土台は良いが、基準値の判定には使えない</h2>
+<div class="cols">
+  <div class="panel">
+    <h3 style="margin-top:0">そのまま残す良い点</h3>
+    <ul class="ok">
+      <li>NPSを最初に聞き、理由を必須にしている（ほかの設問の影響を受けない正しい順番）</li>
+      <li>匿名で、本音を書きやすい</li>
+      <li>「寄り添い」「相談しやすさ」「改善の見込み」は継続に直結する良い設問</li>
+      <li>12/4の会議で決めた性別・年代・通院期間・今も通っているかが入っている</li>
+      <li>総院長からのお礼メッセージ</li>
+    </ul>
+  </div>
+  <div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>直すべき点</th><th>なぜ困るか</th><th>対応</th></tr></thead>
+      <tbody id="issues"></tbody>
+    </table></div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band" id="changes" style="background:var(--soft)">
+<div class="wrap">
+<h2>何を削除し、何を追加するか</h2>
+<p>点検型の設問は「患者さんが評価するもの」から「スタッフ用チェックリストと覆面調査（ミステリーショッパー）で測るもの」に移します。空いた分で、実際の声で多い不満（料金、担当の引き継ぎ、運動指導のばらつき、通う負担）と、成果・継続を測ります。</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>区分</th><th>現行の設問</th><th>改訂後</th><th>理由</th></tr></thead>
+  <tbody id="chg"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="survey">
+<div class="wrap">
+<h2>改訂版アンケート：31問・約5〜6分</h2>
+<p>選択式が中心で、必須は28問です。複数の院に配る場合だけ「ご利用の院」が1問増えます。各設問の右側に、その設問で何を判断するかを書いています。</p>
+<div id="qs"></div>
+<p class="note" style="margin-top:14px">フォームの冒頭文：「私たちは『痛みでお困りの方が、最初に選ぶ場所』になることを目指しています」／所要時間約5分・匿名・回答期限12月14日（月）。送信後に総院長のお礼メッセージを表示します。</p>
+</div>
+</section>
+
+<section class="band" id="kpi" style="background:var(--soft)">
+<div class="wrap">
+<h2>基準値：合格ラインと日本一基準</h2>
+<p>これまでのNPSは−3〜−63でした。ただし回答が11〜52件と少なく、誤差が±21〜±53ptあるため、月ごとの上下は判断できません。基準値と照らし合わせるには、1回の調査で院ごとに100件以上の回答が必要です（誤差±14pt前後）。</p>
+<div class="chart" id="npsChart" role="img" aria-label="過去のNPSと95%誤差の範囲、合格ライン+20と日本一基準+40"></div>
+<p class="note">点＝NPS、縦線＝95%の誤差範囲。過去の調査は1〜10点（批判者1〜6、推奨者9〜10）で集計。2025年2月は全院、2026年は月次の回答。5・8・9月は回答なし。</p>
+
+<h3>判定に使う11の指標</h3>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>指標</th><th>定義</th><th>現状</th><th class="r">合格ライン</th><th class="r">日本一基準</th></tr></thead>
+  <tbody id="kpis"></tbody>
+</table></div>
+
+<div class="cols" style="margin-top:24px">
+  <div class="pinkb">
+    <p><strong>なぜ「最高評価の割合」で測るのか</strong></p>
+    <p style="margin:0">「そう思う」と答える人は、満足していても他院に移りうる層です。平均点は差を隠します。米国の病院評価（HCAHPS）も最高評価の割合で公表しています。日本一を名乗る基準は「とてもそう思う」が8割です。</p>
+  </div>
+  <div>
+    <p><strong>NPSの目安</strong>　国内の業界平均はほとんどがマイナスです（2025年の調査で銀行−39.4、ネット証券−20.9、旅行会社−7.5）。日本人は9〜10点をつけにくいため、プラスに乗れば国内上位、+40（推奨者が半数を超え、批判者が1割台）なら日本一を名乗れる水準と置きました。米国のリハビリ・医療では+40〜80台の報告もありますが、回答の癖が違うので直接は比べません。</p>
+    <p><strong>改善率の定義</strong>　「かなり良くなった」以上（PGIC、国際的に使われる7段階）と、痛みのNRSが30%以上下がった人の割合です。30%（約2点）の軽減は「かなり良くなった」と感じる境目とされています（Farrarら, 2001）。</p>
+    <p class="note" style="margin:0">基準値は社内目標です。12月の初回はベースラインとして取り、半年ごとに見直してください。</p>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ops">
+<div class="wrap">
+<h2>運用：匿名の調査と記名の中間問診を分ける</h2>
+<p>12/4の会議の未決事項「中間問診で満足度を本音で取れるか」への答えは「取れない」です。担当者の名前が出る記名の問診では満足度が高めに出ます。満足度・NPSは匿名の調査で、改善率の公式値は記名の中間問診（カルテのNRS）で取るのが確実です。</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>調査</th><th>頻度</th><th>記名</th><th>中身</th><th>何に使うか</th></tr></thead>
+  <tbody id="layers"></tbody>
+</table></div>
+
+<div class="cols" style="margin-top:24px">
+  <div>
+    <h3 style="margin-top:0">12月の配布ルール</h3>
+    <ul class="ok">
+      <li>対象：2026年に来院した方（新規は2回以上、既存は1回以上）。会議の決定どおり</li>
+      <li>LINEで一人ずつ送り、院内にもQRを掲示。スタッフの目の前では回答してもらわない</li>
+      <li>3日後に1回だけリマインド。回答率60%以上（約120件）を目標に</li>
+      <li>期限12/14（月）、集計12/22。途中でやめた方には既存の「離脱者用」フォームを別に送る</li>
+      <li>結果は「皆さまの声で変えたこと」としてLINE・院内で報告する。次回の回答率が上がり、料金プラン変更の説明にもなる</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin-top:0">集計で見る順番</h3>
+    <ul class="ok">
+      <li>基準値の判定表（◎日本一基準／○合格／×未達）</li>
+      <li>重要度×満足度：NPSとの関係が強いのに最高評価が少ない項目＝最優先の改善テーマ</li>
+      <li>点数に影響したこと：批判者に多い理由（例：料金なのか、成果なのか）</li>
+      <li>通院期間別：何ヶ月目で満足や改善が落ちるか（再契約の離脱が平均約3ヶ月の理由を探る）</li>
+    </ul>
+    <p class="note">※「満足度No.1」などを広告に出すには、比較対象・調査対象者・方法が適切な客観調査が必要です（消費者庁、2024年）。開業予定の整形外科は医療広告ガイドラインの対象で、「日本一」などの比較表現や治療効果の体験談は広告に使えません。この基準値は社内目標として使ってください。</p>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band" id="script" style="background:var(--soft)">
+<div class="wrap">
+<h2>Googleフォームを自動で作り、自動で判定する</h2>
+<p>下のスクリプトを1回実行すると、改訂版の31問が入った新しいフォームと回答用スプレッドシートができます。今のフォームは変更しません。回答が集まったら <code>summarize</code> を実行すると、「KPIサマリー」シートに判定表・重要度×満足度・理由の内訳・通院期間別（複数院なら院別も）が出ます。</p>
+<ol class="steps">
+  <li>script.google.com を開き「新しいプロジェクト」を作る</li>
+  <li>下の「コピー」で全文をコピーして貼り付け、保存する</li>
+  <li>必要なら冒頭の CONFIG（タイトル・期限・院名）を書き換える</li>
+  <li>関数 <code>createSurvey</code> を選んで実行（初回だけGoogleの許可画面が出ます）。ログにURLが出ます</li>
+  <li>フォームを開いて文面を確認し、右上の「公開」から配布する</li>
+  <li>締め切り後に <code>summarize</code> を実行して判定表を見る</li>
+</ol>
+<p style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button id="copy" type="button">スクリプトをコピー</button><span id="copied" class="note" aria-live="polite"></span></p>
+<details><summary>スクリプト全文を見る（create_survey.gs）</summary>
+<pre><code id="code">/**
+ * 整痛院ふっか お客様満足度調査（改訂版）
+ * Googleフォームの自動作成 ＋ 基準値（合格ライン／日本一基準）との自動照合
+ *
+ * ■ 使い方
+ *   1. https://script.google.com/ を開き「新しいプロジェクト」を作成
+ *   2. このファイルの中身をすべて貼り付けて保存
+ *   3. 下の CONFIG（期限・院名など）を必要に応じて書き換える
+ *   4. 関数「createSurvey」を選んで実行（初回のみGoogleの権限確認あり）
+ *      → 新しいフォームと回答用スプレッドシートが作られ、URLがログに出ます
+ *   5. フォームを開いて内容を確認し、右上の「公開」から配布
+ *   6. 回答が集まったら関数「summarize」を実行
+ *      → 回答スプレッドシートに「KPIサマリー」シートができ、
+ *        各指標が「日本一基準／合格／未達」で判定されます
+ *
+ * ※ 既存のフォームは一切変更しません（新しいフォームを作ります）。
+ */
+
+// ===================== 設定 =====================
+const CONFIG = {
+  title: 'お客様満足度調査（2026年12月）',
+  brand: '整痛院ふっか',
+  deadline: '12月14日（月）',
+  // 複数院に配布する場合は院名を入れる（例: ['銀座院', '大森院']）。
+  // 空のままなら「ご利用の院」の設問は作りません。
+  clinics: [],
+  signature: '総院長 松田圭太',
+};
+
+// ===================== 基準値 =====================
+// pass = 合格ライン、top = 日本一基準（社内目標）。初回はベースライン取得とし、半年ごとに見直す。
+const TARGETS = {
+  nps:      { pass: 20, top: 40, unit: 'pt' },
+  pgic:     { pass: 60, top: 80, unit: '%' },
+  nrs30:    { pass: 70, top: 85, unit: '%' },
+  nrs50:    { pass: 50, top: 70, unit: '%' },
+  life:     { pass: 60, top: 80, unit: '%' },
+  selfcare: { pass: 60, top: 80, unit: '%' },
+  topbox:   { pass: 60, top: 80, unit: '%' },
+  csat:     { pass: 50, top: 70, unit: '%' },
+  value:    { pass: 70, top: 85, unit: '%' },
+  retain:   { pass: 50, top: 70, unit: '%' },
+};
+const MIN_N = 100; // これ未満は誤差が大きい参考値
+
+// ===================== 設問 =====================
+const AGREE5 = ['とてもそう思う', 'そう思う', 'どちらともいえない', 'あまりそう思わない', '全くそう思わない'];
+const NA = '該当しない';
+const LONG_PERIODS = ['3〜6ヶ月', '6〜9ヶ月', '9〜12ヶ月', '1年以上'];
+
+function agree(key, title, opt) {
+  opt = opt || {};
+  return {
+    key: key, type: 'choice', title: title, help: opt.help, group: opt.group,
+    choices: opt.na ? AGREE5.concat([NA]) : AGREE5.slice(),
+  };
+}
+
+function buildSurvey() {
+  return [
+    {
+      title: null, // 1ページ目（NPSは必ず最初に聞く）
+      items: [
+        { key: 'nps', type: 'scale', min: 0, max: 10, labels: ['全く勧めない', 'ぜひ勧めたい'],
+          title: '「' + CONFIG.brand + '」を、ご家族やご友人に勧める可能性はどのくらいありますか？',
+          help: '0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。' },
+        { key: 'nps_reason', type: 'paragraph',
+          title: 'その点数をつけた一番の理由を教えてください。' },
+        { key: 'nps_driver', type: 'checkbox', max: 2, other: true,
+          title: 'その点数に最も影響したことを、2つまでお選びください。',
+          choices: ['症状の改善・効果', '施術・技術の質', '説明のわかりやすさ', 'スタッフの対応・気遣い',
+            '担当者の引き継ぎ・一貫性', '自宅での運動（セルフケア）の指導', '料金・費用',
+            '通いやすさ（立地・予約・時間）', '院内の清潔さ・雰囲気'] },
+      ],
+    },
+    {
+      title: '治療の成果について',
+      help: '通い始めた頃と今を比べて、お答えください。',
+      items: [
+        { key: 'pgic', type: 'choice',
+          title: '通い始めた頃と比べて、今の症状はいかがですか？',
+          choices: ['非常に良くなった', 'かなり良くなった', '少し良くなった', '変わらない',
+            '少し悪くなった', 'かなり悪くなった', '非常に悪くなった'] },
+        { key: 'nrs_before', type: 'scale', min: 0, max: 10, labels: ['痛みなし', '想像できる最悪の痛み'],
+          title: '通い始めた頃の、ふだんの痛みはどのくらいでしたか？',
+          help: '0＝痛みなし、10＝想像できる最悪の痛み' },
+        { key: 'nrs_now', type: 'scale', min: 0, max: 10, labels: ['痛みなし', '想像できる最悪の痛み'],
+          title: '最近1週間の、ふだんの痛みはどのくらいですか？',
+          help: '0＝痛みなし、10＝想像できる最悪の痛み' },
+        { key: 'life', type: 'choice',
+          title: '痛みのためにできなかったこと・諦めていたこと（仕事・家事・趣味・外出・睡眠など）が、できるようになってきましたか？',
+          choices: ['十分できるようになった', 'かなりできるようになった', '少しできるようになった',
+            '変わらない', '以前よりできなくなった', '該当しない（もともと生活に支障はない）'] },
+        { key: 'expect', type: 'choice',
+          title: 'このまま通い続けると、さらに良くなると感じますか？',
+          choices: ['とても感じる', 'やや感じる', 'どちらともいえない', 'あまり感じない', '全く感じない'] },
+        { key: 'selfcare', type: 'choice',
+          title: 'ご自宅での運動（セルフケア）は、どのくらいできていますか？',
+          choices: ['ほぼ毎日', '週3〜5日', '週1〜2日', 'ほとんどできていない', '運動の指導を受けていない'] },
+      ],
+    },
+    {
+      title: '治療の質・説明について',
+      help: 'それぞれ、当てはまるものを1つお選びください。',
+      items: [
+        agree('q_explain', '痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けている', { group: 'Q（治療の質）' }),
+        agree('q_skill', '施術の技術・内容に納得している', { group: 'Q（治療の質）' }),
+        agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれている',
+          { group: 'Q（治療の質）', na: true, help: 'ずっと同じ担当者の方は「該当しない」をお選びください。' }),
+        agree('q_exercise', '自宅での運動について、やり方と目的がよくわかり、続けやすい', { group: 'Q（治療の質）' }),
+      ],
+    },
+    {
+      title: 'スタッフの対応・気遣いについて',
+      items: [
+        agree('s_greet', '挨拶・笑顔・お出迎えやお見送りが気持ちよい', { group: 'S（気遣い・サービス）' }),
+        agree('s_care', '身体の状態や気持ちに寄り添い、困っていることに自ら気づいて声をかけてくれる', { group: 'S（気遣い・サービス）' }),
+        agree('s_talk', '不安や要望を、遠慮せずに相談できる', { group: 'S（気遣い・サービス）' }),
+        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる', { group: 'S（気遣い・サービス）' }),
+        agree('s_booking', '予約やLINEでの連絡がスムーズで、返信も早い', { group: 'S（気遣い・サービス）' }),
+      ],
+    },
+    {
+      title: '院内環境・清潔感について',
+      items: [
+        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔で、快適に過ごせる', { group: 'C（清潔感）' }),
+        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・におい）に清潔感があり、好感が持てる', { group: 'C（清潔感）' }),
+      ],
+    },
+    {
+      title: '総合評価・今後について',
+      items: [
+        { key: 'csat', type: 'choice',
+          title: '総合的に見て、' + CONFIG.brand + 'にどのくらい満足していますか？',
+          choices: ['非常に満足', '満足', 'どちらともいえない', 'やや不満', '不満'] },
+        { key: 'value', type: 'choice',
+          title: 'お支払いいただいている費用に対して、それに見合う価値を感じますか？',
+          choices: ['十分に感じる', '感じる', 'どちらともいえない', 'あまり感じない', '全く感じない'] },
+        { key: 'retain', type: 'choice',
+          title: '治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？',
+          choices: ['ぜひ続けたい', '条件が合えば続けたい', 'まだわからない', '続けるつもりはない', 'すでに継続（再契約）している'] },
+        { key: 'retain_cond', type: 'checkbox', required: false, other: true,
+          title: '通い続けやすくなる条件があれば、すべてお選びください。（任意）',
+          choices: ['料金がもう少し手頃', '月1〜4回など、通う回数が少ないプラン', '予約が取りやすい・時間の融通が利く',
+            '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）', '同じ担当者に診てもらえる'] },
+      ],
+    },
+    {
+      title: 'あなたについて',
+      help: '集計のためにお伺いします。匿名のため、個人が特定されることはありません。',
+      items: [
+        { key: 'clinic', type: 'list', onlyIf: function () { return CONFIG.clinics.length &gt; 0; },
+          title: 'ご利用の院を教えてください。', choices: CONFIG.clinics },
+        { key: 'period', type: 'choice',
+          title: '通院を始めてから、どのくらいになりますか？',
+          choices: ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS) },
+        { key: 'status', type: 'choice',
+          title: '現在の通院状況を教えてください。',
+          choices: ['治療プラン（6ヶ月・12ヶ月）で通院中', '再契約・メンテナンスで通院中',
+            '治療期間が終わり、今は通っていない', '途中で通院をやめた'] },
+        { key: 'area', type: 'checkbox', other: true,
+          title: 'お悩みの部位を教えてください。（複数選択可）',
+          choices: ['腰', '首・肩', '背中', '膝', '股関節', '足・足首', '手・肘', 'しびれ'] },
+        { key: 'gender', type: 'choice', title: '性別', choices: ['女性', '男性', '回答しない'] },
+        { key: 'age', type: 'choice', title: '年代',
+          choices: ['20代以下', '30代', '40代', '50代', '60代', '70代', '80代以上', '回答しない'] },
+      ],
+    },
+    {
+      title: '最後に、ご意見をお聞かせください',
+      items: [
+        { key: 'improve', type: 'paragraph', required: false,
+          title: 'もっと良くなるために、改善してほしいことやご意見があれば教えてください。（任意）' },
+        { key: 'praise', type: 'paragraph', required: false,
+          title: '「ここが良い」と感じる点や、印象に残ったスタッフの対応があれば教えてください。（任意）',
+          help: 'スタッフの名前もぜひお書きください。スタッフの励みと表彰に活用させていただきます。' },
+      ],
+    },
+  ];
+}
+
+function description() {
+  return [
+    'いつも' + CONFIG.brand + 'をご利用いただき、誠にありがとうございます。',
+    '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
+    '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
+    '',
+    '・所要時間：約5分（選択式が中心です）',
+    '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
+    '　回答内容によってご本人が特定されることはありません。',
+    '・回答期限：' + CONFIG.deadline,
+  ].join('\n');
+}
+
+function thanks() {
+  return [
+    'アンケートへのご協力、誠にありがとうございました。',
+    'いただいたお声は、私をはじめマネージャー陣で一つひとつ大切に拝見し、',
+    '「もっと治せる環境」「より良いサービス」をご提供できるよう、今後の改善に必ず活かしてまいります。',
+    '今後とも' + CONFIG.brand + 'をよろしくお願いいたします。',
+    CONFIG.signature,
+  ].join('\n');
+}
+
+// ===================== フォーム作成 =====================
+function createSurvey() {
+  const form = FormApp.create(CONFIG.title);
+  form.setDescription(description())
+    .setProgressBar(true)
+    .setCollectEmail(false)
+    .setConfirmationMessage(thanks());
+
+  const keyById = {};
+  buildSurvey().forEach(function (page) {
+    if (page.title) {
+      form.addPageBreakItem().setTitle(page.title).setHelpText(page.help || '');
+    }
+    page.items.forEach(function (q) {
+      if (q.onlyIf &amp;&amp; !q.onlyIf()) return;
+      const item = addItem(form, q);
+      keyById[String(item.getId())] = q.key;
+    });
+  });
+
+  const ss = SpreadsheetApp.create(CONFIG.title + '（回答）');
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+
+  PropertiesService.getScriptProperties().setProperties({
+    FORM_ID: form.getId(),
+    ITEM_KEYS: JSON.stringify(keyById),
+  });
+
+  Logger.log('フォーム編集URL: ' + form.getEditUrl());
+  Logger.log('回答用URL（公開後に有効）: ' + form.getPublishedUrl());
+  Logger.log('回答スプレッドシート: ' + ss.getUrl());
+}
+
+function addItem(form, q) {
+  let item;
+  switch (q.type) {
+    case 'scale':
+      item = form.addScaleItem().setBounds(q.min, q.max).setLabels(q.labels[0], q.labels[1]);
+      break;
+    case 'choice':
+      item = form.addMultipleChoiceItem().setChoiceValues(q.choices);
+      if (q.other) item.showOtherOption(true);
+      break;
+    case 'checkbox':
+      item = form.addCheckboxItem().setChoiceValues(q.choices);
+      if (q.other) item.showOtherOption(true);
+      if (q.max) {
+        item.setValidation(FormApp.createCheckboxValidation().requireSelectAtMost(q.max).build());
+      }
+      break;
+    case 'list':
+      item = form.addListItem().setChoiceValues(q.choices);
+      break;
+    case 'paragraph':
+      item = form.addParagraphTextItem();
+      break;
+    default:
+      throw new Error('不明な設問タイプ: ' + q.type);
+  }
+  item.setTitle(q.title).setRequired(q.required !== false);
+  if (q.help) item.setHelpText(q.help);
+  return item;
+}
+
+// ===================== 集計（基準値との照合） =====================
+function summarize() {
+  const props = PropertiesService.getScriptProperties();
+  const formId = props.getProperty('FORM_ID');
+  if (!formId) throw new Error('先に createSurvey を実行してください。');
+  const keyById = JSON.parse(props.getProperty('ITEM_KEYS') || '{}');
+  const form = FormApp.openById(formId);
+
+  const rows = form.getResponses().map(function (r) {
+    const o = {};
+    r.getItemResponses().forEach(function (ir) {
+      const key = keyById[String(ir.getItem().getId())];
+      if (key) o[key] = ir.getResponse();
+    });
+    return o;
+  });
+
+  const tables = computeKpis(rows);
+  writeSummary(form, tables);
+}
+
+function num(v) {
+  return (v === undefined || v === null || v === '') ? NaN : Number(v);
+}
+
+function npsStats(rows) {
+  const vals = rows.map(function (r) { return num(r.nps); }).filter(function (v) { return !isNaN(v); });
+  const n = vals.length;
+  if (!n) return null;
+  const p = vals.filter(function (v) { return v &gt;= 9; }).length / n;
+  const d = vals.filter(function (v) { return v &lt;= 6; }).length / n;
+  return {
+    n: n, promoters: p * 100, detractors: d * 100, value: (p - d) * 100,
+    moe: 1.96 * Math.sqrt((p + d - Math.pow(p - d, 2)) / n) * 100,
+  };
+}
+
+// okValues に当てはまる割合（exclude の回答は分母から除く）
+function share(rows, key, okValues, exclude) {
+  exclude = exclude || [];
+  const vals = rows.map(function (r) { return r[key]; }).filter(function (v) {
+    return v !== undefined &amp;&amp; v !== '' &amp;&amp; exclude.indexOf(v) &lt; 0;
+  });
+  if (!vals.length) return null;
+  const ok = vals.filter(function (v) { return okValues.indexOf(v) &gt;= 0; }).length;
+  return { n: vals.length, value: ok / vals.length * 100 };
+}
+
+function nrsShare(rows, threshold) {
+  const pairs = rows.map(function (r) { return [num(r.nrs_before), num(r.nrs_now)]; })
+    .filter(function (p) { return !isNaN(p[0]) &amp;&amp; !isNaN(p[1]) &amp;&amp; p[0] &gt; 0; });
+  if (!pairs.length) return null;
+  const ok = pairs.filter(function (p) { return (p[0] - p[1]) / p[0] &gt;= threshold; }).length;
+  const avgB = pairs.reduce(function (s, p) { return s + p[0]; }, 0) / pairs.length;
+  const avgA = pairs.reduce(function (s, p) { return s + p[1]; }, 0) / pairs.length;
+  return { n: pairs.length, value: ok / pairs.length * 100, before: avgB, after: avgA };
+}
+
+function judge(value, t) {
+  if (value === null || value === undefined || isNaN(value)) return '－';
+  if (value &gt;= t.top) return '◎ 日本一基準';
+  if (value &gt;= t.pass) return '○ 合格';
+  return '× 未達';
+}
+
+function pearson(xs, ys) {
+  const n = xs.length;
+  if (n &lt; 3) return NaN;
+  const mx = xs.reduce(function (a, b) { return a + b; }, 0) / n;
+  const my = ys.reduce(function (a, b) { return a + b; }, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i &lt; n; i++) {
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    sxx += (xs[i] - mx) * (xs[i] - mx);
+    syy += (ys[i] - my) * (ys[i] - my);
+  }
+  return (sxx &amp;&amp; syy) ? sxy / Math.sqrt(sxx * syy) : NaN;
+}
+
+function fmt(v, unit) {
+  if (v === null || v === undefined || isNaN(v)) return '－';
+  const s = (Math.round(v * 10) / 10).toFixed(1);
+  return unit === 'pt' ? (v &gt; 0 ? '+' : '') + s : s + '%';
+}
+
+function computeKpis(rows) {
+  const longRows = rows.filter(function (r) { return LONG_PERIODS.indexOf(r.period) &gt;= 0; });
+  const kpi = [];
+  function add(area, label, scope, res, t, note) {
+    const v = res ? res.value : null;
+    kpi.push([area, label, scope, res ? res.n : 0, fmt(v, t.unit),
+      fmt(t.pass, t.unit), fmt(t.top, t.unit), judge(v, t),
+      (note || '') + (res &amp;&amp; res.n &lt; MIN_N ? '（n&lt;' + MIN_N + '：参考値）' : '')]);
+  }
+
+  // 1. NPS
+  const nps = npsStats(rows);
+  add('総合', 'NPS（推奨9-10 − 批判0-6）', '全員', nps, TARGETS.nps,
+    nps ? '推奨' + fmt(nps.promoters, '%') + '／批判' + fmt(nps.detractors, '%') + '／誤差±' + nps.moe.toFixed(1) + 'pt ' : '');
+  const npsLong = npsStats(longRows);
+  add('総合', 'NPS', '通院3ヶ月以上', npsLong, TARGETS.nps, '');
+
+  // 2. 成果（改善率）
+  add('成果', '改善率（「かなり良くなった」以上）', '通院3ヶ月以上',
+    share(longRows, 'pgic', ['非常に良くなった', 'かなり良くなった']), TARGETS.pgic, '');
+  add('成果', '改善率（「かなり良くなった」以上）', '全員',
+    share(rows, 'pgic', ['非常に良くなった', 'かなり良くなった']), TARGETS.pgic, '');
+  const n30 = nrsShare(longRows, 0.3);
+  add('成果', '痛み(NRS)が30%以上軽減した人の割合', '通院3ヶ月以上', n30, TARGETS.nrs30,
+    n30 ? '平均NRS ' + n30.before.toFixed(1) + '→' + n30.after.toFixed(1) + ' ' : '');
+  add('成果', '痛み(NRS)が50%以上軽減した人の割合', '通院3ヶ月以上', nrsShare(longRows, 0.5), TARGETS.nrs50, '');
+  add('成果', '生活の回復（「かなりできる」以上）', '通院3ヶ月以上',
+    share(longRows, 'life', ['十分できるようになった', 'かなりできるようになった'],
+      ['該当しない（もともと生活に支障はない）']), TARGETS.life, '');
+  add('成果', 'セルフケア実践率（週3日以上）', '全員',
+    share(rows, 'selfcare', ['ほぼ毎日', '週3〜5日']), TARGETS.selfcare, '');
+  add('成果', '改善の見込み（「とても感じる」）', '全員',
+    share(rows, 'expect', ['とても感じる']), TARGETS.topbox, '');
+
+  // 3. Q・S・C（最高評価＝「とてもそう思う」の割合）
+  const agreeItems = [];
+  buildSurvey().forEach(function (p) {
+    p.items.forEach(function (q) { if (q.group) agreeItems.push(q); });
+  });
+  agreeItems.forEach(function (q) {
+    add(q.group, q.title, '全員', share(rows, q.key, ['とてもそう思う'], [NA]), TARGETS.topbox, '');
+  });
+
+  // 4. 価値・継続
+  add('総合', '総合満足度（「非常に満足」）', '全員', share(rows, 'csat', ['非常に満足']), TARGETS.csat, '');
+  add('価値', '費用に見合う価値（「感じる」以上）', '全員',
+    share(rows, 'value', ['十分に感じる', '感じる']), TARGETS.value, '');
+  add('継続', '継続意向（「ぜひ続けたい」＋再契約済み）', '全員',
+    share(rows, 'retain', ['ぜひ続けたい', 'すでに継続（再契約）している']), TARGETS.retain, '');
+
+  // 5. 重要度×満足度（NPSとの相関で重要度を推定）
+  const score = {};
+  AGREE5.forEach(function (c, i) { score[c] = 5 - i; });
+  const imp = agreeItems.map(function (q) {
+    const xs = [], ys = [];
+    rows.forEach(function (r) {
+      const s = score[r[q.key]];
+      const y = num(r.nps);
+      if (s !== undefined &amp;&amp; !isNaN(y)) { xs.push(s); ys.push(y); }
+    });
+    const tb = share(rows, q.key, ['とてもそう思う'], [NA]);
+    return { q: q, r: pearson(xs, ys), topbox: tb ? tb.value : NaN };
+  });
+  const rs = imp.map(function (x) { return x.r; }).filter(function (v) { return !isNaN(v); }).sort(function (a, b) { return a - b; });
+  const med = rs.length ? rs[Math.floor(rs.length / 2)] : NaN;
+  const rank = function (x) { return isNaN(x.r) ? -9 : x.r; };
+  const matrix = imp.slice().sort(function (a, b) { return rank(b) - rank(a); }).map(function (x) {
+    let label = '－';
+    if (!isNaN(x.r) &amp;&amp; !isNaN(x.topbox)) {
+      const important = x.r &gt;= med;
+      const good = x.topbox &gt;= TARGETS.topbox.pass;
+      label = important ? (good ? '強み（維持・PR）' : '★最優先で改善') : (good ? '維持' : '改善（優先度中）');
+    }
+    return [x.q.group, x.q.title, isNaN(x.r) ? '－' : x.r.toFixed(2), fmt(x.topbox, '%'), label];
+  });
+
+  // 6. 点数の理由（推奨者・中立者・批判者別）
+  const groups = { '推奨者(9-10)': [], '中立者(7-8)': [], '批判者(0-6)': [] };
+  rows.forEach(function (r) {
+    const v = num(r.nps);
+    if (isNaN(v)) return;
+    const g = v &gt;= 9 ? '推奨者(9-10)' : (v &gt;= 7 ? '中立者(7-8)' : '批判者(0-6)');
+    groups[g].push(r);
+  });
+  // 設問の選択肢順に並べ、「その他」の自由記入は後ろに付ける
+  const reasonList = buildSurvey()[0].items[2].choices.slice();
+  rows.forEach(function (r) {
+    (Array.isArray(r.nps_driver) ? r.nps_driver : []).forEach(function (c) {
+      if (reasonList.indexOf(c) &lt; 0) reasonList.push(c);
+    });
+  });
+  const drivers = reasonList.map(function (c) {
+    return [c].concat(Object.keys(groups).map(function (g) {
+      const list = groups[g];
+      if (!list.length) return '－';
+      const k = list.filter(function (r) { return Array.isArray(r.nps_driver) &amp;&amp; r.nps_driver.indexOf(c) &gt;= 0; }).length;
+      return fmt(k / list.length * 100, '%');
+    }));
+  });
+
+  // 7. 通院期間別
+  const periods = ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS);
+  const byPeriod = periods.map(function (p) {
+    const sub = rows.filter(function (r) { return r.period === p; });
+    const s = npsStats(sub);
+    const g = share(sub, 'pgic', ['非常に良くなった', 'かなり良くなった']);
+    const c = share(sub, 'csat', ['非常に満足']);
+    return [p, sub.length, s ? fmt(s.value, 'pt') : '－', g ? fmt(g.value, '%') : '－', c ? fmt(c.value, '%') : '－'];
+  });
+
+  // 8. 院別（複数院で配布した場合のみ）
+  const byClinic = CONFIG.clinics.map(function (c) {
+    const sub = rows.filter(function (r) { return r.clinic === c; });
+    const s = npsStats(sub);
+    const g = share(sub.filter(function (r) { return LONG_PERIODS.indexOf(r.period) &gt;= 0; }), 'pgic',
+      ['非常に良くなった', 'かなり良くなった']);
+    const cs = share(sub, 'csat', ['非常に満足']);
+    return [c, sub.length, s ? fmt(s.value, 'pt') + '（±' + s.moe.toFixed(0) + '）' : '－',
+      g ? fmt(g.value, '%') : '－', cs ? fmt(cs.value, '%') : '－'];
+  });
+
+  return { n: rows.length, kpi: kpi, matrix: matrix, drivers: drivers, groups: groups, byPeriod: byPeriod, byClinic: byClinic };
+}
+
+function writeSummary(form, t) {
+  let ssId = null;
+  try { ssId = form.getDestinationId(); } catch (e) { ssId = null; }
+  const ss = ssId ? SpreadsheetApp.openById(ssId) : SpreadsheetApp.create(form.getTitle() + ' KPIサマリー');
+  let sh = ss.getSheetByName('KPIサマリー');
+  if (sh) sh.clear(); else sh = ss.insertSheet('KPIサマリー', 0);
+
+  const W = 9;
+  const out = [];
+  function line(cells) {
+    const row = cells.slice(0, W);
+    while (row.length &lt; W) row.push('');
+    out.push(row);
+  }
+  line(['KPIサマリー', '集計日時: ' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm'), '回答数: ' + t.n]);
+  line([]);
+  line(['■ 基準値との照合']);
+  line(['領域', '指標', '対象', '回答数', '実績', '合格ライン', '日本一基準', '判定', '備考']);
+  t.kpi.forEach(line);
+  line([]);
+  line(['■ 重要度×満足度（重要度＝NPSとの相関、満足度＝「とてもそう思う」の割合）']);
+  line(['領域', '項目', '重要度(相関)', '最高評価の割合', '打ち手']);
+  t.matrix.forEach(line);
+  line([]);
+  line(['■ 点数に影響したこと（各グループのうち、その項目を選んだ人の割合）']);
+  line(['理由'].concat(Object.keys(t.groups).map(function (g) { return g + ' n=' + t.groups[g].length; })));
+  t.drivers.forEach(line);
+  line([]);
+  line(['■ 通院期間別']);
+  line(['通院期間', '回答数', 'NPS', '改善率', '総合満足(非常に満足)']);
+  t.byPeriod.forEach(line);
+  if (t.byClinic.length) {
+    line([]);
+    line(['■ 院別']);
+    line(['院', '回答数', 'NPS（誤差）', '改善率（通院3ヶ月以上）', '総合満足(非常に満足)']);
+    t.byClinic.forEach(line);
+  }
+
+  sh.getRange(1, 1, out.length, W).setValues(out);
+  sh.getRange(1, 1, 1, W).setFontWeight('bold');
+  sh.autoResizeColumns(1, W);
+  Logger.log('KPIサマリーを更新しました: ' + ss.getUrl());
+}
+</code></pre>
+</details>
+</div>
+</section>
+
+<footer class="band src">
+<div class="wrap">
+<p><strong>使った資料</strong>：現行フォーム「お客様満足度調査2025/12/15」（45項目、うち設問37）／お客様満足度調査2026（回答）・お客様満足度調査 2024/12/29（回答）・銀座院満足度アンケート（回答）／2026-11-27 全社ミーティング・2026-12-04 ふっかミーティング議事録</p>
+<p>外部の数値：<a href="https://netshop.impress.co.jp/node/4824">NTTコム NPSベンチマーク（EC業界）</a>／<a href="https://news.mynavi.jp/article/20251117-3659709/">NPSベンチマーク調査2025（マイナビニュース）</a>／<a href="https://webtan.impress.co.jp/r/prtimes/items/000000522.000006600">総合型旅行会社NPSベンチマーク2025</a>／<a href="https://webpt.com/blog/the-essential-guide-to-nps-for-private-practice-pts-ots-and-slps">WebPT：リハビリ施設のNPS</a>／<a href="https://netshop.impress.co.jp/node/12962">消費者庁「No.1表示」の考え方</a>／Farrar JT, et al. Pain. 2001;94:149-158（NRSの臨床的に意味のある変化）</p>
+</div>
+</footer>
+
+<script>
+{
+const SURVEY = [{"title":null,"items":[{"key":"nps","type":"scale","min":0,"max":10,"labels":["全く勧めない","ぜひ勧めたい"],"title":"「整痛院ふっか」を、ご家族やご友人に勧める可能性はどのくらいありますか？","help":"0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。"},{"key":"nps_reason","type":"paragraph","title":"その点数をつけた一番の理由を教えてください。"},{"key":"nps_driver","type":"checkbox","max":2,"other":true,"title":"その点数に最も影響したことを、2つまでお選びください。","choices":["症状の改善・効果","施術・技術の質","説明のわかりやすさ","スタッフの対応・気遣い","担当者の引き継ぎ・一貫性","自宅での運動（セルフケア）の指導","料金・費用","通いやすさ（立地・予約・時間）","院内の清潔さ・雰囲気"]}]},{"title":"治療の成果について","help":"通い始めた頃と今を比べて、お答えください。","items":[{"key":"pgic","type":"choice","title":"通い始めた頃と比べて、今の症状はいかがですか？","choices":["非常に良くなった","かなり良くなった","少し良くなった","変わらない","少し悪くなった","かなり悪くなった","非常に悪くなった"]},{"key":"nrs_before","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"通い始めた頃の、ふだんの痛みはどのくらいでしたか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"nrs_now","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"最近1週間の、ふだんの痛みはどのくらいですか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"life","type":"choice","title":"痛みのためにできなかったこと・諦めていたこと（仕事・家事・趣味・外出・睡眠など）が、できるようになってきましたか？","choices":["十分できるようになった","かなりできるようになった","少しできるようになった","変わらない","以前よりできなくなった","該当しない（もともと生活に支障はない）"]},{"key":"expect","type":"choice","title":"このまま通い続けると、さらに良くなると感じますか？","choices":["とても感じる","やや感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"selfcare","type":"choice","title":"ご自宅での運動（セルフケア）は、どのくらいできていますか？","choices":["ほぼ毎日","週3〜5日","週1〜2日","ほとんどできていない","運動の指導を受けていない"]}]},{"title":"治療の質・説明について","help":"それぞれ、当てはまるものを1つお選びください。","items":[{"key":"q_explain","type":"choice","title":"痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けている","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_skill","type":"choice","title":"施術の技術・内容に納得している","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_handover","type":"choice","title":"担当者が変わっても、症状や経過がきちんと引き継がれている","help":"ずっと同じ担当者の方は「該当しない」をお選びください。","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない","該当しない"]},{"key":"q_exercise","type":"choice","title":"自宅での運動について、やり方と目的がよくわかり、続けやすい","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"スタッフの対応・気遣いについて","items":[{"key":"s_greet","type":"choice","title":"挨拶・笑顔・お出迎えやお見送りが気持ちよい","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_care","type":"choice","title":"身体の状態や気持ちに寄り添い、困っていることに自ら気づいて声をかけてくれる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_talk","type":"choice","title":"不安や要望を、遠慮せずに相談できる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_personal","type":"choice","title":"名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_booking","type":"choice","title":"予約やLINEでの連絡がスムーズで、返信も早い","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"院内環境・清潔感について","items":[{"key":"c_clean","type":"choice","title":"院内（受付・施術室・トイレなど）は清潔で、快適に過ごせる","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"c_staff","type":"choice","title":"スタッフの身だしなみ（髪・爪・ユニフォーム・におい）に清潔感があり、好感が持てる","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"総合評価・今後について","items":[{"key":"csat","type":"choice","title":"総合的に見て、整痛院ふっかにどのくらい満足していますか？","choices":["非常に満足","満足","どちらともいえない","やや不満","不満"]},{"key":"value","type":"choice","title":"お支払いいただいている費用に対して、それに見合う価値を感じますか？","choices":["十分に感じる","感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"retain","type":"choice","title":"治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？","choices":["ぜひ続けたい","条件が合えば続けたい","まだわからない","続けるつもりはない","すでに継続（再契約）している"]},{"key":"retain_cond","type":"checkbox","required":false,"other":true,"title":"通い続けやすくなる条件があれば、すべてお選びください。（任意）","choices":["料金がもう少し手頃","月1〜4回など、通う回数が少ないプラン","予約が取りやすい・時間の融通が利く","効果をもっと実感できる","自宅ケアのサポート（資料・動画など）","同じ担当者に診てもらえる"]}]},{"title":"あなたについて","help":"集計のためにお伺いします。匿名のため、個人が特定されることはありません。","items":[{"key":"clinic","type":"list","title":"ご利用の院を教えてください。","choices":[]},{"key":"period","type":"choice","title":"通院を始めてから、どのくらいになりますか？","choices":["1ヶ月未満","1〜3ヶ月","3〜6ヶ月","6〜9ヶ月","9〜12ヶ月","1年以上"]},{"key":"status","type":"choice","title":"現在の通院状況を教えてください。","choices":["治療プラン（6ヶ月・12ヶ月）で通院中","再契約・メンテナンスで通院中","治療期間が終わり、今は通っていない","途中で通院をやめた"]},{"key":"area","type":"checkbox","other":true,"title":"お悩みの部位を教えてください。（複数選択可）","choices":["腰","首・肩","背中","膝","股関節","足・足首","手・肘","しびれ"]},{"key":"gender","type":"choice","title":"性別","choices":["女性","男性","回答しない"]},{"key":"age","type":"choice","title":"年代","choices":["20代以下","30代","40代","50代","60代","70代","80代以上","回答しない"]}]},{"title":"最後に、ご意見をお聞かせください","items":[{"key":"improve","type":"paragraph","required":false,"title":"もっと良くなるために、改善してほしいことやご意見があれば教えてください。（任意）"},{"key":"praise","type":"paragraph","required":false,"title":"「ここが良い」と感じる点や、印象に残ったスタッフの対応があれば教えてください。（任意）","help":"スタッフの名前もぜひお書きください。スタッフの励みと表彰に活用させていただきます。"}]}];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- unit chart ----
+const CAT = {
+  nps:['NPS・総合評価','var(--c-nps)'], out:['治療の成果','var(--c-out)'], q:['治療の質・説明','var(--c-q)'],
+  s:['挨拶・気遣い','var(--c-s)'], c:['清潔・身だしなみ','var(--c-c)'], attr:['属性','var(--c-attr)'], free:['自由記述','']
+};
+const ROWS = [
+  ['現行案', [['nps',1],['out',2],['q',1],['s',7],['c',14],['attr',3],['free',9]]],
+  ['改訂版', [['nps',6],['out',6],['q',4],['s',5],['c',2],['attr',5],['free',3]]]
+];
+document.getElementById('units').innerHTML = ROWS.map(([name, gs]) => {
+  const total = gs.reduce((a, g) => a + g[1], 0);
+  return `<div class="urow"><div class="ulab">${name}<span class="num">${total}問</span></div><div class="groups">${
+    gs.map(([k, n]) => `<div class="grp"><div class="cells">${
+      Array.from({length:n}, () => k === 'free' ? '<span class="cell free"></span>' : `<span class="cell" style="background:${CAT[k][1]}"></span>`).join('')
+    }</div><div class="glab">${CAT[k][0]} <b>${n}</b></div></div>`).join('')
+  }</div></div>`;
+}).join('');
+document.getElementById('legend').innerHTML = '1マス＝1問。改訂版の「NPS・総合評価」には総合満足・費用に見合う価値・継続意向を含みます。';
+
+// ---- issues ----
+const ISSUES = [
+  ['NPSが1〜10点','世界標準は0〜10点。他社や文献と比べられない','0〜10点に。批判者・推奨者の区分は同じなので過去とも比較できる'],
+  ['清掃・身だしなみ・挨拶の点検が18問（全体の約半分）','患者さんは細部を覚えておらず高得点に偏る。2025年2月の調査でもほぼ全員「はい」、会議でも「SとCはできている」と確認済み','3問に集約し、細目はスタッフ用チェックリストと覆面調査へ'],
+  ['「笑顔とは？白い歯が適度に見える表情」などの定義文','社内の基準を患者さんに見せている。読む負担も大きい','削除し、スタッフ用のQSCマニュアルへ移す'],
+  ['改善を測るのが「1〜10の主観」1問だけ','「改善率」を定義できず、日本一かどうかを判定できない','PGIC（7段階）、痛みNRS（0〜10）、生活の回復を追加'],
+  ['不満の多いテーマを測っていない','実際の声で多い「料金が高い」「担当が変わると引き継がれない」「先生ごとに運動が違う」「週2回通うのが大変」を数で追えない','費用に見合う価値、引き継ぎ、運動指導、継続意向と条件を追加'],
+  ['自由記述が9問','60〜80代の回答者が多く、途中離脱や空欄が増える','理由・改善点・良い点の3問に'],
+  ['基準値がなく、回答数も少ない','合否が出ない。回答11件では誤差±50pt前後','11指標に合格ラインと日本一基準を設定。1回100件以上を目標に'],
+  ['評価ラベルと質問の向きが逆','「不快はありませんでしたか？」に「とても悪い〜とても良い」で答える形になり、誤回答が出る','「そう思う」型の5段階にそろえる'],
+  ['表記のばらつき','タイトルが「2025/12/15」なのに期限は「12/10（木）」、「整体院」と「整痛院」が混在、性別・年代に空欄の選択肢、院名が「銀座院」固定','すべて統一（スクリプトで反映済み）']
+];
+document.getElementById('issues').innerHTML = ISSUES.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+// ---- changes ----
+const T = {del:['削除・集約','t-del'], mod:['修正','t-mod'], add:['追加','t-add'], keep:['残す','t-keep']};
+const CHG = [
+  ['del','目を見て挨拶／笑顔／お出迎え・お見送り／気持ちのいい挨拶（4問）','「挨拶・笑顔・お出迎えやお見送りが気持ちよい」1問','差が出ない点検項目。細目は院内チェックへ'],
+  ['del','整髪／匂い／ユニフォーム／爪／装飾品（5問）','「スタッフの身だしなみに清潔感があり、好感が持てる」1問','同上'],
+  ['del','玄関／施術部屋／ハンガーラック／トイレ／ホワイトボード／机／ベッド／窓／掲示物（9問）','「院内は清潔で、快適に過ごせる」1問','同上。覆面調査や店長の週次チェックで細かく測る'],
+  ['del','各章末の「改善点」自由記述（5問）と「その他ご意見」','最後の「改善してほしいこと」1問に統合','回答疲れを減らす'],
+  ['del','「〇〇とは？」の定義文','なし（スタッフ用マニュアルへ）','社内基準は患者さんに見せない'],
+  ['mod','NPS（1〜10）','0〜10、「ご家族やご友人に」','世界標準にそろえる'],
+  ['mod','初回と比べた改善度合い（1〜10）','PGIC：「非常に良くなった」〜「非常に悪くなった」の7段階','改善率を国際的な定義で出す'],
+  ['mod','改善の兆し／納得のいく施術（1〜10）','5段階の言葉の選択肢','高齢の方が選びやすく、最高評価の割合を出せる'],
+  ['mod','気遣い3問','「寄り添い・自ら声かけ」「遠慮なく相談できる」の2問','重なりを整理'],
+  ['mod','通院期間（14択）','6択＋「現在の通院状況」4択','6ヶ月・12ヶ月プランの区切りで比べられる'],
+  ['mod','性別・年代の空欄の選択肢','「回答しない」','誤回答を防ぐ'],
+  ['add','―','点数に最も影響したこと（2つまで）','批判者の理由が料金か成果かを数で比べる'],
+  ['add','―','痛みNRS（通い始めた頃・最近1週間）','痛みが何%下がったか'],
+  ['add','―','生活の回復（諦めていたことができるようになったか）','「痛みの第一選択」の本質'],
+  ['add','―','自宅での運動の実践頻度','改善が遅い原因が施術か自宅ケアかを切り分ける'],
+  ['add','―','原因・計画・ゴールの説明／引き継ぎ／運動指導のわかりやすさ','QSCのQ。実際の不満に対応'],
+  ['add','―','「自分を大切にしてくれている」実感／予約・LINE連絡','日本一の接遇と、LINE返信の遅れ'],
+  ['add','―','総合満足度／費用に見合う価値／継続意向と継続の条件','80万・130万円の納得感と、再契約の離脱（平均約3ヶ月）'],
+  ['add','―','お悩みの部位（複数可）','部位別の改善率'],
+  ['keep','NPSの理由（必須）／改善の見込み／相談しやすさ／良い点の自由記述／総院長メッセージ','文言だけ整える','本音と継続意向がわかる良い設問']
+];
+document.getElementById('chg').innerHTML = CHG.map(r => `<tr><td><span class="tag ${T[r[0]][1]}">${T[r[0]][0]}</span></td><td>${esc(r[1])}</td><td><strong>${esc(r[2])}</strong></td><td>${esc(r[3])}</td></tr>`).join('');
+
+// ---- survey ----
+const WHY = {
+  nps:['mod','推奨意向。0〜10の世界標準'], nps_reason:['keep','点数の理由'], nps_driver:['add','理由を数で比べる。批判者に多い理由が最優先課題'],
+  pgic:['mod','改善率の公式定義（上位2つ＝改善）'], nrs_before:['add','痛みの軽減率の起点'], nrs_now:['add','30%以上の軽減＝臨床的に意味のある改善'],
+  life:['add','痛みが減って生活が戻ったか'], expect:['keep','継続・再契約の先行指標'], selfcare:['add','改善が遅い原因が施術か自宅ケアか'],
+  q_explain:['add','高額な自費治療の納得感の土台'], q_skill:['mod','技術への納得'], q_handover:['add','担当交代時の引き継ぎ（実際の不満）'], q_exercise:['add','運動指導のばらつき・資料'],
+  s_greet:['del','挨拶系4問を1問に'], s_care:['del','気遣い2問を1問に'], s_talk:['keep','相談しやすさ'], s_personal:['add','一人ひとりを覚えている接遇'], s_booking:['add','予約・LINE返信の速さ'],
+  c_clean:['del','清掃9問を1問に'], c_staff:['del','身だしなみ5問を1問に'],
+  csat:['add','総合満足'], value:['add','費用に見合う価値'], retain:['add','再契約の意向'], retain_cond:['add','サブスク料金設計の材料'],
+  clinic:['add','複数院に配る場合のみ'], period:['mod','14択→6択'], status:['add','通院中か・再契約か・中断か'], area:['add','部位別の改善率'],
+  gender:['mod','「回答しない」を追加'], age:['mod','「回答しない」を追加'], improve:['del','自由記述6問を1問に'], praise:['mod','スタッフ名を歓迎し表彰に活用']
+};
+const TYPE = {scale:'0〜10の目盛り', choice:'1つ選択', checkbox:'複数選択', list:'プルダウン', paragraph:'自由記述'};
+let no = 0;
+document.getElementById('qs').innerHTML = SURVEY.map((p, i) => `<div class="qsec"><h3>${esc(p.title || '総合評価（最初に聞く）')}<span>${p.items.filter(q => q.key !== 'clinic').length}問</span></h3>${
+  p.items.map(q => {
+    const n = q.key === 'clinic' ? '＋' : String(++no);
+    const req = q.required === false ? '任意' : '必須';
+    let ch = TYPE[q.type] + '・' + req;
+    if (q.type === 'scale') ch += `（${q.min}＝${q.labels[0]}／${q.max}＝${q.labels[1]}）`;
+    if (q.max) ch += `・${q.max}つまで`;
+    if (q.choices && q.choices.length) ch += '：' + q.choices.join('／') + (q.other ? '／その他' : '');
+    const w = WHY[q.key] || ['keep',''];
+    return `<div class="q"><div class="no">${n}</div><div><div class="tt">${esc(q.title)}</div><div class="ch">${esc(ch)}</div></div><div class="why"><span class="tag ${T[w[0]][1]}">${T[w[0]][0]}</span>${esc(w[1])}</div></div>`;
+  }).join('')
+}</div>`).join('');
+
+// ---- KPI table ----
+const KPI = [
+  ['NPS','0〜10点で9〜10の割合−0〜6の割合','−3〜−63（n=11〜52）','+20','+40'],
+  ['改善率','「かなり良くなった」以上（通院3ヶ月以上）','未測定','60%','80%'],
+  ['痛みの軽減','NRSが30%以上下がった人（通院3ヶ月以上）','未測定（中間問診で取得予定）','70%','85%'],
+  ['大きな軽減','NRSが50%以上下がった人（通院3ヶ月以上）','未測定','50%','70%'],
+  ['生活の回復','「かなりできるようになった」以上（通院3ヶ月以上）','未測定','60%','80%'],
+  ['セルフケア実践','自宅での運動が週3日以上','未測定','60%','80%'],
+  ['Q・S・Cの各項目','「とてもそう思う」の割合（11項目それぞれ）','未測定（旧形式ではほぼ全員「はい」）','60%','80%'],
+  ['総合満足','「非常に満足」の割合','未測定','50%','70%'],
+  ['費用に見合う価値','「感じる」以上の割合','未測定（低評価の理由で最多は料金）','70%','85%'],
+  ['継続意向','「ぜひ続けたい」＋再契約済みの割合','未測定（再契約は平均約3ヶ月で離脱）','50%','70%'],
+  ['回答数','1回の調査・1院あたり','11〜52件','100件','150件']
+];
+document.getElementById('kpis').innerHTML = KPI.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r num">${esc(r[3])}</td><td class="r num" style="color:var(--em)">${esc(r[4])}</td></tr>`).join('');
+
+// ---- layers ----
+const LAYERS = [
+  ['月次NPS','毎月','匿名','NPS・理由・影響したこと（3問）','推移を3ヶ月の移動平均で見る'],
+  ['満足度調査（本アンケート）','6月・12月','匿名','31問','基準値の判定と、次の半年の最優先課題を決める'],
+  ['中間問診','毎月（施術時）','記名・担当者名','NRS・PGIC・目標の達成度','改善率の公式値と、個人のQランキング']
+];
+document.getElementById('layers').innerHTML = LAYERS.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+
+// ---- NPS chart ----
+const H = [
+  {l:'2025年2月', s:'25/2', n:52, c:[4,1,2,0,11,5,6,12,5,6]},
+  {l:'2026年3月', s:'26/3', n:31, c:[0,0,0,1,6,1,3,13,4,3]},
+  {l:'2026年4月', s:'26/4', n:11, c:[1,0,1,0,2,1,2,0,2,2]},
+  {l:'2026年6月', s:'26/6', n:11, c:[1,0,0,0,2,1,2,2,2,1]},
+  {l:'2026年7月', s:'26/7', n:16, c:[3,0,2,1,3,1,3,3,0,0]}
+].map(d => {
+  const n = d.c.reduce((a, b) => a + b, 0);
+  const D = d.c.slice(0, 6).reduce((a, b) => a + b, 0) / n, P = (d.c[8] + d.c[9]) / n;
+  return Object.assign(d, {v:(P - D) * 100, m:1.96 * Math.sqrt((P + D - (P - D) ** 2) / n) * 100});
+});
+const box = document.getElementById('npsChart');
+const drawNps = () => {
+  const W = box.clientWidth, Ht = box.clientHeight, narrow = W < 520;
+  const shortX = (W - (narrow ? 114 : 176)) / H.length < 112;
+  const L = narrow ? 40 : 56, R = narrow ? 74 : 120, Tp = 16, B = 44;
+  const y = v => Tp + (60 - v) / 160 * (Ht - Tp - B);
+  const x = i => L + (i + .5) * (W - L - R) / H.length;
+  let g = '';
+  [-100, -60, -20, 0, 20, 40, 60].forEach(t => {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="${t === 0 ? 2 : 1}"/>`;
+    g += `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t > 0 ? '+' + t : t}</text>`;
+  });
+  [[20, '合格 +20', 'var(--ink)'], [40, '日本一 +40', 'var(--em)']].forEach(([v, t, c]) => {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    g += `<text x="${W - R + 8}" y="${y(v) + 4}" style="fill:${c};font-weight:700">${t}</text>`;
+  });
+  H.forEach((d, i) => {
+    const lo = Math.max(-100, d.v - d.m), hi = Math.min(100, d.v + d.m);
+    g += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(Math.min(60, hi))}" y2="${y(lo)}" stroke="var(--c-c)" stroke-width="${narrow ? 8 : 12}" stroke-linecap="round"/>`;
+    g += `<circle cx="${x(i)}" cy="${y(d.v)}" r="7" fill="var(--pinkink)"/>`;
+    g += `<text x="${x(i) + 12}" y="${y(d.v) + 5}" style="font-weight:700">${d.v.toFixed(1)}</text>`;
+    g += `<text x="${x(i)}" y="${Ht - B + 20}" text-anchor="middle">${shortX ? d.s : d.l}</text>`;
+    g += `<text x="${x(i)}" y="${Ht - B + 38}" text-anchor="middle" style="fill:var(--mut)">n=${d.n} ±${Math.round(d.m)}</text>`;
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" aria-hidden="true">${g}</svg>`;
+};
+const npsObs = new ResizeObserver(drawNps);
+npsObs.observe(box);
+
+// ---- copy ----
+const codeEl = document.getElementById('code');
+document.getElementById('copy').addEventListener('click', async () => {
+  const out = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(codeEl.textContent); out.textContent = 'コピーしました。script.google.com に貼り付けてください。'; }
+  catch (e) { out.textContent = 'コピーできませんでした。「スクリプト全文を見る」を開いて選択してください。'; }
+});
+}
+</script>
+</body>
+</html>
