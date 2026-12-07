@@ -25,6 +25,8 @@ const CONFIG = {
   // 空のままなら「ご利用の院」の設問は作りません。
   clinics: [],
   signature: '総院長 松田圭太',
+  // 配布した人数（LINEで送った人数など）。入れると回答率を自動で計算します。
+  sent: 0,
 };
 
 // ===================== 基準値 =====================
@@ -40,6 +42,8 @@ const TARGETS = {
   csat:     { pass: 50, top: 70, unit: '%' },
   value:    { pass: 70, top: 85, unit: '%' },
   retain:   { pass: 50, top: 70, unit: '%' },
+  first:    { pass: 60, top: 80, unit: '%' },
+  rate:     { pass: 60, top: 80, unit: '%' },
 };
 const MIN_N = 100; // これ未満は誤差が大きい参考値
 
@@ -107,24 +111,24 @@ function buildSurvey() {
         agree('q_skill', '施術の技術・内容に納得している', { group: 'Q（治療の質）' }),
         agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれている',
           { group: 'Q（治療の質）', na: true, help: 'ずっと同じ担当者の方は「該当しない」をお選びください。' }),
-        agree('q_exercise', '自宅での運動について、やり方と目的がよくわかり、続けやすい', { group: 'Q（治療の質）' }),
+        agree('q_exercise', '自宅で行う運動のやり方が、よくわかっている', { group: 'Q（治療の質）' }),
       ],
     },
     {
       title: 'スタッフの対応・気遣いについて',
       items: [
-        agree('s_greet', '挨拶・笑顔・お出迎えやお見送りが気持ちよい', { group: 'S（気遣い・サービス）' }),
-        agree('s_care', '身体の状態や気持ちに寄り添い、困っていることに自ら気づいて声をかけてくれる', { group: 'S（気遣い・サービス）' }),
+        agree('s_greet', '挨拶やお出迎え・お見送りが気持ちよい', { group: 'S（気遣い・サービス）' }),
+        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてくれる', { group: 'S（気遣い・サービス）' }),
         agree('s_talk', '不安や要望を、遠慮せずに相談できる', { group: 'S（気遣い・サービス）' }),
         agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる', { group: 'S（気遣い・サービス）' }),
-        agree('s_booking', '予約やLINEでの連絡がスムーズで、返信も早い', { group: 'S（気遣い・サービス）' }),
+        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえる', { group: 'S（気遣い・サービス）' }),
       ],
     },
     {
       title: '院内環境・清潔感について',
       items: [
-        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔で、快適に過ごせる', { group: 'C（清潔感）' }),
-        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・におい）に清潔感があり、好感が持てる', { group: 'C（清潔感）' }),
+        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれている', { group: 'C（清潔感）' }),
+        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がある', { group: 'C（清潔感）' }),
       ],
     },
     {
@@ -143,6 +147,10 @@ function buildSurvey() {
           title: '通い続けやすくなる条件があれば、すべてお選びください。（任意）',
           choices: ['料金がもう少し手頃', '月1〜4回など、通う回数が少ないプラン', '予約が取りやすい・時間の融通が利く',
             '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）', '同じ担当者に診てもらえる'] },
+        { key: 'first', type: 'choice',
+          title: 'これから先、体の痛みで困ったときに、最初に相談するのはどこですか？',
+          choices: [CONFIG.brand, '整形外科などの病院', '整骨院・接骨院', '整体・マッサージ',
+            '自分で対処する（市販薬・ストレッチなど）', 'まだわからない'] },
       ],
     },
     {
@@ -155,12 +163,18 @@ function buildSurvey() {
           title: '通院を始めてから、どのくらいになりますか？',
           choices: ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS) },
         { key: 'status', type: 'choice',
-          title: '現在の通院状況を教えてください。',
-          choices: ['治療プラン（6ヶ月・12ヶ月）で通院中', '再契約・メンテナンスで通院中',
+          title: '現在の通院状況とプランを教えてください。',
+          choices: ['6ヶ月プランで通院中', '12ヶ月プランで通院中', '再契約・メンテナンスで通院中',
             '治療期間が終わり、今は通っていない', '途中で通院をやめた'] },
+        { key: 'freq', type: 'choice',
+          title: '最近1ヶ月の、実際の通院ペースを教えてください。',
+          choices: ['週2回以上', '週1回くらい', '2週に1回くらい', '月1回以下', '今は通っていない'] },
         { key: 'area', type: 'checkbox', other: true,
           title: 'お悩みの部位を教えてください。（複数選択可）',
           choices: ['腰', '首・肩', '背中', '膝', '股関節', '足・足首', '手・肘', 'しびれ'] },
+        { key: 'chronic', type: 'choice',
+          title: '通い始める前、その痛みはどのくらいの期間続いていましたか？',
+          choices: ['3ヶ月未満', '3ヶ月〜1年', '1〜5年', '5年以上'] },
         { key: 'gender', type: 'choice', title: '性別', choices: ['女性', '男性', '回答しない'] },
         { key: 'age', type: 'choice', title: '年代',
           choices: ['20代以下', '30代', '40代', '50代', '60代', '70代', '80代以上', '回答しない'] },
@@ -170,10 +184,14 @@ function buildSurvey() {
       title: '最後に、ご意見をお聞かせください',
       items: [
         { key: 'improve', type: 'paragraph', required: false,
-          title: 'もっと良くなるために、改善してほしいことやご意見があれば教えてください。（任意）' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】があれば教えてください。（任意）' },
         { key: 'praise', type: 'paragraph', required: false,
-          title: '「ここが良い」と感じる点や、印象に残ったスタッフの対応があれば教えてください。（任意）',
-          help: 'スタッフの名前もぜひお書きください。スタッフの励みと表彰に活用させていただきます。' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】があれば教えてください。（任意）' },
+        { key: 'therapist', type: 'text', required: false,
+          title: '痛みの改善に一番力になってくれたセラピストの名前を教えてください。（任意）',
+          help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。' },
+        { key: 'other', type: 'paragraph', required: false,
+          title: 'その他、何か伝えたいことがあればご自由にお書きください。（任意）' },
       ],
     },
   ];
@@ -185,7 +203,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約5分（選択式が中心です）',
+    '・所要時間：約7分（選択式が中心です。最後の自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
@@ -258,6 +276,9 @@ function addItem(form, q) {
     case 'paragraph':
       item = form.addParagraphTextItem();
       break;
+    case 'text':
+      item = form.addTextItem();
+      break;
     default:
       throw new Error('不明な設問タイプ: ' + q.type);
   }
@@ -324,11 +345,23 @@ function nrsShare(rows, threshold) {
   return { n: pairs.length, value: ok / pairs.length * 100, before: avgB, after: avgA };
 }
 
-function judge(value, t) {
+// 誤差（95%）を引いても基準を超えていれば「確実」、超えていなければ「誤差内」
+function judge(value, t, moe) {
   if (value === null || value === undefined || isNaN(value)) return '－';
-  if (value >= t.top) return '◎ 日本一基準';
-  if (value >= t.pass) return '○ 合格';
+  moe = moe || 0;
+  if (value - moe >= t.top) return '◎ 日本一基準';
+  if (value >= t.top) return '◎ 日本一基準（誤差内）';
+  if (value - moe >= t.pass) return '○ 合格';
+  if (value >= t.pass) return '○ 合格（誤差内）';
   return '× 未達';
+}
+
+function moeOf(res, unit) {
+  if (!res || !res.n) return 0;
+  if (res.moe !== undefined) return res.moe;
+  if (unit !== '%') return 0;
+  const p = res.value / 100;
+  return 1.96 * Math.sqrt(p * (1 - p) / res.n) * 100;
 }
 
 function pearson(xs, ys) {
@@ -356,15 +389,24 @@ function computeKpis(rows) {
   const kpi = [];
   function add(area, label, scope, res, t, note) {
     const v = res ? res.value : null;
+    const m = moeOf(res, t.unit);
     kpi.push([area, label, scope, res ? res.n : 0, fmt(v, t.unit),
-      fmt(t.pass, t.unit), fmt(t.top, t.unit), judge(v, t),
-      (note || '') + (res && res.n < MIN_N ? '（n<' + MIN_N + '：参考値）' : '')]);
+      fmt(t.pass, t.unit), fmt(t.top, t.unit), judge(v, t, m),
+      (note || '') + (m ? '誤差±' + m.toFixed(1) + 'pt ' : '') +
+      (res && res.n < MIN_N ? '（n<' + MIN_N + '：参考値）' : '')]);
+  }
+
+  // 0. 回答率（配布数を入れた場合）
+  if (CONFIG.sent > 0) {
+    add('総合', '回答率（回答数÷配布数）', '配布した全員',
+      { n: CONFIG.sent, value: rows.length / CONFIG.sent * 100, moe: 0 }, TARGETS.rate,
+      '低いと、満足している人だけが答えて高めに出る ');
   }
 
   // 1. NPS
   const nps = npsStats(rows);
   add('総合', 'NPS（推奨9-10 − 批判0-6）', '全員', nps, TARGETS.nps,
-    nps ? '推奨' + fmt(nps.promoters, '%') + '／批判' + fmt(nps.detractors, '%') + '／誤差±' + nps.moe.toFixed(1) + 'pt ' : '');
+    nps ? '推奨' + fmt(nps.promoters, '%') + '／批判' + fmt(nps.detractors, '%') + ' ' : '');
   const npsLong = npsStats(longRows);
   add('総合', 'NPS', '通院3ヶ月以上', npsLong, TARGETS.nps, '');
 
@@ -400,6 +442,8 @@ function computeKpis(rows) {
     share(rows, 'value', ['十分に感じる', '感じる']), TARGETS.value, '');
   add('継続', '継続意向（「ぜひ続けたい」＋再契約済み）', '全員',
     share(rows, 'retain', ['ぜひ続けたい', 'すでに継続（再契約）している']), TARGETS.retain, '');
+  add('継続', '第一選択率（痛みで困ったら最初に' + CONFIG.brand + '）', '全員',
+    share(rows, 'first', [CONFIG.brand]), TARGETS.first, '');
 
   // 5. 重要度×満足度（NPSとの相関で重要度を推定）
   const score = {};
@@ -451,28 +495,54 @@ function computeKpis(rows) {
     }));
   });
 
-  // 7. 通院期間別
-  const periods = ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS);
-  const byPeriod = periods.map(function (p) {
-    const sub = rows.filter(function (r) { return r.period === p; });
-    const s = npsStats(sub);
-    const g = share(sub, 'pgic', ['非常に良くなった', 'かなり良くなった']);
-    const c = share(sub, 'csat', ['非常に満足']);
-    return [p, sub.length, s ? fmt(s.value, 'pt') : '－', g ? fmt(g.value, '%') : '－', c ? fmt(c.value, '%') : '－'];
+  // 7. クロス集計（属性ごとに主要指標を並べる。n<30の行は参考値）
+  const AGE3 = { '20代以下': '50代以下', '30代': '50代以下', '40代': '50代以下', '50代': '50代以下',
+    '60代': '60代', '70代': '70代以上', '80代以上': '70代以上' };
+  const AXES = [
+    ['通院期間', 'period', ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS)],
+    ['通院状況・プラン', 'status', null],
+    ['通院ペース', 'freq', null],
+    ['痛みの期間（慢性度）', 'chronic', null],
+    ['年代（3区分）', 'age3', ['50代以下', '60代', '70代以上']],
+    ['性別', 'gender', ['女性', '男性']],
+    ['院', 'clinic', CONFIG.clinics.length ? CONFIG.clinics : []],
+  ];
+  const surveyItems = {};
+  buildSurvey().forEach(function (p) { p.items.forEach(function (q) { surveyItems[q.key] = q; }); });
+  rows.forEach(function (r) { if (AGE3[r.age]) r.age3 = AGE3[r.age]; });
+  const cross = [];
+  AXES.forEach(function (ax) {
+    const values = ax[2] || (surveyItems[ax[1]] ? surveyItems[ax[1]].choices : []);
+    if (!values.length) return;
+    cross.push(['【' + ax[0] + '】']);
+    values.forEach(function (v) {
+      const sub = rows.filter(function (r) { return r[ax[1]] === v; });
+      const s = npsStats(sub);
+      const pct = function (key, ok) { const x = share(sub, key, ok); return x ? fmt(x.value, '%') : '－'; };
+      cross.push([v, sub.length, s ? fmt(s.value, 'pt') : '－',
+        pct('pgic', ['非常に良くなった', 'かなり良くなった']),
+        pct('csat', ['非常に満足']),
+        pct('value', ['十分に感じる', '感じる']),
+        pct('retain', ['ぜひ続けたい', 'すでに継続（再契約）している']),
+        pct('first', [CONFIG.brand]),
+        sub.length && sub.length < 30 ? '参考値（n<30）' : '']);
+    });
   });
 
-  // 8. 院別（複数院で配布した場合のみ）
-  const byClinic = CONFIG.clinics.map(function (c) {
-    const sub = rows.filter(function (r) { return r.clinic === c; });
-    const s = npsStats(sub);
-    const g = share(sub.filter(function (r) { return LONG_PERIODS.indexOf(r.period) >= 0; }), 'pgic',
-      ['非常に良くなった', 'かなり良くなった']);
-    const cs = share(sub, 'csat', ['非常に満足']);
-    return [c, sub.length, s ? fmt(s.value, 'pt') + '（±' + s.moe.toFixed(0) + '）' : '－',
-      g ? fmt(g.value, '%') : '－', cs ? fmt(cs.value, '%') : '－'];
+  // 9. 痛みの改善に一番力になったセラピスト（表記をそろえて数える）
+  const skip = ['', 'なし', '特になし', 'とくになし', 'わからない', '分からない', '不明', '-', '－'];
+  const tally = {};
+  rows.forEach(function (r) {
+    if (!r.therapist) return;
+    const name = String(r.therapist).replace(/[\s　]+/g, '')
+      .replace(/(先生|せんせい|さん|様|くん|君)$/, '');
+    if (skip.indexOf(name) >= 0) return;
+    tally[name] = (tally[name] || 0) + 1;
   });
+  const therapists = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; })
+    .map(function (k) { return [k, tally[k]]; });
 
-  return { n: rows.length, kpi: kpi, matrix: matrix, drivers: drivers, groups: groups, byPeriod: byPeriod, byClinic: byClinic };
+  return { n: rows.length, kpi: kpi, matrix: matrix, drivers: drivers, groups: groups, cross: cross, therapists: therapists };
 }
 
 function writeSummary(form, t) {
@@ -503,14 +573,14 @@ function writeSummary(form, t) {
   line(['理由'].concat(Object.keys(t.groups).map(function (g) { return g + ' n=' + t.groups[g].length; })));
   t.drivers.forEach(line);
   line([]);
-  line(['■ 通院期間別']);
-  line(['通院期間', '回答数', 'NPS', '改善率', '総合満足(非常に満足)']);
-  t.byPeriod.forEach(line);
-  if (t.byClinic.length) {
+  line(['■ クロス集計（属性ごとの主要指標）']);
+  line(['区分', '回答数', 'NPS', '改善率', '総合満足(非常に満足)', '費用に見合う価値', '継続意向', '第一選択率', '備考']);
+  t.cross.forEach(line);
+  if (t.therapists.length) {
     line([]);
-    line(['■ 院別']);
-    line(['院', '回答数', 'NPS（誤差）', '改善率（通院3ヶ月以上）', '総合満足(非常に満足)']);
-    t.byClinic.forEach(line);
+    line(['■ 痛みの改善に一番力になったセラピスト（記入数。同じ人の別表記は手で合算してください）']);
+    line(['名前', '記入数']);
+    t.therapists.forEach(line);
   }
 
   sh.getRange(1, 1, out.length, W).setValues(out);
