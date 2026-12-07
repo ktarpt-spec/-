@@ -205,7 +205,11 @@ def discussion_items(items):
 
 def agenda(n, a):
     out = [f'<h2 style="color:#ffffff; background:{NAVY};">議題{n}　{t(a["title"])}</h2>']
-    out.append(box('<p style="margin:0"><b>★ 要約</b></p>' + lines(a["summary"], "▶ "), YELLOW, "#e6d48a"))
+    c = a.get("conclusion", {})
+    if c.get("done") or c.get("hold"):
+        out.append(box('<p style="margin:0"><b>■ 結論</b></p>' + lines(c.get("done", []), "✅ ")
+                       + lines(c.get("hold", []), "△ 未決："), PALE_GREEN, "#9fd3b4"))
+    out.append(box('<p style="margin:0"><b>■ 概要</b></p>' + lines(a["summary"], "▶ "), YELLOW, "#e6d48a"))
     if a.get("background"):
         out.append(h3("背景・現状") + "<ul>" + "".join(f"<li>{t(x)}</li>" for x in a["background"]) + "</ul>")
     for b in a.get("blocks_top", []):
@@ -214,10 +218,6 @@ def agenda(n, a):
         out.append(h3("議論のポイント") + discussion_items(a["discussion"]))
     for b in a.get("blocks", []):
         out.append(block_html(b))
-    c = a.get("conclusion", {})
-    if c.get("done") or c.get("hold"):
-        out.append(h3("結論"))
-        out.append(box(lines(c.get("done", []), "✅ ") + lines(c.get("hold", []), "△ "), PALE_GREEN, "#9fd3b4"))
     out.append('<p style="margin:0"></p>')
     out.append(kv_table([
         ("● 責任者", lines(a.get("owner", "未定")), PALE),

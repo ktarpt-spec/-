@@ -5,7 +5,8 @@
     python3 make_mail.py data/xxx.json 会議の種類 出力フォルダ
 
 出力フォルダに作るもの:
-    preview.md   … 確認ポップアップに出す内容（要点・やること・議題ごとの要約・宛先）
+    preview.md   … 議事録の全内容（議題ごとに結論→概要）
+    popup.md     … 確認ポップアップの質問文に入れる内容（議題ごとに結論→概要・担当・期限・宛先）
     mail.html    … メール本文（HTML）
     mail.txt     … メール本文（テキスト版）
     to.txt       … 宛先メールアドレス（1行に1つ）。宛先表にない種類なら空
@@ -30,19 +31,20 @@ def as_list(v):
 
 def load_recipients(kind):
     text = open(os.path.join(HERE, "宛先表.md"), encoding="utf-8").read()
-    addr = dict(re.findall(r"^\| (\S+) \| (\S+@\S+?)(?:（.*)? \|$", text, re.M))
+    addr = {n: m for n, m, note in re.findall(r"^\| (\S+) \| (\S+@\S+?)(（.*)? \|$", text, re.M)
+            if "届かず" not in (note or "")}
     for k, people in re.findall(r"^\| ([^|]+?ミーティング) \| ([^|（]+)", text, re.M):
         if k.strip() == kind:
             names = [n.strip() for n in people.split("、") if n.strip()]
-            return [(n, addr[n]) for n in names if n in addr]
-    return []
+            return [(n, addr[n]) for n in names if n in addr], [n for n in names if n not in addr]
+    return [], []
 
 
 def main():
     data = json.load(open(sys.argv[1], encoding="utf-8"))
     kind, out = sys.argv[2], sys.argv[3]
     os.makedirs(out, exist_ok=True)
-    rcpt = load_recipients(kind)
+    rcpt, skipped = load_recipients(kind)
     title = f"【{kind}】{data['title']}"
     people = "、".join(plain(p) for p in data["participants"])
 
@@ -53,16 +55,15 @@ def main():
     pv += ["", "## やること"]
     pv += [f"- {plain(a['what'])}（{a.get('who', '未定')}／{a.get('due', '未定')}）" for a in data["actions"]]
     for i, a in enumerate(data["agendas"], 1):
-        pv += ["", f"## 議題{i} {plain(a['title'])}", "", "★ 要約"]
-        pv += [f"- {plain(s)}" for s in a["summary"]]
+        c = a.get("conclusion", {})
+        pv += ["", f"## 議題{i} {plain(a['title'])}", "", "■ 結論"]
+        pv += [f"- ✅ {plain(s)}" for s in c.get("done", [])] + [f"- △ 未決：{plain(s)}" for s in c.get("hold", [])]
+        pv += ["", "■ 概要"] + [f"- {plain(s)}" for s in a["summary"]]
         if a.get("background"):
             pv += ["", "● 背景・現状"] + [f"- {plain(s)}" for s in a["background"]]
         if a.get("discussion"):
             pv += ["", "● 議論のポイント"]
             pv += [f"- 【{d[0]}】{plain(d[1])}" if isinstance(d, list) else f"- {plain(d)}" for d in a["discussion"]]
-        c = a.get("conclusion", {})
-        if c.get("done") or c.get("hold"):
-            pv += ["", "● 結論"] + [f"- ✅ {plain(s)}" for s in c.get("done", [])] + [f"- △ {plain(s)}" for s in c.get("hold", [])]
         pv += ["", f"● 責任者：{'、'.join(plain(x) for x in as_list(a.get('owner', '未定')))}",
                f"⏰ 期限：{'、'.join(plain(x) for x in as_list(a.get('due', '未定')))}"]
         pv += ["➡ 次の一手："] + [f"- □ {plain(s)}" for s in as_list(a.get("next", ["未定"]))]
@@ -70,7 +71,23 @@ def main():
         pv += ["❓ 未決："] + [f"- {plain(s)}" for s in as_list(a.get("open", ["特になし"]))]
     pv += ["", "## 送り先"]
     pv += [f"- {n}（{m}）" for n, m in rcpt] or ["- （宛先表にない種類のため送りません）"]
+    pv += [f"- ※{n}さんはアドレスが届かないため送りません（正しいアドレス確認中）" for n in skipped]
     open(os.path.join(out, "preview.md"), "w", encoding="utf-8").write("\n".join(pv) + "\n")
+
+    # --- ポップアップの質問文に入れる短い版（議題ごとに 結論→概要） ---
+    pu = [f"{title}（{data['date']}）", f"参加者：{people}"]
+    for i, a in enumerate(data["agendas"], 1):
+        c = a.get("conclusion", {})
+        pu += ["", f"■議題{i} {plain(a['title'])}", "【結論】"]
+        pu += [f"・{plain(s)}" for s in c.get("done", [])] + [f"・未決：{plain(s)}" for s in c.get("hold", [])]
+        pu += ["【概要】"] + [f"・{plain(s)}" for s in a["summary"]]
+        who = "、".join(plain(x) for x in as_list(a.get("owner", "未定")))
+        due = "、".join(plain(x) for x in as_list(a.get("due", "未定")))
+        pu += [f"【担当／期限】{who}／{due}"]
+    pu += ["", "送り先：" + ("、".join(f"{n} {m}" for n, m in rcpt) or "なし（宛先表にない種類）")]
+    pu += [f"※{n}さんはアドレスが届かないため送りません" for n in skipped]
+    pu += ["", "この内容で配布しますか？"]
+    open(os.path.join(out, "popup.md"), "w", encoding="utf-8").write("\n".join(pu) + "\n")
 
     # --- メール本文 ---
     t = html.escape
@@ -87,10 +104,10 @@ def main():
     for i, a in enumerate(data["agendas"], 1):
         c = a.get("conclusion", {})
         agendas += (f"<h3 style='color:#fff;background:#1a3d6d;padding:4px;margin:18px 0 4px'>議題{i}　{t(plain(a['title']))}</h3>"
-            + "<div style='background:#fff6d6;padding:6px'><b>★ 要約</b>" + li(a["summary"]) + "</div>"
+            + ("<div style='background:#e3f4ea;padding:6px'><b>■ 結論</b>" + li(['✅ ' + x for x in c.get('done', [])] + ['△ 未決：' + x for x in c.get('hold', [])]) + "</div>" if (c.get('done') or c.get('hold')) else "")
+            + "<div style='background:#fff6d6;padding:6px;margin-top:4px'><b>■ 概要</b>" + li(a["summary"]) + "</div>"
             + (f"<p style='margin:6px 0 0'><b>● 背景・現状</b></p>{li(a['background'])}" if a.get("background") else "")
             + (f"<p style='margin:6px 0 0'><b>● 議論のポイント</b></p>{disc(a['discussion'])}" if a.get("discussion") else "")
-            + (f"<p style='margin:6px 0 0'><b>● 結論</b></p>{li(['✅ ' + x for x in c.get('done', [])] + ['△ ' + x for x in c.get('hold', [])])}" if (c.get('done') or c.get('hold')) else "")
             + f"<p style='margin:6px 0 0'><b>● 責任者：</b>{t(plain('、'.join(as_list(a.get('owner', '未定')))))}　<b>⏰ 期限：</b>{t(plain('、'.join(as_list(a.get('due', '未定')))))}</p>"
             + f"<p style='margin:6px 0 0'><b>➡ 次の一手</b></p>{li(as_list(a.get('next', ['未定'])))}"
             + f"<p style='margin:6px 0 0'><b>⚠ リスク</b></p>{li(as_list(a.get('risks', ['特になし'])))}"
