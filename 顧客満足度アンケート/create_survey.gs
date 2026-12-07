@@ -27,7 +27,15 @@ const CONFIG = {
   signature: '総院長 松田圭太',
   // 配布した人数（LINEで送った人数など）。入れると回答率を自動で計算します。
   sent: 0,
+  // 「痛みの改善に一番力になったセラピスト」の選択肢（名字の五十音順）。
+  // スタッフが増減したらここを書き換える。空にすると自由記述になります。
+  therapists: [
+    '新井　貴大', '岩永　隆之輔', '遠藤　香', '大久保　義輝', '亀山　貴弘', '川田　大輔',
+    '佐瀬　敢太', '高橋　翼', '田尻　智博', '天白　雅美', '内藤　隆之介', '錦織　裕真',
+    '西山　緑', '譜久島　雄太', '町田　奈穂', '松田　圭太', '三村　果穂', '山本　真弓',
+  ],
 };
+const NO_THERAPIST = '覚えていない・特にいない';
 
 // ===================== 基準値 =====================
 // pass = 合格ライン、top = 日本一基準（社内目標）。初回はベースライン取得とし、半年ごとに見直す。
@@ -187,9 +195,16 @@ function buildSurvey() {
           title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】があれば教えてください。（任意）' },
         { key: 'praise', type: 'paragraph', required: false,
           title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】があれば教えてください。（任意）' },
-        { key: 'therapist', type: 'text', required: false,
+        CONFIG.therapists.length ? {
+          key: 'therapist', type: 'choice', required: false, other: true,
+          title: '痛みの改善に一番力になってくれたセラピストを、1人お選びください。（任意）',
+          help: '一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
+          choices: CONFIG.therapists.concat([NO_THERAPIST]),
+        } : {
+          key: 'therapist', type: 'text', required: false,
           title: '痛みの改善に一番力になってくれたセラピストの名前を教えてください。（任意）',
-          help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。' },
+          help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。',
+        },
         { key: 'other', type: 'paragraph', required: false,
           title: 'その他、何か伝えたいことがあればご自由にお書きください。（任意）' },
       ],
@@ -529,18 +544,23 @@ function computeKpis(rows) {
     });
   });
 
-  // 9. 痛みの改善に一番力になったセラピスト（表記をそろえて数える）
-  const skip = ['', 'なし', '特になし', 'とくになし', 'わからない', '分からない', '不明', '-', '－'];
+  // 9. 痛みの改善に一番力になったセラピスト（一覧の全員を0件から数える。「その他」の記入は表記をそろえて追加）
+  const skip = ['', 'なし', '特になし', 'とくになし', 'わからない', '分からない', '不明', '-', '－', NO_THERAPIST];
+  const norm = function (v) {
+    return String(v).replace(/[\s　]+/g, '').replace(/(先生|せんせい|さん|様|くん|君)$/, '');
+  };
   const tally = {};
+  CONFIG.therapists.forEach(function (t) { tally[norm(t)] = 0; });
+  let picked = 0;
   rows.forEach(function (r) {
     if (!r.therapist) return;
-    const name = String(r.therapist).replace(/[\s　]+/g, '')
-      .replace(/(先生|せんせい|さん|様|くん|君)$/, '');
-    if (skip.indexOf(name) >= 0) return;
+    const name = norm(r.therapist);
+    if (skip.indexOf(name) >= 0 || skip.indexOf(r.therapist) >= 0) return;
     tally[name] = (tally[name] || 0) + 1;
+    picked++;
   });
   const therapists = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; })
-    .map(function (k) { return [k, tally[k]]; });
+    .map(function (k) { return [k, tally[k], picked ? fmt(tally[k] / picked * 100, '%') : '－']; });
 
   return { n: rows.length, kpi: kpi, matrix: matrix, drivers: drivers, groups: groups, cross: cross, therapists: therapists };
 }
@@ -578,8 +598,8 @@ function writeSummary(form, t) {
   t.cross.forEach(line);
   if (t.therapists.length) {
     line([]);
-    line(['■ 痛みの改善に一番力になったセラピスト（記入数。同じ人の別表記は手で合算してください）']);
-    line(['名前', '記入数']);
+    line(['■ 痛みの改善に一番力になったセラピスト（担当している患者数が多いほど件数も多くなるため、担当人数で割って比べてください）']);
+    line(['名前', '選ばれた件数', '割合（選んだ人のうち）']);
     t.therapists.forEach(line);
   }
 
