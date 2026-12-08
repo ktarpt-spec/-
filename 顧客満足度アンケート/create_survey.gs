@@ -8,7 +8,8 @@
  *   3. 下の CONFIG（期限・院名など）を必要に応じて書き換える
  *   4. 関数「createSurvey」を選んで実行（初回のみGoogleの権限確認あり）
  *      → 新しいフォームと回答用スプレッドシートが作られ、URLがログに出ます
- *   5. フォームを開いて内容を確認し、右上の「公開」から配布
+ *        （院ごとのURLは回答スプレッドシートの「配布用URL」シートにも残ります）
+ *   5. フォームを開いて内容を確認し、右上の「公開」から院ごとのURLで配布
  *   6. 回答が集まったら関数「summarize」を実行
  *      → 回答スプレッドシートに「KPIサマリー」シートができ、
  *        各指標が「日本一基準／合格／未達」で判定されます
@@ -21,9 +22,9 @@ const CONFIG = {
   title: 'お客様満足度調査（2026年12月）',
   brand: '整痛院ふっか',
   deadline: '12月14日（月）',
-  // 複数院に配布する場合は院名を入れる（例: ['銀座院', '大森院']）。
-  // 空のままなら「ご利用の院」の設問は作りません。
-  clinics: [],
+  // 配布する院。院ごとに「院が選択済み」のURLを作ります（ログと「配布用URL」シートに出ます）。
+  // 院が増えたらここに足す。空にすると「ご利用の院」の設問は作りません。
+  clinics: ['銀座院', '福岡院'],
   signature: '総院長 松田圭太',
   // 配布した人数（LINEで送った人数など）。入れると回答率を自動で計算します。
   sent: 0,
@@ -46,6 +47,7 @@ const TARGETS = {
   nrs50:    { pass: 50, top: 70, unit: '%' },
   life:     { pass: 60, top: 80, unit: '%' },
   selfcare: { pass: 60, top: 80, unit: '%' },
+  diary:    { pass: 60, top: 80, unit: '%' },
   topbox:   { pass: 60, top: 80, unit: '%' },
   csat:     { pass: 50, top: 70, unit: '%' },
   value:    { pass: 70, top: 85, unit: '%' },
@@ -59,7 +61,10 @@ const MIN_N = 100; // これ未満は誤差が大きい参考値
 const AGREE5 = ['とてもそう思う', 'そう思う', 'どちらともいえない', 'あまりそう思わない', '全くそう思わない'];
 const NA = '該当しない';
 const LONG_PERIODS = ['3〜6ヶ月', '6〜9ヶ月', '9〜12ヶ月', '1年以上'];
+const DIARY_ACTIVE = ['ほぼ毎日', '週に数回'];
+const PICK_ONE = 'それぞれ、当てはまるものを1つお選びください。';
 
+// 質問文はすべて「？」で終える（任意の設問は「？（任意）」）
 function agree(key, title, opt) {
   opt = opt || {};
   return {
@@ -71,17 +76,21 @@ function agree(key, title, opt) {
 function buildSurvey() {
   return [
     {
-      title: null, // 1ページ目（NPSは必ず最初に聞く）
+      title: null, // 1ページ目（院を選んだ直後にNPSを聞く。ほかの設問より先に）
       items: [
+        { key: 'clinic', type: 'choice', onlyIf: function () { return CONFIG.clinics.length > 0; },
+          title: 'ご利用の院はどちらですか？',
+          help: '院ごとのURLから開いた方は、すでに選ばれています。',
+          choices: CONFIG.clinics },
         { key: 'nps', type: 'scale', min: 0, max: 10, labels: ['全く勧めない', 'ぜひ勧めたい'],
           title: '「' + CONFIG.brand + '」を、ご家族やご友人に勧める可能性はどのくらいありますか？',
           help: '0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。' },
         { key: 'nps_reason', type: 'paragraph',
-          title: 'その点数をつけた一番の理由を教えてください。' },
+          title: 'その点数をつけた一番の理由は何ですか？' },
         { key: 'nps_driver', type: 'checkbox', max: 2, other: true,
-          title: 'その点数に最も影響したことを、2つまでお選びください。',
+          title: 'その点数に最も影響したことは何ですか？（2つまで）',
           choices: ['症状の改善・効果', '施術・技術の質', '説明のわかりやすさ', 'スタッフの対応・気遣い',
-            '担当者の引き継ぎ・一貫性', '自宅での運動（セルフケア）の指導', '料金・費用',
+            '担当者間の引き継ぎ', '自宅での運動（セルフケア）の指導', '認知行動療法・ダイアリー', '料金・費用',
             '通いやすさ（立地・予約・時間）', '院内の清潔さ・雰囲気'] },
       ],
     },
@@ -113,30 +122,46 @@ function buildSurvey() {
     },
     {
       title: '治療の質・説明について',
-      help: 'それぞれ、当てはまるものを1つお選びください。',
+      help: PICK_ONE,
       items: [
-        agree('q_explain', '痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けている', { group: 'Q（治療の質）' }),
-        agree('q_skill', '施術の技術・内容に納得している', { group: 'Q（治療の質）' }),
-        agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれている',
-          { group: 'Q（治療の質）', na: true, help: 'ずっと同じ担当者の方は「該当しない」をお選びください。' }),
-        agree('q_exercise', '自宅で行う運動のやり方が、よくわかっている', { group: 'Q（治療の質）' }),
+        agree('q_explain', '痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けていますか？', { group: 'Q（治療の質）' }),
+        agree('q_skill', '施術の技術・内容に納得していますか？', { group: 'Q（治療の質）' }),
+        agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれていますか？',
+          { group: 'Q（治療の質）', na: true, help: '判断できない場合は「該当しない」をお選びください。' }),
+        agree('q_exercise', '自宅で行う運動のやり方が、よくわかっていますか？', { group: 'Q（治療の質）' }),
+      ],
+    },
+    {
+      title: '認知行動療法・ダイアリーについて',
+      help: '痛みへの考え方や、日々の記録（ダイアリー）についてお伺いします。' + PICK_ONE,
+      items: [
+        { key: 'k_diary_use', type: 'choice',
+          title: 'ダイアリー（日々の痛みや生活の記録）は、どのくらい記入していますか？',
+          choices: DIARY_ACTIVE.concat(['たまに', 'ほとんど記入していない', 'ダイアリーを使っていない・知らない']) },
+        agree('k_diary', 'ダイアリーは、体の状態や痛みのパターンに気づくのに役立っていますか？',
+          { group: 'K（認知・ダイアリー）', na: true, help: 'ダイアリーを使っていない方は「該当しない」をお選びください。' }),
+        agree('k_cbt', '認知行動療法（痛みへの考え方や生活習慣を一緒に見直す時間）は、痛みの改善に役立っていますか？',
+          { group: 'K（認知・ダイアリー）', na: true, help: '受けていない、またはわからない場合は「該当しない」をお選びください。' }),
+        agree('k_mind', '痛みに対する考え方や向き合い方は、良い方向に変わりましたか？', { group: 'K（認知・ダイアリー）' }),
       ],
     },
     {
       title: 'スタッフの対応・気遣いについて',
+      help: PICK_ONE,
       items: [
-        agree('s_greet', '挨拶やお出迎え・お見送りが気持ちよい', { group: 'S（気遣い・サービス）' }),
-        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてくれる', { group: 'S（気遣い・サービス）' }),
-        agree('s_talk', '不安や要望を、遠慮せずに相談できる', { group: 'S（気遣い・サービス）' }),
-        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる', { group: 'S（気遣い・サービス）' }),
-        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえる', { group: 'S（気遣い・サービス）' }),
+        agree('s_greet', '挨拶やお出迎え・お見送りは気持ちよいですか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてもらえていますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_talk', '不安や要望を、遠慮せずに相談できますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえていますか？', { group: 'S（気遣い・サービス）' }),
       ],
     },
     {
       title: '院内環境・清潔感について',
+      help: PICK_ONE,
       items: [
-        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれている', { group: 'C（清潔感）' }),
-        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がある', { group: 'C（清潔感）' }),
+        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれていますか？', { group: 'C（清潔感）' }),
+        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がありますか？', { group: 'C（清潔感）' }),
       ],
     },
     {
@@ -152,9 +177,9 @@ function buildSurvey() {
           title: '治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？',
           choices: ['ぜひ続けたい', '条件が合えば続けたい', 'まだわからない', '続けるつもりはない', 'すでに継続（再契約）している'] },
         { key: 'retain_cond', type: 'checkbox', required: false, other: true,
-          title: '通い続けやすくなる条件があれば、すべてお選びください。（任意）',
+          title: '通い続けやすくなる条件はありますか？（任意・複数選択可）',
           choices: ['料金がもう少し手頃', '月1〜4回など、通う回数が少ないプラン', '予約が取りやすい・時間の融通が利く',
-            '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）', '同じ担当者に診てもらえる'] },
+            '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）'] },
         { key: 'first', type: 'choice',
           title: 'これから先、体の痛みで困ったときに、最初に相談するのはどこですか？',
           choices: [CONFIG.brand, '整形外科などの病院', '整骨院・接骨院', '整体・マッサージ',
@@ -165,26 +190,24 @@ function buildSurvey() {
       title: 'あなたについて',
       help: '集計のためにお伺いします。匿名のため、個人が特定されることはありません。',
       items: [
-        { key: 'clinic', type: 'list', onlyIf: function () { return CONFIG.clinics.length > 0; },
-          title: 'ご利用の院を教えてください。', choices: CONFIG.clinics },
         { key: 'period', type: 'choice',
           title: '通院を始めてから、どのくらいになりますか？',
           choices: ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS) },
         { key: 'status', type: 'choice',
-          title: '現在の通院状況とプランを教えてください。',
+          title: '現在の通院状況とプランは、どれに当てはまりますか？',
           choices: ['6ヶ月プランで通院中', '12ヶ月プランで通院中', '再契約・メンテナンスで通院中',
             '治療期間が終わり、今は通っていない', '途中で通院をやめた'] },
         { key: 'freq', type: 'choice',
-          title: '最近1ヶ月の、実際の通院ペースを教えてください。',
+          title: '最近1ヶ月の、実際の通院ペースはどのくらいですか？',
           choices: ['週2回以上', '週1回くらい', '2週に1回くらい', '月1回以下', '今は通っていない'] },
         { key: 'area', type: 'checkbox', other: true,
-          title: 'お悩みの部位を教えてください。（複数選択可）',
+          title: 'お悩みの部位はどこですか？（複数選択可）',
           choices: ['腰', '首・肩', '背中', '膝', '股関節', '足・足首', '手・肘', 'しびれ'] },
         { key: 'chronic', type: 'choice',
           title: '通い始める前、その痛みはどのくらいの期間続いていましたか？',
           choices: ['3ヶ月未満', '3ヶ月〜1年', '1〜5年', '5年以上'] },
-        { key: 'gender', type: 'choice', title: '性別', choices: ['女性', '男性', '回答しない'] },
-        { key: 'age', type: 'choice', title: '年代',
+        { key: 'gender', type: 'choice', title: '性別は、どれに当てはまりますか？', choices: ['女性', '男性', '回答しない'] },
+        { key: 'age', type: 'choice', title: '年代は、どれに当てはまりますか？',
           choices: ['20代以下', '30代', '40代', '50代', '60代', '70代', '80代以上', '回答しない'] },
       ],
     },
@@ -192,24 +215,33 @@ function buildSurvey() {
       title: '最後に、ご意見をお聞かせください',
       items: [
         { key: 'improve', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】があれば教えてください。（任意）' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】はありますか？（任意）' },
         { key: 'praise', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】があれば教えてください。（任意）' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】はありますか？（任意）' },
         CONFIG.therapists.length ? {
           key: 'therapist', type: 'choice', required: false, other: true,
-          title: '痛みの改善に一番力になってくれたセラピストを、1人お選びください。（任意）',
-          help: '一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
+          help: '1人お選びください。一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
           choices: CONFIG.therapists.concat([NO_THERAPIST]),
         } : {
           key: 'therapist', type: 'text', required: false,
-          title: '痛みの改善に一番力になってくれたセラピストの名前を教えてください。（任意）',
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
           help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。',
         },
         { key: 'other', type: 'paragraph', required: false,
-          title: 'その他、何か伝えたいことがあればご自由にお書きください。（任意）' },
+          title: 'その他、何か伝えたいことはありますか？（任意）',
+          help: 'ご自由にお書きください。' },
       ],
     },
   ];
+}
+
+function surveyItem(key) {
+  let found = null;
+  buildSurvey().forEach(function (p) {
+    p.items.forEach(function (q) { if (q.key === key) found = q; });
+  });
+  return found;
 }
 
 function description() {
@@ -218,7 +250,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約7分（選択式が中心です。最後の自由記述はすべて任意です）',
+    '・所要時間：約8分（選択式が中心です。最後の自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
@@ -244,6 +276,7 @@ function createSurvey() {
     .setConfirmationMessage(thanks());
 
   const keyById = {};
+  let clinicItem = null;
   buildSurvey().forEach(function (page) {
     if (page.title) {
       form.addPageBreakItem().setTitle(page.title).setHelpText(page.help || '');
@@ -252,10 +285,12 @@ function createSurvey() {
       if (q.onlyIf && !q.onlyIf()) return;
       const item = addItem(form, q);
       keyById[String(item.getId())] = q.key;
+      if (q.key === 'clinic') clinicItem = item;
     });
   });
 
   const ss = SpreadsheetApp.create(CONFIG.title + '（回答）');
+  const urlSheet = ss.getSheets()[0].setName('配布用URL'); // 回答シートが追加される前に確保
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
 
   PropertiesService.getScriptProperties().setProperties({
@@ -263,9 +298,20 @@ function createSurvey() {
     ITEM_KEYS: JSON.stringify(keyById),
   });
 
+  // 配布用URL：共通（院を選んでもらう）＋ 院ごと（院が選択済み）
+  const urls = [['配布先', 'URL（フォームを「公開」すると使えます）'],
+    ['全院共通（回答者が院を選ぶ）', form.getPublishedUrl()]];
+  if (clinicItem) {
+    CONFIG.clinics.forEach(function (c) {
+      urls.push([c + '用（院が選択済み）',
+        form.createResponse().withItemResponse(clinicItem.createResponse(c)).toPrefilledUrl()]);
+    });
+  }
+  urlSheet.getRange(1, 1, urls.length, 2).setValues(urls);
+
   Logger.log('フォーム編集URL: ' + form.getEditUrl());
-  Logger.log('回答用URL（公開後に有効）: ' + form.getPublishedUrl());
-  Logger.log('回答スプレッドシート: ' + ss.getUrl());
+  urls.slice(1).forEach(function (u) { Logger.log(u[0] + ': ' + u[1]); });
+  Logger.log('回答スプレッドシート（「配布用URL」シートにも同じURLがあります）: ' + ss.getUrl());
 }
 
 function addItem(form, q) {
@@ -441,6 +487,8 @@ function computeKpis(rows) {
     share(rows, 'selfcare', ['ほぼ毎日', '週3〜5日']), TARGETS.selfcare, '');
   add('成果', '改善の見込み（「とても感じる」）', '全員',
     share(rows, 'expect', ['とても感じる']), TARGETS.topbox, '');
+  add('認知', 'ダイアリー記入率（週に数回以上）', '全員',
+    share(rows, 'k_diary_use', DIARY_ACTIVE), TARGETS.diary, '');
 
   // 3. Q・S・C（最高評価＝「とてもそう思う」の割合）
   const agreeItems = [];
@@ -495,7 +543,7 @@ function computeKpis(rows) {
     groups[g].push(r);
   });
   // 設問の選択肢順に並べ、「その他」の自由記入は後ろに付ける
-  const reasonList = buildSurvey()[0].items[2].choices.slice();
+  const reasonList = surveyItem('nps_driver').choices.slice();
   rows.forEach(function (r) {
     (Array.isArray(r.nps_driver) ? r.nps_driver : []).forEach(function (c) {
       if (reasonList.indexOf(c) < 0) reasonList.push(c);
@@ -514,20 +562,20 @@ function computeKpis(rows) {
   const AGE3 = { '20代以下': '50代以下', '30代': '50代以下', '40代': '50代以下', '50代': '50代以下',
     '60代': '60代', '70代': '70代以上', '80代以上': '70代以上' };
   const AXES = [
+    ['院', 'clinic', CONFIG.clinics.length ? CONFIG.clinics : []],
     ['通院期間', 'period', ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS)],
     ['通院状況・プラン', 'status', null],
     ['通院ペース', 'freq', null],
     ['痛みの期間（慢性度）', 'chronic', null],
     ['年代（3区分）', 'age3', ['50代以下', '60代', '70代以上']],
     ['性別', 'gender', ['女性', '男性']],
-    ['院', 'clinic', CONFIG.clinics.length ? CONFIG.clinics : []],
+    ['ダイアリーの記入', 'k_diary_use', null],
+    ['認知行動療法が役立っているか', 'k_cbt', null],
   ];
-  const surveyItems = {};
-  buildSurvey().forEach(function (p) { p.items.forEach(function (q) { surveyItems[q.key] = q; }); });
   rows.forEach(function (r) { if (AGE3[r.age]) r.age3 = AGE3[r.age]; });
   const cross = [];
   AXES.forEach(function (ax) {
-    const values = ax[2] || (surveyItems[ax[1]] ? surveyItems[ax[1]].choices : []);
+    const values = ax[2] || (surveyItem(ax[1]) ? surveyItem(ax[1]).choices : []);
     if (!values.length) return;
     cross.push(['【' + ax[0] + '】']);
     values.forEach(function (v) {

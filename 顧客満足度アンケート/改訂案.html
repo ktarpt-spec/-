@@ -10,11 +10,11 @@
 <style>
 /* VOICE work: a decision document for the clinic's managers, calm and exact
    IDEA a clinical questionnaire sheet (問診票) laid on a pain-scale ruler: every question is a cell you can count
-   PICTURE unit chart: each of the 37 current questions vs the 31 revised ones as one cell, coloured by what it measures
+   PICTURE unit chart: each of the 37 current questions vs the 41 revised ones as one cell, coloured by what it measures
    COLOUR white ground, near-black ink, emerald for outcomes (what should grow), pale pink block for the problem, grey for checklist items
    TYPE BIZ UDPGothic (universal-design Japanese) for everything, Schibsted Grotesk for figures
    LAYOUT title and conclusion across the top, unit chart full width beneath, four key figures; phone stacks the same order */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#121615,#edf2ef);--mut:light-dark(#555d59,#a6b0ab);--line:light-dark(#e2e6e4,#27302c);--soft:light-dark(#f4f7f5,#161d1a);--em:light-dark(#00754f,#3ad69a);--emf:#00a86b;--pink:light-dark(#ffd6e0,#46222d);--pinkink:light-dark(#8c1238,#ffb7c9);--c-out:#00a86b;--c-q:light-dark(#86d9b4,#1d7a55);--c-s:light-dark(#f4a0b9,#b44a6b);--c-c:light-dark(#b8bfbb,#5c6460);--c-attr:light-dark(#e6eae8,#2b3430);--c-nps:light-dark(#121615,#edf2ef)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#121615,#edf2ef);--mut:light-dark(#555d59,#a6b0ab);--line:light-dark(#e2e6e4,#27302c);--soft:light-dark(#f4f7f5,#161d1a);--em:light-dark(#00754f,#3ad69a);--emf:#00a86b;--pink:light-dark(#ffd6e0,#46222d);--pinkink:light-dark(#8c1238,#ffb7c9);--c-out:#00a86b;--c-q:light-dark(#86d9b4,#1d7a55);--c-s:light-dark(#f4a0b9,#b44a6b);--c-c:light-dark(#b8bfbb,#5c6460);--c-attr:light-dark(#e6eae8,#2b3430);--c-nps:light-dark(#121615,#edf2ef);--c-k:light-dark(#6fb3d2,#2f7f9e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -101,33 +101,41 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <header class="band top">
 <div class="wrap">
 <h1>満足度調査を「治ったか」中心に作り直す</h1>
-<p class="lede">今の案（37問）は丁寧に作られています。ただ、設問の約半分が清掃・身だしなみ・挨拶の点検で、「改善率」を測る設問がありません。合否を決める基準値もないため、このままでは「日本一の基準に届いているか」を判定できません。改訂版（36問）は治療の成果（QSCのQ）を軸にし、「痛みの第一選択」になれているかも直接測ります。回答が集まれば、12の指標を合格ライン・日本一基準と誤差込みで自動照合できます。</p>
-<p class="meta">整痛院ふっか ／ お客様満足度調査（2026年12月配布分）の改訂案 ／ 2026年12月7日作成</p>
+<p class="lede">今の案（37問）は丁寧に作られています。ただ、設問の約半分が清掃・身だしなみ・挨拶の点検で、「改善率」を測る設問がありません。合否を決める基準値もないため、このままでは「日本一の基準に届いているか」を判定できません。改訂版（41問）は治療の成果（QSCのQ）を軸にし、認知行動療法・ダイアリーの効果と、「痛みの第一選択」になれているかも直接測ります。銀座院・福岡院それぞれのURLで配り、回答が集まれば、13の指標を合格ライン・日本一基準と誤差込みで自動照合できます。</p>
+<p class="meta">整痛院ふっか ／ お客様満足度調査（2026年12月配布分）の改訂案 ／ 2026年12月8日更新</p>
 
 <div class="units" id="units" aria-label="現行案と改訂版の設問構成"></div>
 <div class="legend" id="legend"></div>
 
 <div class="figs">
   <div class="fig1"><span class="num">18問</span><span class="arr">→</span><span class="num">3問</span><small>清掃・身だしなみ・挨拶の点検。細目はスタッフ用チェックリストへ</small></div>
-  <div class="fig1"><span class="num">3問</span><span class="arr">→</span><span class="num">11問</span><small>治療の成果と質。改善率・痛みの軽減・説明・引き継ぎ・一番力になったセラピスト</small></div>
+  <div class="fig1"><span class="num">3問</span><span class="arr">→</span><span class="num">15問</span><small>治療の成果・質・認知。改善率・痛みの軽減・説明・引き継ぎ・ダイアリー・考え方の変化・一番力になったセラピスト</small></div>
   <div class="fig1"><span class="num">9問</span><span class="arr">→</span><span class="num">4問</span><small>自由記述。必須は「点数の理由」だけで、残り3問は任意にして最後にまとめた</small></div>
-  <div class="fig1"><span class="num">0</span><span class="arr">→</span><span class="num">12指標</span><small>合格ラインと日本一基準を決め、集計時に誤差込みで自動判定</small></div>
+  <div class="fig1"><span class="num">0</span><span class="arr">→</span><span class="num">13指標</span><small>合格ラインと日本一基準を決め、集計時に誤差込みで自動判定</small></div>
 </div>
 </div>
 </header>
 
 <nav class="nav" aria-label="目次">
-  <a href="#check">日本一を確認できるか</a><a href="#diag">現行案の診断</a><a href="#changes">削除・追加・修正</a><a href="#survey">改訂版の36問</a><a href="#kpi">基準値</a><a href="#ops">運用の仕方</a><a href="#script">フォームを自動作成</a>
+  <a href="#check">日本一を確認できるか</a><a href="#diag">現行案の診断</a><a href="#changes">削除・追加・修正</a><a href="#survey">改訂版の41問</a><a href="#kpi">基準値</a><a href="#ops">運用の仕方</a><a href="#script">フォームを自動作成</a>
 </nav>
 
 <section class="band" id="check">
 <div class="wrap">
 <h2>再点検：日本一の基準に届いたかは判定できる。日本で一番かまでは証明できない</h2>
-<p>36問すべてを12の指標と照らし合わせました。合格ライン・日本一基準に届いたかは、誤差も含めて判定できます。ただし他院と比べるデータはない（会議で「他社比較はなし」と決定）ので、わかるのは「自分たちで決めた日本一の水準に達したか」までです。日本で一番だと証明することはできません。そのため物差しには、文献や他業界と比べられる国際標準（NPS 0〜10、PGIC、NRS、最高評価の割合）を使っています。</p>
+<p>41問すべてを13の指標と照らし合わせました。合格ライン・日本一基準に届いたかは、誤差も含めて判定できます。ただし他院と比べるデータはない（会議で「他社比較はなし」と決定）ので、わかるのは「自分たちで決めた日本一の水準に達したか」までです。日本で一番だと証明することはできません。そのため物差しには、文献や他業界と比べられる国際標準（NPS 0〜10、PGIC、NRS、最高評価の割合）を使っています。</p>
 <div class="scroll"><table class="stack">
   <thead><tr><th>確かめたいこと</th><th>使う設問</th><th>判定</th><th>補足</th></tr></thead>
   <tbody id="cover"></tbody>
 </table></div>
+<h3>12月8日の修正（フォームを見ていただいた点）</h3>
+<ul class="ok">
+  <li><strong>質問文の語尾を「？」にそろえた。</strong>「〜している」「〜を教えてください。」など語尾がばらばらだったので、41問すべてを「〜ですか？」の形にしました。任意の設問は「？（任意）」です</li>
+  <li><strong>「ずっと同じ担当者」という表現を削除。</strong>引き継ぎの設問の補足と、継続の条件の選択肢「同じ担当者に診てもらえる」を外しました。「固定してもらえるのか」と期待させないためです。引き継ぎの質そのものは引き続き測ります</li>
+  <li><strong>銀座院・福岡院の両方に配り、院を選べるようにした。</strong>1ページ目で院を選びます。院ごとのURLから開くと最初から選ばれているので、患者さんの手間は増えません。URLはログと回答スプレッドシートの「配布用URL」シートに出ます。院別のNPS・改善率も自動で並びます</li>
+  <li><strong>認知行動療法・ダイアリーの4問を追加。</strong>ダイアリーの記入頻度、ダイアリーと認知行動療法がそれぞれ役立っているか、痛みへの考え方が変わったかを聞きます。会議で持ち越しになっている「認知行動療法の扱い」を決める材料になります</li>
+  <li><strong>所要時間を約8分に修正。</strong>5問増えたためです。配布前に5〜10人に答えてもらい、一番遅い人で9分を超えるなら、NPSと重なる「総合満足度」から削ってください</li>
+</ul>
 <h3>再点検で直したこと</h3>
 <ul class="ok">
   <li><strong>1問で2つ以上のことを聞いていた設問を、1つのことだけ聞く形に。</strong>「寄り添い＋自ら声かけ」「やり方＋目的＋続けやすさ」「清潔＋快適」などは、「そう思わない」と答えられても、どれが悪いのかわかりませんでした</li>
@@ -136,7 +144,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   <li><strong>回答率を自動計算。</strong>途中でやめた人が答えないと結果が高めに出るため、配布数を入れて回答率を見張ります</li>
   <li><strong>クロス集計の軸を追加。</strong>プラン（6ヶ月・12ヶ月・再契約）を分け、実際の通院ペースと痛みが続いていた期間を加えました。改善率を公平に比べるのに欠かせない設問です</li>
   <li><strong>セラピストを選択式にして集計。</strong>「痛みの改善に一番力になったセラピスト」を18名の一覧から選ぶので、表記ゆれがありません。全員を0件から数えて多い順に並べます。担当している患者数が多い人ほど選ばれやすいので、担当人数で割って比べてください</li>
-  <li><strong>所要時間を約7分に修正。</strong>途中でやめる人が増え始める7〜8分の手前です。配布前に5〜10人に答えてもらい、一番遅い人で8分を超えるなら、NPSと重なる「総合満足度」から削ってください</li>
 </ul>
 </div>
 </section>
@@ -178,10 +185,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 
 <section class="band" id="survey" style="background:var(--soft)">
 <div class="wrap">
-<h2>改訂版アンケート：36問・約7分</h2>
-<p>選択式が中心で、必須は31問です。最後の自由記述3問とセラピストの選択はすべて任意です。複数の院に配る場合だけ「ご利用の院」が1問増えます。各設問の右側に、その設問で何を判断するかを書いています。</p>
+<h2>改訂版アンケート：41問・約8分</h2>
+<p>選択式が中心で、必須は36問です。継続の条件、最後の自由記述3問とセラピストの選択は任意です。最初の「ご利用の院」は、院ごとのURLから開くと選ばれた状態で始まります。質問文はすべて「？」で終わる形にそろえました。各設問の右側に、その設問で何を判断するかを書いています。</p>
 <div id="qs"></div>
-<p class="note" style="margin-top:14px">フォームの冒頭文：「私たちは『痛みでお困りの方が、最初に選ぶ場所』になることを目指しています」／所要時間約7分・匿名・回答期限12月14日（月）。送信後に総院長のお礼メッセージを表示します。</p>
+<p class="note" style="margin-top:14px">フォームの冒頭文：「私たちは『痛みでお困りの方が、最初に選ぶ場所』になることを目指しています」／所要時間約8分・匿名・回答期限12月14日（月）。送信後に総院長のお礼メッセージを表示します。</p>
 </div>
 </section>
 
@@ -192,7 +199,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="chart" id="npsChart" role="img" aria-label="過去のNPSと95%誤差の範囲、合格ライン+20と日本一基準+40"></div>
 <p class="note">点＝NPS、縦線＝95%の誤差範囲。過去の調査は1〜10点（批判者1〜6、推奨者9〜10）で集計。2025年2月は全院、2026年は月次の回答。5・8・9月は回答なし。</p>
 
-<h3>判定に使う12の指標</h3>
+<h3>判定に使う13の指標</h3>
 <div class="scroll"><table class="stack">
   <thead><tr><th>指標</th><th>定義</th><th>現状</th><th class="r">合格ライン</th><th class="r">日本一基準</th></tr></thead>
   <tbody id="kpis"></tbody>
@@ -222,7 +229,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </table></div>
 
 <h3>クロス集計の軸（あとで切り分けて見るための設問）</h3>
-<p>集計スクリプトは、下の軸ごとにNPS・改善率・総合満足・費用に見合う価値・継続意向・第一選択率を自動で並べます。そのほかの組み合わせは、回答スプレッドシートのピボットテーブルで作れます。</p>
+<p>集計スクリプトは、下の軸ごとにNPS・改善率・総合満足・費用に見合う価値・継続意向・第一選択率を自動で並べます。院の比較を一番上に出します。そのほかの組み合わせは、回答スプレッドシートのピボットテーブルで作れます。</p>
 <div class="scroll"><table class="stack">
   <thead><tr><th>軸</th><th>設問</th><th>わかること</th></tr></thead>
   <tbody id="axes"></tbody>
@@ -234,7 +241,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     <h3 style="margin-top:0">12月の配布ルール</h3>
     <ul class="ok">
       <li>対象：2026年に来院した方（新規は2回以上、既存は1回以上）。会議の決定どおり</li>
-      <li>LINEで一人ずつ送り、院内にもQRを掲示。スタッフの目の前では回答してもらわない</li>
+      <li>銀座院・福岡院それぞれ、自院用のURL（院が選択済み）をLINEで一人ずつ送る。院内にも院ごとのQRを掲示。スタッフの目の前では回答してもらわない</li>
       <li>3日後に1回だけリマインド。回答率60%以上（約120件）を目標に</li>
       <li>期限12/14（月）、集計12/22。途中でやめた方には既存の「離脱者用」フォームを別に送る</li>
       <li>結果は「皆さまの声で変えたこと」としてLINE・院内で報告する。次回の回答率が上がり、料金プラン変更の説明にもなる</li>
@@ -246,7 +253,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       <li>基準値の判定表（◎日本一基準／○合格／×未達）</li>
       <li>重要度×満足度：NPSとの関係が強いのに最高評価が少ない項目＝最優先の改善テーマ</li>
       <li>点数に影響したこと：批判者に多い理由（例：料金なのか、成果なのか）</li>
-      <li>クロス集計：何ヶ月目・どのプラン・どの通院ペースで満足や改善が落ちるか（再契約の離脱が平均約3ヶ月の理由を探る）</li>
+      <li>クロス集計：院ごとの差、何ヶ月目・どのプラン・どの通院ペースで満足や改善が落ちるか（再契約の離脱が平均約3ヶ月の理由を探る）</li>
+      <li>認知行動療法・ダイアリー：役立っていると答えた人とそうでない人、ダイアリーを書く人と書かない人で、改善率とNPSがどれだけ違うか</li>
     </ul>
     <p class="note">※「満足度No.1」などを広告に出すには、比較対象・調査対象者・方法が適切な客観調査が必要です（消費者庁、2024年）。開業予定の整形外科は医療広告ガイドラインの対象で、「日本一」などの比較表現や治療効果の体験談は広告に使えません。この基準値は社内目標として使ってください。</p>
   </div>
@@ -257,13 +265,13 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <section class="band" id="script">
 <div class="wrap">
 <h2>Googleフォームを自動で作り、自動で判定する</h2>
-<p>下のスクリプトを1回実行すると、改訂版の36問が入った新しいフォームと回答用スプレッドシートができます。今のフォームは変更しません。回答が集まったら <code>summarize</code> を実行すると、「KPIサマリー」シートに判定表（誤差込み）・重要度×満足度・理由の内訳・クロス集計（通院期間・プラン・通院ペース・痛みの期間・年代・性別、複数院なら院別も）・セラピストごとの選ばれた件数が出ます。</p>
+<p>下のスクリプトを1回実行すると、改訂版の41問が入った新しいフォームと回答用スプレッドシート、銀座院用・福岡院用の配布URLができます。今のフォームは変更しません。回答が集まったら <code>summarize</code> を実行すると、「KPIサマリー」シートに判定表（誤差込み）・重要度×満足度・理由の内訳・クロス集計（院・通院期間・プラン・通院ペース・痛みの期間・年代・性別・ダイアリーの記入・認知行動療法の評価）・セラピストごとの選ばれた件数が出ます。</p>
 <ol class="steps">
   <li>script.google.com を開き「新しいプロジェクト」を作る</li>
   <li>下の「コピー」で全文をコピーして貼り付け、保存する</li>
   <li>必要なら冒頭の CONFIG（タイトル・期限・院名・配布数・セラピスト一覧）を書き換える。配布数を入れると回答率も判定されます</li>
-  <li>関数 <code>createSurvey</code> を選んで実行（初回だけGoogleの許可画面が出ます）。ログにURLが出ます</li>
-  <li>フォームを開いて文面を確認し、右上の「公開」から配布する</li>
+  <li>関数 <code>createSurvey</code> を選んで実行（初回だけGoogleの許可画面が出ます）。ログにフォームのURLと、銀座院用・福岡院用の配布URLが出ます</li>
+  <li>フォームを開いて文面を確認し、右上の「公開」を押す。そのあと院ごとのURL（回答スプレッドシートの「配布用URL」シート）で配布する</li>
   <li>締め切り後に <code>summarize</code> を実行して判定表を見る</li>
 </ol>
 <p style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button id="copy" type="button">スクリプトをコピー</button><span id="copied" class="note" aria-live="polite"></span></p>
@@ -278,7 +286,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
  *   3. 下の CONFIG（期限・院名など）を必要に応じて書き換える
  *   4. 関数「createSurvey」を選んで実行（初回のみGoogleの権限確認あり）
  *      → 新しいフォームと回答用スプレッドシートが作られ、URLがログに出ます
- *   5. フォームを開いて内容を確認し、右上の「公開」から配布
+ *        （院ごとのURLは回答スプレッドシートの「配布用URL」シートにも残ります）
+ *   5. フォームを開いて内容を確認し、右上の「公開」から院ごとのURLで配布
  *   6. 回答が集まったら関数「summarize」を実行
  *      → 回答スプレッドシートに「KPIサマリー」シートができ、
  *        各指標が「日本一基準／合格／未達」で判定されます
@@ -291,9 +300,9 @@ const CONFIG = {
   title: 'お客様満足度調査（2026年12月）',
   brand: '整痛院ふっか',
   deadline: '12月14日（月）',
-  // 複数院に配布する場合は院名を入れる（例: ['銀座院', '大森院']）。
-  // 空のままなら「ご利用の院」の設問は作りません。
-  clinics: [],
+  // 配布する院。院ごとに「院が選択済み」のURLを作ります（ログと「配布用URL」シートに出ます）。
+  // 院が増えたらここに足す。空にすると「ご利用の院」の設問は作りません。
+  clinics: ['銀座院', '福岡院'],
   signature: '総院長 松田圭太',
   // 配布した人数（LINEで送った人数など）。入れると回答率を自動で計算します。
   sent: 0,
@@ -316,6 +325,7 @@ const TARGETS = {
   nrs50:    { pass: 50, top: 70, unit: '%' },
   life:     { pass: 60, top: 80, unit: '%' },
   selfcare: { pass: 60, top: 80, unit: '%' },
+  diary:    { pass: 60, top: 80, unit: '%' },
   topbox:   { pass: 60, top: 80, unit: '%' },
   csat:     { pass: 50, top: 70, unit: '%' },
   value:    { pass: 70, top: 85, unit: '%' },
@@ -329,7 +339,10 @@ const MIN_N = 100; // これ未満は誤差が大きい参考値
 const AGREE5 = ['とてもそう思う', 'そう思う', 'どちらともいえない', 'あまりそう思わない', '全くそう思わない'];
 const NA = '該当しない';
 const LONG_PERIODS = ['3〜6ヶ月', '6〜9ヶ月', '9〜12ヶ月', '1年以上'];
+const DIARY_ACTIVE = ['ほぼ毎日', '週に数回'];
+const PICK_ONE = 'それぞれ、当てはまるものを1つお選びください。';
 
+// 質問文はすべて「？」で終える（任意の設問は「？（任意）」）
 function agree(key, title, opt) {
   opt = opt || {};
   return {
@@ -341,17 +354,21 @@ function agree(key, title, opt) {
 function buildSurvey() {
   return [
     {
-      title: null, // 1ページ目（NPSは必ず最初に聞く）
+      title: null, // 1ページ目（院を選んだ直後にNPSを聞く。ほかの設問より先に）
       items: [
+        { key: 'clinic', type: 'choice', onlyIf: function () { return CONFIG.clinics.length &gt; 0; },
+          title: 'ご利用の院はどちらですか？',
+          help: '院ごとのURLから開いた方は、すでに選ばれています。',
+          choices: CONFIG.clinics },
         { key: 'nps', type: 'scale', min: 0, max: 10, labels: ['全く勧めない', 'ぜひ勧めたい'],
           title: '「' + CONFIG.brand + '」を、ご家族やご友人に勧める可能性はどのくらいありますか？',
           help: '0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。' },
         { key: 'nps_reason', type: 'paragraph',
-          title: 'その点数をつけた一番の理由を教えてください。' },
+          title: 'その点数をつけた一番の理由は何ですか？' },
         { key: 'nps_driver', type: 'checkbox', max: 2, other: true,
-          title: 'その点数に最も影響したことを、2つまでお選びください。',
+          title: 'その点数に最も影響したことは何ですか？（2つまで）',
           choices: ['症状の改善・効果', '施術・技術の質', '説明のわかりやすさ', 'スタッフの対応・気遣い',
-            '担当者の引き継ぎ・一貫性', '自宅での運動（セルフケア）の指導', '料金・費用',
+            '担当者間の引き継ぎ', '自宅での運動（セルフケア）の指導', '認知行動療法・ダイアリー', '料金・費用',
             '通いやすさ（立地・予約・時間）', '院内の清潔さ・雰囲気'] },
       ],
     },
@@ -383,30 +400,46 @@ function buildSurvey() {
     },
     {
       title: '治療の質・説明について',
-      help: 'それぞれ、当てはまるものを1つお選びください。',
+      help: PICK_ONE,
       items: [
-        agree('q_explain', '痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けている', { group: 'Q（治療の質）' }),
-        agree('q_skill', '施術の技術・内容に納得している', { group: 'Q（治療の質）' }),
-        agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれている',
-          { group: 'Q（治療の質）', na: true, help: 'ずっと同じ担当者の方は「該当しない」をお選びください。' }),
-        agree('q_exercise', '自宅で行う運動のやり方が、よくわかっている', { group: 'Q（治療の質）' }),
+        agree('q_explain', '痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けていますか？', { group: 'Q（治療の質）' }),
+        agree('q_skill', '施術の技術・内容に納得していますか？', { group: 'Q（治療の質）' }),
+        agree('q_handover', '担当者が変わっても、症状や経過がきちんと引き継がれていますか？',
+          { group: 'Q（治療の質）', na: true, help: '判断できない場合は「該当しない」をお選びください。' }),
+        agree('q_exercise', '自宅で行う運動のやり方が、よくわかっていますか？', { group: 'Q（治療の質）' }),
+      ],
+    },
+    {
+      title: '認知行動療法・ダイアリーについて',
+      help: '痛みへの考え方や、日々の記録（ダイアリー）についてお伺いします。' + PICK_ONE,
+      items: [
+        { key: 'k_diary_use', type: 'choice',
+          title: 'ダイアリー（日々の痛みや生活の記録）は、どのくらい記入していますか？',
+          choices: DIARY_ACTIVE.concat(['たまに', 'ほとんど記入していない', 'ダイアリーを使っていない・知らない']) },
+        agree('k_diary', 'ダイアリーは、体の状態や痛みのパターンに気づくのに役立っていますか？',
+          { group: 'K（認知・ダイアリー）', na: true, help: 'ダイアリーを使っていない方は「該当しない」をお選びください。' }),
+        agree('k_cbt', '認知行動療法（痛みへの考え方や生活習慣を一緒に見直す時間）は、痛みの改善に役立っていますか？',
+          { group: 'K（認知・ダイアリー）', na: true, help: '受けていない、またはわからない場合は「該当しない」をお選びください。' }),
+        agree('k_mind', '痛みに対する考え方や向き合い方は、良い方向に変わりましたか？', { group: 'K（認知・ダイアリー）' }),
       ],
     },
     {
       title: 'スタッフの対応・気遣いについて',
+      help: PICK_ONE,
       items: [
-        agree('s_greet', '挨拶やお出迎え・お見送りが気持ちよい', { group: 'S（気遣い・サービス）' }),
-        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてくれる', { group: 'S（気遣い・サービス）' }),
-        agree('s_talk', '不安や要望を、遠慮せずに相談できる', { group: 'S（気遣い・サービス）' }),
-        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる', { group: 'S（気遣い・サービス）' }),
-        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえる', { group: 'S（気遣い・サービス）' }),
+        agree('s_greet', '挨拶やお出迎え・お見送りは気持ちよいですか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてもらえていますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_talk', '不安や要望を、遠慮せずに相談できますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえていますか？', { group: 'S（気遣い・サービス）' }),
       ],
     },
     {
       title: '院内環境・清潔感について',
+      help: PICK_ONE,
       items: [
-        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれている', { group: 'C（清潔感）' }),
-        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がある', { group: 'C（清潔感）' }),
+        agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれていますか？', { group: 'C（清潔感）' }),
+        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がありますか？', { group: 'C（清潔感）' }),
       ],
     },
     {
@@ -422,9 +455,9 @@ function buildSurvey() {
           title: '治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？',
           choices: ['ぜひ続けたい', '条件が合えば続けたい', 'まだわからない', '続けるつもりはない', 'すでに継続（再契約）している'] },
         { key: 'retain_cond', type: 'checkbox', required: false, other: true,
-          title: '通い続けやすくなる条件があれば、すべてお選びください。（任意）',
+          title: '通い続けやすくなる条件はありますか？（任意・複数選択可）',
           choices: ['料金がもう少し手頃', '月1〜4回など、通う回数が少ないプラン', '予約が取りやすい・時間の融通が利く',
-            '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）', '同じ担当者に診てもらえる'] },
+            '効果をもっと実感できる', '自宅ケアのサポート（資料・動画など）'] },
         { key: 'first', type: 'choice',
           title: 'これから先、体の痛みで困ったときに、最初に相談するのはどこですか？',
           choices: [CONFIG.brand, '整形外科などの病院', '整骨院・接骨院', '整体・マッサージ',
@@ -435,26 +468,24 @@ function buildSurvey() {
       title: 'あなたについて',
       help: '集計のためにお伺いします。匿名のため、個人が特定されることはありません。',
       items: [
-        { key: 'clinic', type: 'list', onlyIf: function () { return CONFIG.clinics.length &gt; 0; },
-          title: 'ご利用の院を教えてください。', choices: CONFIG.clinics },
         { key: 'period', type: 'choice',
           title: '通院を始めてから、どのくらいになりますか？',
           choices: ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS) },
         { key: 'status', type: 'choice',
-          title: '現在の通院状況とプランを教えてください。',
+          title: '現在の通院状況とプランは、どれに当てはまりますか？',
           choices: ['6ヶ月プランで通院中', '12ヶ月プランで通院中', '再契約・メンテナンスで通院中',
             '治療期間が終わり、今は通っていない', '途中で通院をやめた'] },
         { key: 'freq', type: 'choice',
-          title: '最近1ヶ月の、実際の通院ペースを教えてください。',
+          title: '最近1ヶ月の、実際の通院ペースはどのくらいですか？',
           choices: ['週2回以上', '週1回くらい', '2週に1回くらい', '月1回以下', '今は通っていない'] },
         { key: 'area', type: 'checkbox', other: true,
-          title: 'お悩みの部位を教えてください。（複数選択可）',
+          title: 'お悩みの部位はどこですか？（複数選択可）',
           choices: ['腰', '首・肩', '背中', '膝', '股関節', '足・足首', '手・肘', 'しびれ'] },
         { key: 'chronic', type: 'choice',
           title: '通い始める前、その痛みはどのくらいの期間続いていましたか？',
           choices: ['3ヶ月未満', '3ヶ月〜1年', '1〜5年', '5年以上'] },
-        { key: 'gender', type: 'choice', title: '性別', choices: ['女性', '男性', '回答しない'] },
-        { key: 'age', type: 'choice', title: '年代',
+        { key: 'gender', type: 'choice', title: '性別は、どれに当てはまりますか？', choices: ['女性', '男性', '回答しない'] },
+        { key: 'age', type: 'choice', title: '年代は、どれに当てはまりますか？',
           choices: ['20代以下', '30代', '40代', '50代', '60代', '70代', '80代以上', '回答しない'] },
       ],
     },
@@ -462,24 +493,33 @@ function buildSurvey() {
       title: '最後に、ご意見をお聞かせください',
       items: [
         { key: 'improve', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】があれば教えてください。（任意）' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】はありますか？（任意）' },
         { key: 'praise', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】があれば教えてください。（任意）' },
+          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】はありますか？（任意）' },
         CONFIG.therapists.length ? {
           key: 'therapist', type: 'choice', required: false, other: true,
-          title: '痛みの改善に一番力になってくれたセラピストを、1人お選びください。（任意）',
-          help: '一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
+          help: '1人お選びください。一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
           choices: CONFIG.therapists.concat([NO_THERAPIST]),
         } : {
           key: 'therapist', type: 'text', required: false,
-          title: '痛みの改善に一番力になってくれたセラピストの名前を教えてください。（任意）',
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
           help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。',
         },
         { key: 'other', type: 'paragraph', required: false,
-          title: 'その他、何か伝えたいことがあればご自由にお書きください。（任意）' },
+          title: 'その他、何か伝えたいことはありますか？（任意）',
+          help: 'ご自由にお書きください。' },
       ],
     },
   ];
+}
+
+function surveyItem(key) {
+  let found = null;
+  buildSurvey().forEach(function (p) {
+    p.items.forEach(function (q) { if (q.key === key) found = q; });
+  });
+  return found;
 }
 
 function description() {
@@ -488,7 +528,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約7分（選択式が中心です。最後の自由記述はすべて任意です）',
+    '・所要時間：約8分（選択式が中心です。最後の自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
@@ -514,6 +554,7 @@ function createSurvey() {
     .setConfirmationMessage(thanks());
 
   const keyById = {};
+  let clinicItem = null;
   buildSurvey().forEach(function (page) {
     if (page.title) {
       form.addPageBreakItem().setTitle(page.title).setHelpText(page.help || '');
@@ -522,10 +563,12 @@ function createSurvey() {
       if (q.onlyIf &amp;&amp; !q.onlyIf()) return;
       const item = addItem(form, q);
       keyById[String(item.getId())] = q.key;
+      if (q.key === 'clinic') clinicItem = item;
     });
   });
 
   const ss = SpreadsheetApp.create(CONFIG.title + '（回答）');
+  const urlSheet = ss.getSheets()[0].setName('配布用URL'); // 回答シートが追加される前に確保
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
 
   PropertiesService.getScriptProperties().setProperties({
@@ -533,9 +576,20 @@ function createSurvey() {
     ITEM_KEYS: JSON.stringify(keyById),
   });
 
+  // 配布用URL：共通（院を選んでもらう）＋ 院ごと（院が選択済み）
+  const urls = [['配布先', 'URL（フォームを「公開」すると使えます）'],
+    ['全院共通（回答者が院を選ぶ）', form.getPublishedUrl()]];
+  if (clinicItem) {
+    CONFIG.clinics.forEach(function (c) {
+      urls.push([c + '用（院が選択済み）',
+        form.createResponse().withItemResponse(clinicItem.createResponse(c)).toPrefilledUrl()]);
+    });
+  }
+  urlSheet.getRange(1, 1, urls.length, 2).setValues(urls);
+
   Logger.log('フォーム編集URL: ' + form.getEditUrl());
-  Logger.log('回答用URL（公開後に有効）: ' + form.getPublishedUrl());
-  Logger.log('回答スプレッドシート: ' + ss.getUrl());
+  urls.slice(1).forEach(function (u) { Logger.log(u[0] + ': ' + u[1]); });
+  Logger.log('回答スプレッドシート（「配布用URL」シートにも同じURLがあります）: ' + ss.getUrl());
 }
 
 function addItem(form, q) {
@@ -711,6 +765,8 @@ function computeKpis(rows) {
     share(rows, 'selfcare', ['ほぼ毎日', '週3〜5日']), TARGETS.selfcare, '');
   add('成果', '改善の見込み（「とても感じる」）', '全員',
     share(rows, 'expect', ['とても感じる']), TARGETS.topbox, '');
+  add('認知', 'ダイアリー記入率（週に数回以上）', '全員',
+    share(rows, 'k_diary_use', DIARY_ACTIVE), TARGETS.diary, '');
 
   // 3. Q・S・C（最高評価＝「とてもそう思う」の割合）
   const agreeItems = [];
@@ -765,7 +821,7 @@ function computeKpis(rows) {
     groups[g].push(r);
   });
   // 設問の選択肢順に並べ、「その他」の自由記入は後ろに付ける
-  const reasonList = buildSurvey()[0].items[2].choices.slice();
+  const reasonList = surveyItem('nps_driver').choices.slice();
   rows.forEach(function (r) {
     (Array.isArray(r.nps_driver) ? r.nps_driver : []).forEach(function (c) {
       if (reasonList.indexOf(c) &lt; 0) reasonList.push(c);
@@ -784,20 +840,20 @@ function computeKpis(rows) {
   const AGE3 = { '20代以下': '50代以下', '30代': '50代以下', '40代': '50代以下', '50代': '50代以下',
     '60代': '60代', '70代': '70代以上', '80代以上': '70代以上' };
   const AXES = [
+    ['院', 'clinic', CONFIG.clinics.length ? CONFIG.clinics : []],
     ['通院期間', 'period', ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS)],
     ['通院状況・プラン', 'status', null],
     ['通院ペース', 'freq', null],
     ['痛みの期間（慢性度）', 'chronic', null],
     ['年代（3区分）', 'age3', ['50代以下', '60代', '70代以上']],
     ['性別', 'gender', ['女性', '男性']],
-    ['院', 'clinic', CONFIG.clinics.length ? CONFIG.clinics : []],
+    ['ダイアリーの記入', 'k_diary_use', null],
+    ['認知行動療法が役立っているか', 'k_cbt', null],
   ];
-  const surveyItems = {};
-  buildSurvey().forEach(function (p) { p.items.forEach(function (q) { surveyItems[q.key] = q; }); });
   rows.forEach(function (r) { if (AGE3[r.age]) r.age3 = AGE3[r.age]; });
   const cross = [];
   AXES.forEach(function (ax) {
-    const values = ax[2] || (surveyItems[ax[1]] ? surveyItems[ax[1]].choices : []);
+    const values = ax[2] || (surveyItem(ax[1]) ? surveyItem(ax[1]).choices : []);
     if (!values.length) return;
     cross.push(['【' + ax[0] + '】']);
     values.forEach(function (v) {
@@ -892,17 +948,17 @@ function writeSummary(form, t) {
 
 <script>
 {
-const SURVEY = [{"title":null,"items":[{"key":"nps","type":"scale","min":0,"max":10,"labels":["全く勧めない","ぜひ勧めたい"],"title":"「整痛院ふっか」を、ご家族やご友人に勧める可能性はどのくらいありますか？","help":"0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。"},{"key":"nps_reason","type":"paragraph","title":"その点数をつけた一番の理由を教えてください。"},{"key":"nps_driver","type":"checkbox","max":2,"other":true,"title":"その点数に最も影響したことを、2つまでお選びください。","choices":["症状の改善・効果","施術・技術の質","説明のわかりやすさ","スタッフの対応・気遣い","担当者の引き継ぎ・一貫性","自宅での運動（セルフケア）の指導","料金・費用","通いやすさ（立地・予約・時間）","院内の清潔さ・雰囲気"]}]},{"title":"治療の成果について","help":"通い始めた頃と今を比べて、お答えください。","items":[{"key":"pgic","type":"choice","title":"通い始めた頃と比べて、今の症状はいかがですか？","choices":["非常に良くなった","かなり良くなった","少し良くなった","変わらない","少し悪くなった","かなり悪くなった","非常に悪くなった"]},{"key":"nrs_before","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"通い始めた頃の、ふだんの痛みはどのくらいでしたか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"nrs_now","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"最近1週間の、ふだんの痛みはどのくらいですか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"life","type":"choice","title":"痛みのためにできなかったこと・諦めていたこと（仕事・家事・趣味・外出・睡眠など）が、できるようになってきましたか？","choices":["十分できるようになった","かなりできるようになった","少しできるようになった","変わらない","以前よりできなくなった","該当しない（もともと生活に支障はない）"]},{"key":"expect","type":"choice","title":"このまま通い続けると、さらに良くなると感じますか？","choices":["とても感じる","やや感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"selfcare","type":"choice","title":"ご自宅での運動（セルフケア）は、どのくらいできていますか？","choices":["ほぼ毎日","週3〜5日","週1〜2日","ほとんどできていない","運動の指導を受けていない"]}]},{"title":"治療の質・説明について","help":"それぞれ、当てはまるものを1つお選びください。","items":[{"key":"q_explain","type":"choice","title":"痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けている","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_skill","type":"choice","title":"施術の技術・内容に納得している","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_handover","type":"choice","title":"担当者が変わっても、症状や経過がきちんと引き継がれている","help":"ずっと同じ担当者の方は「該当しない」をお選びください。","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない","該当しない"]},{"key":"q_exercise","type":"choice","title":"自宅で行う運動のやり方が、よくわかっている","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"スタッフの対応・気遣いについて","items":[{"key":"s_greet","type":"choice","title":"挨拶やお出迎え・お見送りが気持ちよい","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_care","type":"choice","title":"身体の状態や気持ちに寄り添った対応をしてくれる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_talk","type":"choice","title":"不安や要望を、遠慮せずに相談できる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_personal","type":"choice","title":"名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_booking","type":"choice","title":"予約やLINEでの連絡に、すぐ対応してもらえる","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"院内環境・清潔感について","items":[{"key":"c_clean","type":"choice","title":"院内（受付・施術室・トイレなど）は清潔に保たれている","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"c_staff","type":"choice","title":"スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がある","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"総合評価・今後について","items":[{"key":"csat","type":"choice","title":"総合的に見て、整痛院ふっかにどのくらい満足していますか？","choices":["非常に満足","満足","どちらともいえない","やや不満","不満"]},{"key":"value","type":"choice","title":"お支払いいただいている費用に対して、それに見合う価値を感じますか？","choices":["十分に感じる","感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"retain","type":"choice","title":"治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？","choices":["ぜひ続けたい","条件が合えば続けたい","まだわからない","続けるつもりはない","すでに継続（再契約）している"]},{"key":"retain_cond","type":"checkbox","required":false,"other":true,"title":"通い続けやすくなる条件があれば、すべてお選びください。（任意）","choices":["料金がもう少し手頃","月1〜4回など、通う回数が少ないプラン","予約が取りやすい・時間の融通が利く","効果をもっと実感できる","自宅ケアのサポート（資料・動画など）","同じ担当者に診てもらえる"]},{"key":"first","type":"choice","title":"これから先、体の痛みで困ったときに、最初に相談するのはどこですか？","choices":["整痛院ふっか","整形外科などの病院","整骨院・接骨院","整体・マッサージ","自分で対処する（市販薬・ストレッチなど）","まだわからない"]}]},{"title":"あなたについて","help":"集計のためにお伺いします。匿名のため、個人が特定されることはありません。","items":[{"key":"clinic","type":"list","title":"ご利用の院を教えてください。","choices":[]},{"key":"period","type":"choice","title":"通院を始めてから、どのくらいになりますか？","choices":["1ヶ月未満","1〜3ヶ月","3〜6ヶ月","6〜9ヶ月","9〜12ヶ月","1年以上"]},{"key":"status","type":"choice","title":"現在の通院状況とプランを教えてください。","choices":["6ヶ月プランで通院中","12ヶ月プランで通院中","再契約・メンテナンスで通院中","治療期間が終わり、今は通っていない","途中で通院をやめた"]},{"key":"freq","type":"choice","title":"最近1ヶ月の、実際の通院ペースを教えてください。","choices":["週2回以上","週1回くらい","2週に1回くらい","月1回以下","今は通っていない"]},{"key":"area","type":"checkbox","other":true,"title":"お悩みの部位を教えてください。（複数選択可）","choices":["腰","首・肩","背中","膝","股関節","足・足首","手・肘","しびれ"]},{"key":"chronic","type":"choice","title":"通い始める前、その痛みはどのくらいの期間続いていましたか？","choices":["3ヶ月未満","3ヶ月〜1年","1〜5年","5年以上"]},{"key":"gender","type":"choice","title":"性別","choices":["女性","男性","回答しない"]},{"key":"age","type":"choice","title":"年代","choices":["20代以下","30代","40代","50代","60代","70代","80代以上","回答しない"]}]},{"title":"最後に、ご意見をお聞かせください","items":[{"key":"improve","type":"paragraph","required":false,"title":"サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】があれば教えてください。（任意）"},{"key":"praise","type":"paragraph","required":false,"title":"サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】があれば教えてください。（任意）"},{"key":"therapist","type":"choice","required":false,"other":true,"title":"痛みの改善に一番力になってくれたセラピストを、1人お選びください。（任意）","help":"一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。","choices":["新井　貴大","岩永　隆之輔","遠藤　香","大久保　義輝","亀山　貴弘","川田　大輔","佐瀬　敢太","高橋　翼","田尻　智博","天白　雅美","内藤　隆之介","錦織　裕真","西山　緑","譜久島　雄太","町田　奈穂","松田　圭太","三村　果穂","山本　真弓","覚えていない・特にいない"]},{"key":"other","type":"paragraph","required":false,"title":"その他、何か伝えたいことがあればご自由にお書きください。（任意）"}]}];
+const SURVEY = [{"title":null,"items":[{"key":"clinic","type":"choice","title":"ご利用の院はどちらですか？","help":"院ごとのURLから開いた方は、すでに選ばれています。","choices":["銀座院","福岡院"]},{"key":"nps","type":"scale","min":0,"max":10,"labels":["全く勧めない","ぜひ勧めたい"],"title":"「整痛院ふっか」を、ご家族やご友人に勧める可能性はどのくらいありますか？","help":"0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。"},{"key":"nps_reason","type":"paragraph","title":"その点数をつけた一番の理由は何ですか？"},{"key":"nps_driver","type":"checkbox","max":2,"other":true,"title":"その点数に最も影響したことは何ですか？（2つまで）","choices":["症状の改善・効果","施術・技術の質","説明のわかりやすさ","スタッフの対応・気遣い","担当者間の引き継ぎ","自宅での運動（セルフケア）の指導","認知行動療法・ダイアリー","料金・費用","通いやすさ（立地・予約・時間）","院内の清潔さ・雰囲気"]}]},{"title":"治療の成果について","help":"通い始めた頃と今を比べて、お答えください。","items":[{"key":"pgic","type":"choice","title":"通い始めた頃と比べて、今の症状はいかがですか？","choices":["非常に良くなった","かなり良くなった","少し良くなった","変わらない","少し悪くなった","かなり悪くなった","非常に悪くなった"]},{"key":"nrs_before","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"通い始めた頃の、ふだんの痛みはどのくらいでしたか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"nrs_now","type":"scale","min":0,"max":10,"labels":["痛みなし","想像できる最悪の痛み"],"title":"最近1週間の、ふだんの痛みはどのくらいですか？","help":"0＝痛みなし、10＝想像できる最悪の痛み"},{"key":"life","type":"choice","title":"痛みのためにできなかったこと・諦めていたこと（仕事・家事・趣味・外出・睡眠など）が、できるようになってきましたか？","choices":["十分できるようになった","かなりできるようになった","少しできるようになった","変わらない","以前よりできなくなった","該当しない（もともと生活に支障はない）"]},{"key":"expect","type":"choice","title":"このまま通い続けると、さらに良くなると感じますか？","choices":["とても感じる","やや感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"selfcare","type":"choice","title":"ご自宅での運動（セルフケア）は、どのくらいできていますか？","choices":["ほぼ毎日","週3〜5日","週1〜2日","ほとんどできていない","運動の指導を受けていない"]}]},{"title":"治療の質・説明について","help":"それぞれ、当てはまるものを1つお選びください。","items":[{"key":"q_explain","type":"choice","title":"痛みの原因と、治療の計画・ゴールについて、わかりやすい説明を受けていますか？","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_skill","type":"choice","title":"施術の技術・内容に納得していますか？","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"q_handover","type":"choice","title":"担当者が変わっても、症状や経過がきちんと引き継がれていますか？","help":"判断できない場合は「該当しない」をお選びください。","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない","該当しない"]},{"key":"q_exercise","type":"choice","title":"自宅で行う運動のやり方が、よくわかっていますか？","group":"Q（治療の質）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"認知行動療法・ダイアリーについて","help":"痛みへの考え方や、日々の記録（ダイアリー）についてお伺いします。それぞれ、当てはまるものを1つお選びください。","items":[{"key":"k_diary_use","type":"choice","title":"ダイアリー（日々の痛みや生活の記録）は、どのくらい記入していますか？","choices":["ほぼ毎日","週に数回","たまに","ほとんど記入していない","ダイアリーを使っていない・知らない"]},{"key":"k_diary","type":"choice","title":"ダイアリーは、体の状態や痛みのパターンに気づくのに役立っていますか？","help":"ダイアリーを使っていない方は「該当しない」をお選びください。","group":"K（認知・ダイアリー）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない","該当しない"]},{"key":"k_cbt","type":"choice","title":"認知行動療法（痛みへの考え方や生活習慣を一緒に見直す時間）は、痛みの改善に役立っていますか？","help":"受けていない、またはわからない場合は「該当しない」をお選びください。","group":"K（認知・ダイアリー）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない","該当しない"]},{"key":"k_mind","type":"choice","title":"痛みに対する考え方や向き合い方は、良い方向に変わりましたか？","group":"K（認知・ダイアリー）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"スタッフの対応・気遣いについて","help":"それぞれ、当てはまるものを1つお選びください。","items":[{"key":"s_greet","type":"choice","title":"挨拶やお出迎え・お見送りは気持ちよいですか？","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_care","type":"choice","title":"身体の状態や気持ちに寄り添った対応をしてもらえていますか？","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_talk","type":"choice","title":"不安や要望を、遠慮せずに相談できますか？","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_personal","type":"choice","title":"名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じますか？","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"s_booking","type":"choice","title":"予約やLINEでの連絡に、すぐ対応してもらえていますか？","group":"S（気遣い・サービス）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"院内環境・清潔感について","help":"それぞれ、当てはまるものを1つお選びください。","items":[{"key":"c_clean","type":"choice","title":"院内（受付・施術室・トイレなど）は清潔に保たれていますか？","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]},{"key":"c_staff","type":"choice","title":"スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がありますか？","group":"C（清潔感）","choices":["とてもそう思う","そう思う","どちらともいえない","あまりそう思わない","全くそう思わない"]}]},{"title":"総合評価・今後について","items":[{"key":"csat","type":"choice","title":"総合的に見て、整痛院ふっかにどのくらい満足していますか？","choices":["非常に満足","満足","どちらともいえない","やや不満","不満"]},{"key":"value","type":"choice","title":"お支払いいただいている費用に対して、それに見合う価値を感じますか？","choices":["十分に感じる","感じる","どちらともいえない","あまり感じない","全く感じない"]},{"key":"retain","type":"choice","title":"治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？","choices":["ぜひ続けたい","条件が合えば続けたい","まだわからない","続けるつもりはない","すでに継続（再契約）している"]},{"key":"retain_cond","type":"checkbox","required":false,"other":true,"title":"通い続けやすくなる条件はありますか？（任意・複数選択可）","choices":["料金がもう少し手頃","月1〜4回など、通う回数が少ないプラン","予約が取りやすい・時間の融通が利く","効果をもっと実感できる","自宅ケアのサポート（資料・動画など）"]},{"key":"first","type":"choice","title":"これから先、体の痛みで困ったときに、最初に相談するのはどこですか？","choices":["整痛院ふっか","整形外科などの病院","整骨院・接骨院","整体・マッサージ","自分で対処する（市販薬・ストレッチなど）","まだわからない"]}]},{"title":"あなたについて","help":"集計のためにお伺いします。匿名のため、個人が特定されることはありません。","items":[{"key":"period","type":"choice","title":"通院を始めてから、どのくらいになりますか？","choices":["1ヶ月未満","1〜3ヶ月","3〜6ヶ月","6〜9ヶ月","9〜12ヶ月","1年以上"]},{"key":"status","type":"choice","title":"現在の通院状況とプランは、どれに当てはまりますか？","choices":["6ヶ月プランで通院中","12ヶ月プランで通院中","再契約・メンテナンスで通院中","治療期間が終わり、今は通っていない","途中で通院をやめた"]},{"key":"freq","type":"choice","title":"最近1ヶ月の、実際の通院ペースはどのくらいですか？","choices":["週2回以上","週1回くらい","2週に1回くらい","月1回以下","今は通っていない"]},{"key":"area","type":"checkbox","other":true,"title":"お悩みの部位はどこですか？（複数選択可）","choices":["腰","首・肩","背中","膝","股関節","足・足首","手・肘","しびれ"]},{"key":"chronic","type":"choice","title":"通い始める前、その痛みはどのくらいの期間続いていましたか？","choices":["3ヶ月未満","3ヶ月〜1年","1〜5年","5年以上"]},{"key":"gender","type":"choice","title":"性別は、どれに当てはまりますか？","choices":["女性","男性","回答しない"]},{"key":"age","type":"choice","title":"年代は、どれに当てはまりますか？","choices":["20代以下","30代","40代","50代","60代","70代","80代以上","回答しない"]}]},{"title":"最後に、ご意見をお聞かせください","items":[{"key":"improve","type":"paragraph","required":false,"title":"サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】はありますか？（任意）"},{"key":"praise","type":"paragraph","required":false,"title":"サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】はありますか？（任意）"},{"key":"therapist","type":"choice","required":false,"other":true,"title":"痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）","help":"1人お選びください。一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。","choices":["新井　貴大","岩永　隆之輔","遠藤　香","大久保　義輝","亀山　貴弘","川田　大輔","佐瀬　敢太","高橋　翼","田尻　智博","天白　雅美","内藤　隆之介","錦織　裕真","西山　緑","譜久島　雄太","町田　奈穂","松田　圭太","三村　果穂","山本　真弓","覚えていない・特にいない"]},{"key":"other","type":"paragraph","required":false,"title":"その他、何か伝えたいことはありますか？（任意）","help":"ご自由にお書きください。"}]}];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---- unit chart ----
 const CAT = {
   nps:['NPS・総合評価','var(--c-nps)'], out:['治療の成果','var(--c-out)'], q:['治療の質・説明','var(--c-q)'],
-  s:['挨拶・気遣い','var(--c-s)'], c:['清潔・身だしなみ','var(--c-c)'], attr:['属性','var(--c-attr)'], free:['自由記述','']
+  k:['認知・ダイアリー','var(--c-k)'], s:['挨拶・気遣い','var(--c-s)'], c:['清潔・身だしなみ','var(--c-c)'], attr:['属性・院','var(--c-attr)'], free:['自由記述','']
 };
 const ROWS = [
-  ['現行案', [['nps',1],['out',2],['q',1],['s',7],['c',14],['attr',3],['free',9]]],
-  ['改訂版', [['nps',7],['out',6],['q',5],['s',5],['c',2],['attr',7],['free',4]]]
+  ['現行案', [['nps',1],['out',2],['q',1],['k',0],['s',7],['c',14],['attr',3],['free',9]]],
+  ['改訂版', [['nps',7],['out',6],['q',5],['k',4],['s',5],['c',2],['attr',8],['free',4]]]
 ];
 document.getElementById('units').innerHTML = ROWS.map(([name, gs]) => {
   const total = gs.reduce((a, g) => a + g[1], 0);
@@ -922,7 +978,7 @@ const ISSUES = [
   ['改善を測るのが「1〜10の主観」1問だけ','「改善率」を定義できず、日本一かどうかを判定できない','PGIC（7段階）、痛みNRS（0〜10）、生活の回復を追加'],
   ['不満の多いテーマを測っていない','実際の声で多い「料金が高い」「担当が変わると引き継がれない」「先生ごとに運動が違う」「週2回通うのが大変」を数で追えない','費用に見合う価値、引き継ぎ、運動指導、継続意向と条件を追加'],
   ['自由記述が9問','60〜80代の回答者が多く、途中離脱や空欄が増える','必須は「点数の理由」1問だけにし、残り3問は任意で最後にまとめる'],
-  ['基準値がなく、回答数も少ない','合否が出ない。回答11件では誤差±50pt前後','12指標に合格ラインと日本一基準を設定。1回100件以上・回答率60%以上を目標に'],
+  ['基準値がなく、回答数も少ない','合否が出ない。回答11件では誤差±50pt前後','13指標に合格ラインと日本一基準を設定。1回100件以上・回答率60%以上を目標に'],
   ['評価ラベルと質問の向きが逆','「不快はありませんでしたか？」に「とても悪い〜とても良い」で答える形になり、誤回答が出る','「そう思う」型の5段階にそろえる'],
   ['表記のばらつき','タイトルが「2025/12/15」なのに期限は「12/10（木）」、「整体院」と「整痛院」が混在、性別・年代に空欄の選択肢、院名が「銀座院」固定','すべて統一（スクリプトで反映済み）']
 ];
@@ -941,6 +997,7 @@ const CHG = [
   ['mod','改善の兆し／納得のいく施術（1〜10）','5段階の言葉の選択肢','高齢の方が選びやすく、最高評価の割合を出せる'],
   ['mod','気遣い3問','「寄り添い・自ら声かけ」「遠慮なく相談できる」の2問','重なりを整理'],
   ['mod','通院期間（14択）','6択＋「通院状況とプラン」5択','6ヶ月・12ヶ月プラン、再契約、中断を分けて比べられる'],
+  ['mod','語尾がばらばら（「〜している」「〜を教えてください。」など）','すべて「〜ですか？」の形にそろえる','読みやすく、答え方に迷わない'],
   ['mod','性別・年代の空欄の選択肢','「回答しない」','誤回答を防ぐ'],
   ['add','―','点数に最も影響したこと（2つまで）','批判者の理由が料金か成果かを数で比べる'],
   ['add','―','痛みNRS（通い始めた頃・最近1週間）','痛みが何%下がったか'],
@@ -953,6 +1010,8 @@ const CHG = [
   ['add','―','痛みで困ったら最初にどこに相談するか','「痛みの第一選択」を直接測る'],
   ['add','―','実際の通院ペース／通い始める前に痛みが続いていた期間','クロス集計の軸。通う頻度や慢性度で改善率がどう変わるか'],
   ['add','―','痛みの改善に一番力になってくれたセラピストを一覧から1人選ぶ（任意・18名＋その他）','個人ランキングと表彰の材料。選択式なので表記ゆれがない'],
+  ['add','―','認知行動療法・ダイアリー（記入頻度／ダイアリーが役立つか／認知行動療法が役立つか／考え方の変化）','「認知行動療法の扱い」を決める材料。続ける価値があるかを数で見る'],
+  ['add','院名「銀座院」固定','ご利用の院（銀座院・福岡院）。院ごとのURLで選択済み','福岡院にも配り、院ごとに比べる'],
   ['keep','NPSの理由（必須）／改善の見込み／相談しやすさ／【すごいと思う、良い点】／その他の自由記述／総院長メッセージ','文言だけ整える','本音と継続意向がわかる良い設問']
 ];
 document.getElementById('chg').innerHTML = CHG.map(r => `<tr><td><span class="tag ${T[r[0]][1]}">${T[r[0]][0]}</span></td><td>${esc(r[1])}</td><td><strong>${esc(r[2])}</strong></td><td>${esc(r[3])}</td></tr>`).join('');
@@ -962,18 +1021,19 @@ const WHY = {
   nps:['mod','推奨意向。0〜10の世界標準'], nps_reason:['keep','点数の理由'], nps_driver:['add','理由を数で比べる。批判者に多い理由が最優先課題'],
   pgic:['mod','改善率の公式定義（上位2つ＝改善）'], nrs_before:['add','痛みの軽減率の起点'], nrs_now:['add','30%以上の軽減＝臨床的に意味のある改善'],
   life:['add','痛みが減って生活が戻ったか'], expect:['keep','継続・再契約の先行指標'], selfcare:['add','改善が遅い原因が施術か自宅ケアか'],
-  q_explain:['add','高額な自費治療の納得感の土台'], q_skill:['mod','技術への納得'], q_handover:['add','担当交代時の引き継ぎ（実際の不満）'], q_exercise:['add','運動指導のばらつき・資料'],
+  k_diary_use:['add','ダイアリーがどれだけ使われているか'], k_diary:['add','ダイアリーが役立っているか'], k_cbt:['add','認知行動療法を続ける価値があるか'], k_mind:['add','痛みへの考え方が変わったか（認知の成果）'],
+  q_explain:['add','高額な自費治療の納得感の土台'], q_skill:['mod','技術への納得'], q_handover:['add','担当交代時の引き継ぎ（実際の不満）。「ずっと同じ担当者」の表現は使わない'], q_exercise:['add','運動指導のばらつき・資料'],
   s_greet:['del','挨拶系4問を1問に'], s_care:['del','気遣い2問を1問に'], s_talk:['keep','相談しやすさ'], s_personal:['add','一人ひとりを覚えている接遇'], s_booking:['add','予約・LINE返信の速さ'],
   c_clean:['del','清掃9問を1問に'], c_staff:['del','身だしなみ5問を1問に'],
-  csat:['add','総合満足'], value:['add','費用に見合う価値'], retain:['add','再契約の意向'], retain_cond:['add','サブスク料金設計の材料'],
-  clinic:['add','複数院に配る場合のみ'], period:['mod','14択→6択'], status:['add','6ヶ月/12ヶ月プラン・再契約・終了・中断（クロス集計の軸）'], freq:['add','実際の通院ペースと改善の関係（クロス集計の軸）'], chronic:['add','慢性度で改善率を公平に比べる（クロス集計の軸）'], area:['add','部位別の改善率'],
+  csat:['add','総合満足'], value:['add','費用に見合う価値'], retain:['add','再契約の意向'], retain_cond:['add','サブスク料金設計の材料（「同じ担当者」の選択肢は削除）'],
+  clinic:['add','院ごとの比較。院ごとのURLで選択済み'], period:['mod','14択→6択'], status:['add','6ヶ月/12ヶ月プラン・再契約・終了・中断（クロス集計の軸）'], freq:['add','実際の通院ペースと改善の関係（クロス集計の軸）'], chronic:['add','慢性度で改善率を公平に比べる（クロス集計の軸）'], area:['add','部位別の改善率'],
   gender:['mod','「回答しない」を追加'], age:['mod','「回答しない」を追加'], improve:['del','各章末の改善点5問を1問に'], praise:['keep','良い点を集めて広げる'], therapist:['add','選択式。個人ランキングと表彰の材料'], other:['keep','最後の自由記述'], first:['add','「痛みの第一選択」を直接測る']
 };
 const TYPE = {scale:'0〜10の目盛り', choice:'1つ選択', checkbox:'複数選択', list:'プルダウン', paragraph:'自由記述', text:'短い記述'};
 let no = 0;
-document.getElementById('qs').innerHTML = SURVEY.map((p, i) => `<div class="qsec"><h3>${esc(p.title || '総合評価（最初に聞く）')}<span>${p.items.filter(q => q.key !== 'clinic').length}問</span></h3>${
+document.getElementById('qs').innerHTML = SURVEY.map((p, i) => `<div class="qsec"><h3>${esc(p.title || 'ご利用の院・おすすめ度（最初に聞く）')}<span>${p.items.length}問</span></h3>${
   p.items.map(q => {
-    const n = q.key === 'clinic' ? '＋' : String(++no);
+    const n = String(++no);
     const req = q.required === false ? '任意' : '必須';
     let ch = TYPE[q.type] + '・' + req;
     if (q.type === 'scale') ch += `（${q.min}＝${q.labels[0]}／${q.max}＝${q.labels[1]}）`;
@@ -992,7 +1052,8 @@ const KPI = [
   ['大きな軽減','NRSが50%以上下がった人（通院3ヶ月以上）','未測定','50%','70%'],
   ['生活の回復','「かなりできるようになった」以上（通院3ヶ月以上）','未測定','60%','80%'],
   ['セルフケア実践','自宅での運動が週3日以上','未測定','60%','80%'],
-  ['Q・S・Cの各項目','「とてもそう思う」の割合（11項目それぞれ）','未測定（旧形式ではほぼ全員「はい」）','60%','80%'],
+  ['ダイアリー記入','ダイアリーを週に数回以上記入している人の割合','未測定','60%','80%'],
+  ['Q・認知・S・Cの各項目','「とてもそう思う」の割合（14項目それぞれ）','未測定（旧形式ではほぼ全員「はい」）','60%','80%'],
   ['総合満足','「非常に満足」の割合','未測定','50%','70%'],
   ['費用に見合う価値','「感じる」以上の割合','未測定（低評価の理由で最多は料金）','70%','85%'],
   ['継続意向','「ぜひ続けたい」＋再契約済みの割合','未測定（再契約は平均約3ヶ月で離脱）','50%','70%'],
@@ -1008,6 +1069,8 @@ const COVER = [
   ['痛みの軽減（NRS）','痛み2問（通い始めた頃・最近1週間）','△','通い始めた頃は思い出した値なので参考。正式な判定はカルテのNRSで'],
   ['生活の回復・セルフケア','2問','○','通院3ヶ月以上で判定'],
   ['治療の質（Q）','説明・技術・引き継ぎ・運動指導の4問','○','最高評価（とてもそう思う）の割合で判定'],
+  ['認知行動療法・ダイアリー','記入頻度・ダイアリー・認知行動療法・考え方の変化の4問','○','NPSとの関係と、役立つと答えた人とそうでない人の改善率の差で判断。もともと意欲の高い人ほど記入するので、差がすべて効果とは限らない'],
+  ['院ごとの比較','ご利用の院（院ごとのURLで選択済み）','○','院ごとに100件に満たないと誤差が大きいので参考値'],
   ['気遣い（S）・清潔（C）','7問','○','細かい点は覆面調査とスタッフ用チェックリストで補う'],
   ['費用に見合う価値・継続意向','2問','○','再契約の離脱（平均約3ヶ月）の原因を通院期間・プラン別に見る'],
   ['痛みの第一選択','「最初にどこに相談するか」','○','今回追加。ビジョンをそのまま数字にする'],
@@ -1020,20 +1083,21 @@ document.getElementById('cover').innerHTML = COVER.map(r => `<tr><td><strong>${e
 
 // ---- cross-tab axes ----
 const AXES = [
+  ['院','銀座院・福岡院（院ごとのURLで選択済み）','院ごとの基準値の達成状況と差'],
   ['通院期間','通院を始めてからの期間（6区分）','何ヶ月目で満足や改善が落ちるか。再契約の離脱（平均約3ヶ月）の原因'],
   ['通院状況・プラン','6ヶ月プラン／12ヶ月プラン／再契約／終了／中断','12ヶ月で買った方の「高すぎた」の声、中断した方の不満を分けて見る'],
   ['通院ペース','最近1ヶ月の実際の通院回数','週2回通えている人とそうでない人で改善率がどれだけ違うか'],
   ['痛みの期間','通い始める前に痛みが続いていた期間','慢性度による改善率の差。院や時期を公平に比べるための調整'],
   ['お悩みの部位','腰・首肩・膝など（複数選択）','部位ごとの改善率。得意・不得意の把握（ピボットで集計）'],
   ['年代・性別','年代8区分→自動で3区分／性別','層ごとの満足と継続意向。説明や運動指導の伝え方を変える材料'],
-  ['院','複数院で配る場合のみ','院ごとの基準値の達成状況']
+  ['ダイアリー・認知行動療法','記入頻度／認知行動療法が役立っているか','書く人・役立つと感じる人ほど改善しているか。「認知行動療法の扱い」の判断材料']
 ];
 document.getElementById('axes').innerHTML = AXES.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 // ---- layers ----
 const LAYERS = [
   ['月次NPS','毎月','匿名','NPS・理由・影響したこと（3問）','推移を3ヶ月の移動平均で見る'],
-  ['満足度調査（本アンケート）','6月・12月','匿名','36問','基準値の判定と、次の半年の最優先課題を決める'],
+  ['満足度調査（本アンケート）','6月・12月','匿名','41問','基準値の判定と、次の半年の最優先課題を決める'],
   ['中間問診','毎月（施術時）','記名・担当者名','NRS・PGIC・目標の達成度','改善率の公式値と、個人のQランキング']
 ];
 document.getElementById('layers').innerHTML = LAYERS.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
