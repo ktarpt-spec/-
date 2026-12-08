@@ -43,8 +43,8 @@ const NO_THERAPIST = '覚えていない・特にいない';
 const TARGETS = {
   nps:      { pass: 20, top: 40, unit: 'pt' },
   pgic:     { pass: 60, top: 80, unit: '%' },
-  nrs30:    { pass: 70, top: 85, unit: '%' },
-  nrs50:    { pass: 50, top: 70, unit: '%' },
+  pain1:    { pass: 70, top: 85, unit: '%' },
+  painfree: { pass: 50, top: 70, unit: '%' },
   life:     { pass: 60, top: 80, unit: '%' },
   selfcare: { pass: 60, top: 80, unit: '%' },
   diary:    { pass: 60, top: 80, unit: '%' },
@@ -62,6 +62,11 @@ const AGREE5 = ['とてもそう思う', 'そう思う', 'どちらともいえ�
 const NA = '該当しない';
 const LONG_PERIODS = ['3〜6ヶ月', '6〜9ヶ月', '9〜12ヶ月', '1年以上'];
 const DIARY_ACTIVE = ['ほぼ毎日', '週に数回'];
+// 痛みの程度（言葉の5段階）。上から0〜4段階目。2段階目以上＝日常生活に支障あり
+const PAIN5 = ['痛みなし', '日常生活には支障がない痛み', '日常生活にやや支障の出る程度の痛み',
+  '日常生活に大きな支障の出る痛み', '日常生活が困難な痛み'];
+const VALUE5 = ['十分に感じる', '感じる', 'どちらともいえない', 'あまり感じない', '全く感じない'];
+const VALUE_OK = ['十分に感じる', '感じる'];
 const PICK_ONE = 'それぞれ、当てはまるものを1つお選びください。';
 
 // 質問文はすべて「？」で終える（任意の設問は「？（任意）」）
@@ -91,7 +96,7 @@ function buildSurvey() {
           title: 'その点数に最も影響したことは何ですか？（2つまで）',
           choices: ['症状の改善・効果', '施術・技術の質', '説明のわかりやすさ', 'スタッフの対応・気遣い',
             '担当者間の引き継ぎ', '自宅での運動（セルフケア）の指導', '認知行動療法・ダイアリー', '料金・費用',
-            '通いやすさ（立地・予約・時間）', '院内の清潔さ・雰囲気'] },
+            '予約の取りやすさ・待ち時間', '立地・通いやすさ', '院内の清潔さ・雰囲気'] },
       ],
     },
     {
@@ -102,12 +107,12 @@ function buildSurvey() {
           title: '通い始めた頃と比べて、今の症状はいかがですか？',
           choices: ['非常に良くなった', 'かなり良くなった', '少し良くなった', '変わらない',
             '少し悪くなった', 'かなり悪くなった', '非常に悪くなった'] },
-        { key: 'nrs_before', type: 'scale', min: 0, max: 10, labels: ['痛みなし', '想像できる最悪の痛み'],
+        { key: 'pain_before', type: 'choice',
           title: '通い始めた頃の、ふだんの痛みはどのくらいでしたか？',
-          help: '0＝痛みなし、10＝想像できる最悪の痛み' },
-        { key: 'nrs_now', type: 'scale', min: 0, max: 10, labels: ['痛みなし', '想像できる最悪の痛み'],
+          help: 'いちばん近いものを1つお選びください。', choices: PAIN5.slice() },
+        { key: 'pain_now', type: 'choice',
           title: '最近1週間の、ふだんの痛みはどのくらいですか？',
-          help: '0＝痛みなし、10＝想像できる最悪の痛み' },
+          help: 'いちばん近いものを1つお選びください。', choices: PAIN5.slice() },
         { key: 'life', type: 'choice',
           title: '痛みのためにできなかったこと・諦めていたこと（仕事・家事・趣味・外出・睡眠など）が、できるようになってきましたか？',
           choices: ['十分できるようになった', 'かなりできるようになった', '少しできるようになった',
@@ -153,7 +158,15 @@ function buildSurvey() {
         agree('s_care', '身体の状態や気持ちに寄り添った対応をしてもらえていますか？', { group: 'S（気遣い・サービス）' }),
         agree('s_talk', '不安や要望を、遠慮せずに相談できますか？', { group: 'S（気遣い・サービス）' }),
         agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じますか？', { group: 'S（気遣い・サービス）' }),
-        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえていますか？', { group: 'S（気遣い・サービス）' }),
+      ],
+    },
+    {
+      title: '予約・待ち時間について',
+      help: PICK_ONE,
+      items: [
+        agree('s_reserve', '希望する日時に、予約が取りやすいですか？', { group: 'S（予約・待ち時間）' }),
+        agree('s_wait', '来院してから施術が始まるまでの待ち時間は、気にならない程度ですか？', { group: 'S（予約・待ち時間）' }),
+        agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえていますか？', { group: 'S（予約・待ち時間）' }),
       ],
     },
     {
@@ -170,9 +183,12 @@ function buildSurvey() {
         { key: 'csat', type: 'choice',
           title: '総合的に見て、' + CONFIG.brand + 'にどのくらい満足していますか？',
           choices: ['非常に満足', '満足', 'どちらともいえない', 'やや不満', '不満'] },
-        { key: 'value', type: 'choice',
-          title: 'お支払いいただいている費用に対して、それに見合う価値を感じますか？',
-          choices: ['十分に感じる', '感じる', 'どちらともいえない', 'あまり感じない', '全く感じない'] },
+        { key: 'value_outcome', type: 'choice',
+          title: '治療の成果（痛みや体の改善）だけで考えると、お支払いいただいている費用に見合う価値を感じますか？',
+          choices: VALUE5.slice() },
+        { key: 'value_total', type: 'choice',
+          title: '説明やスタッフの対応、通いやすさなども含めて総合的に考えると、費用に見合う価値を感じますか？',
+          choices: VALUE5.slice() },
         { key: 'retain', type: 'choice',
           title: '治療期間が終わった後も、体のメンテナンスのために通い続けたいと思いますか？',
           choices: ['ぜひ続けたい', '条件が合えば続けたい', 'まだわからない', '続けるつもりはない', 'すでに継続（再契約）している'] },
@@ -250,7 +266,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約8分（選択式が中心です。最後の自由記述はすべて任意です）',
+    '・所要時間：約9分（選択式が中心です。最後の自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
@@ -396,14 +412,16 @@ function share(rows, key, okValues, exclude) {
   return { n: vals.length, value: ok / vals.length * 100 };
 }
 
-function nrsShare(rows, threshold) {
-  const pairs = rows.map(function (r) { return [num(r.nrs_before), num(r.nrs_now)]; })
-    .filter(function (p) { return !isNaN(p[0]) && !isNaN(p[1]) && p[0] > 0; });
-  if (!pairs.length) return null;
-  const ok = pairs.filter(function (p) { return (p[0] - p[1]) / p[0] >= threshold; }).length;
-  const avgB = pairs.reduce(function (s, p) { return s + p[0]; }, 0) / pairs.length;
-  const avgA = pairs.reduce(function (s, p) { return s + p[1]; }, 0) / pairs.length;
-  return { n: pairs.length, value: ok / pairs.length * 100, before: avgB, after: avgA };
+// 痛みの程度（5段階）の変化。mode='step'：1段階以上軽くなった割合（通い始めに痛みがあった人）
+//                             mode='free'：生活の支障がなくなった割合（通い始めに支障があった人）
+function painShare(rows, mode) {
+  const all = rows.map(function (r) { return [PAIN5.indexOf(r.pain_before), PAIN5.indexOf(r.pain_now)]; })
+    .filter(function (p) { return p[0] >= 0 && p[1] >= 0; });
+  const base = all.filter(function (p) { return mode === 'free' ? p[0] >= 2 : p[0] >= 1; });
+  if (!base.length) return null;
+  const ok = base.filter(function (p) { return mode === 'free' ? p[1] <= 1 : p[0] - p[1] >= 1; }).length;
+  const impaired = function (i) { return all.filter(function (p) { return p[i] >= 2; }).length / all.length * 100; };
+  return { n: base.length, value: ok / base.length * 100, before: impaired(0), after: impaired(1) };
 }
 
 // 誤差（95%）を引いても基準を超えていれば「確実」、超えていなければ「誤差内」
@@ -437,6 +455,12 @@ function pearson(xs, ys) {
     syy += (ys[i] - my) * (ys[i] - my);
   }
   return (sxx && syy) ? sxy / Math.sqrt(sxx * syy) : NaN;
+}
+
+function r2(v) {
+  if (isNaN(v)) return '－';
+  const s = v.toFixed(2);
+  return s === '-0.00' ? '0.00' : s;
 }
 
 function fmt(v, unit) {
@@ -476,10 +500,11 @@ function computeKpis(rows) {
     share(longRows, 'pgic', ['非常に良くなった', 'かなり良くなった']), TARGETS.pgic, '');
   add('成果', '改善率（「かなり良くなった」以上）', '全員',
     share(rows, 'pgic', ['非常に良くなった', 'かなり良くなった']), TARGETS.pgic, '');
-  const n30 = nrsShare(longRows, 0.3);
-  add('成果', '痛み(NRS)が30%以上軽減した人の割合', '通院3ヶ月以上', n30, TARGETS.nrs30,
-    n30 ? '平均NRS ' + n30.before.toFixed(1) + '→' + n30.after.toFixed(1) + ' ' : '');
-  add('成果', '痛み(NRS)が50%以上軽減した人の割合', '通院3ヶ月以上', nrsShare(longRows, 0.5), TARGETS.nrs50, '');
+  const p1 = painShare(longRows, 'step');
+  add('成果', '痛みが1段階以上軽くなった人の割合', '通院3ヶ月以上', p1, TARGETS.pain1,
+    p1 ? '生活に支障のある痛みの人 ' + fmt(p1.before, '%') + '→' + fmt(p1.after, '%') + ' ' : '');
+  add('成果', '生活の支障がなくなった人の割合（通い始めに支障があった人のうち）', '通院3ヶ月以上',
+    painShare(longRows, 'free'), TARGETS.painfree, '');
   add('成果', '生活の回復（「かなりできる」以上）', '通院3ヶ月以上',
     share(longRows, 'life', ['十分できるようになった', 'かなりできるようになった'],
       ['該当しない（もともと生活に支障はない）']), TARGETS.life, '');
@@ -501,8 +526,10 @@ function computeKpis(rows) {
 
   // 4. 価値・継続
   add('総合', '総合満足度（「非常に満足」）', '全員', share(rows, 'csat', ['非常に満足']), TARGETS.csat, '');
-  add('価値', '費用に見合う価値（「感じる」以上）', '全員',
-    share(rows, 'value', ['十分に感じる', '感じる']), TARGETS.value, '');
+  add('価値', '成果に見合う価値（「感じる」以上）', '全員',
+    share(rows, 'value_outcome', VALUE_OK), TARGETS.value, '');
+  add('価値', '総合的に見た価値（「感じる」以上）', '全員',
+    share(rows, 'value_total', VALUE_OK), TARGETS.value, '');
   add('継続', '継続意向（「ぜひ続けたい」＋再契約済み）', '全員',
     share(rows, 'retain', ['ぜひ続けたい', 'すでに継続（再契約）している']), TARGETS.retain, '');
   add('継続', '第一選択率（痛みで困ったら最初に' + CONFIG.brand + '）', '全員',
@@ -511,15 +538,21 @@ function computeKpis(rows) {
   // 5. 重要度×満足度（NPSとの相関で重要度を推定）
   const score = {};
   AGREE5.forEach(function (c, i) { score[c] = 5 - i; });
-  const imp = agreeItems.map(function (q) {
+  const vscore = {};
+  VALUE5.forEach(function (c, i) { vscore[c] = 5 - i; });
+  const corr = function (key, yOf) {
     const xs = [], ys = [];
     rows.forEach(function (r) {
-      const s = score[r[q.key]];
-      const y = num(r.nps);
-      if (s !== undefined && !isNaN(y)) { xs.push(s); ys.push(y); }
+      const s = score[r[key]];
+      const y = yOf(r);
+      if (s !== undefined && y !== undefined && !isNaN(y)) { xs.push(s); ys.push(y); }
     });
+    return pearson(xs, ys);
+  };
+  const imp = agreeItems.map(function (q) {
     const tb = share(rows, q.key, ['とてもそう思う'], [NA]);
-    return { q: q, r: pearson(xs, ys), topbox: tb ? tb.value : NaN };
+    return { q: q, r: corr(q.key, function (r) { return num(r.nps); }),
+      rv: corr(q.key, function (r) { return vscore[r.value_total]; }), topbox: tb ? tb.value : NaN };
   });
   const rs = imp.map(function (x) { return x.r; }).filter(function (v) { return !isNaN(v); }).sort(function (a, b) { return a - b; });
   const med = rs.length ? rs[Math.floor(rs.length / 2)] : NaN;
@@ -531,7 +564,22 @@ function computeKpis(rows) {
       const good = x.topbox >= TARGETS.topbox.pass;
       label = important ? (good ? '強み（維持・PR）' : '★最優先で改善') : (good ? '維持' : '改善（優先度中）');
     }
-    return [x.q.group, x.q.title, isNaN(x.r) ? '－' : x.r.toFixed(2), fmt(x.topbox, '%'), label];
+    return [x.q.group, x.q.title, r2(x.r), fmt(x.topbox, '%'), label, r2(x.rv)];
+  });
+
+  // 5b. 費用に見合う価値の内訳（成果に対して × 総合的に）
+  const VQ = [
+    [true, true, '成果にも総合にも価値を感じる', '強み。紹介や再契約の案内に活かす'],
+    [true, false, '成果には感じるが、総合では感じない', '成果は出ている。料金体系・予約・待ち時間・接遇など、成果以外を見直す'],
+    [false, true, '総合では感じるが、成果には感じない', '対応には満足。改善の実感を高める（経過の見える化・説明・治療計画）'],
+    [false, false, 'どちらにも感じない', '最優先。改善が出ているかを確認し、出ていなければ治療計画を見直す'],
+  ];
+  const vrows = rows.filter(function (r) { return VALUE5.indexOf(r.value_outcome) >= 0 && VALUE5.indexOf(r.value_total) >= 0; });
+  const valueSplit = VQ.map(function (v) {
+    const k = vrows.filter(function (r) {
+      return (VALUE_OK.indexOf(r.value_outcome) >= 0) === v[0] && (VALUE_OK.indexOf(r.value_total) >= 0) === v[1];
+    }).length;
+    return [v[2], k, vrows.length ? fmt(k / vrows.length * 100, '%') : '－', v[3]];
   });
 
   // 6. 点数の理由（推奨者・中立者・批判者別）
@@ -585,7 +633,8 @@ function computeKpis(rows) {
       cross.push([v, sub.length, s ? fmt(s.value, 'pt') : '－',
         pct('pgic', ['非常に良くなった', 'かなり良くなった']),
         pct('csat', ['非常に満足']),
-        pct('value', ['十分に感じる', '感じる']),
+        pct('value_outcome', VALUE_OK),
+        pct('value_total', VALUE_OK),
         pct('retain', ['ぜひ続けたい', 'すでに継続（再契約）している']),
         pct('first', [CONFIG.brand]),
         sub.length && sub.length < 30 ? '参考値（n<30）' : '']);
@@ -610,7 +659,8 @@ function computeKpis(rows) {
   const therapists = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; })
     .map(function (k) { return [k, tally[k], picked ? fmt(tally[k] / picked * 100, '%') : '－']; });
 
-  return { n: rows.length, kpi: kpi, matrix: matrix, drivers: drivers, groups: groups, cross: cross, therapists: therapists };
+  return { n: rows.length, kpi: kpi, matrix: matrix, valueSplit: valueSplit, drivers: drivers, groups: groups,
+    cross: cross, therapists: therapists };
 }
 
 function writeSummary(form, t) {
@@ -620,7 +670,7 @@ function writeSummary(form, t) {
   let sh = ss.getSheetByName('KPIサマリー');
   if (sh) sh.clear(); else sh = ss.insertSheet('KPIサマリー', 0);
 
-  const W = 9;
+  const W = 10;
   const out = [];
   function line(cells) {
     const row = cells.slice(0, W);
@@ -634,15 +684,20 @@ function writeSummary(form, t) {
   t.kpi.forEach(line);
   line([]);
   line(['■ 重要度×満足度（重要度＝NPSとの相関、満足度＝「とてもそう思う」の割合）']);
-  line(['領域', '項目', '重要度(相関)', '最高評価の割合', '打ち手']);
+  line(['領域', '項目', '重要度(相関)', '最高評価の割合', '打ち手', '総合的な価値との相関']);
   t.matrix.forEach(line);
+  line(['※「総合的な価値との相関」が高い項目ほど、良くなると「費用に見合う」と感じる人が増えやすい']);
+  line([]);
+  line(['■ 費用に見合う価値の内訳（成果に対して × 総合的に）']);
+  line(['区分', '人数', '割合', '打ち手']);
+  t.valueSplit.forEach(line);
   line([]);
   line(['■ 点数に影響したこと（各グループのうち、その項目を選んだ人の割合）']);
   line(['理由'].concat(Object.keys(t.groups).map(function (g) { return g + ' n=' + t.groups[g].length; })));
   t.drivers.forEach(line);
   line([]);
   line(['■ クロス集計（属性ごとの主要指標）']);
-  line(['区分', '回答数', 'NPS', '改善率', '総合満足(非常に満足)', '費用に見合う価値', '継続意向', '第一選択率', '備考']);
+  line(['区分', '回答数', 'NPS', '改善率', '総合満足(非常に満足)', '成果に見合う価値', '総合的な価値', '継続意向', '第一選択率', '備考']);
   t.cross.forEach(line);
   if (t.therapists.length) {
     line([]);
