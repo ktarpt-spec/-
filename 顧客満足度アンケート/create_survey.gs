@@ -81,12 +81,8 @@ function agree(key, title, opt) {
 function buildSurvey() {
   return [
     {
-      title: null, // 1ページ目（院を選んだ直後にNPSを聞く。ほかの設問より先に）
+      title: null, // 1ページ目（NPSは必ず最初に聞く）
       items: [
-        { key: 'clinic', type: 'choice', onlyIf: function () { return CONFIG.clinics.length > 0; },
-          title: 'ご利用の院はどちらですか？',
-          help: '院ごとのURLから開いた方は、すでに選ばれています。',
-          choices: CONFIG.clinics },
         { key: 'nps', type: 'scale', min: 0, max: 10, labels: ['全く勧めない', 'ぜひ勧めたい'],
           title: '「' + CONFIG.brand + '」を、ご家族やご友人に勧める可能性はどのくらいありますか？',
           help: '0（全く勧めない）〜10（ぜひ勧めたい）の中からお選びください。' },
@@ -206,6 +202,10 @@ function buildSurvey() {
       title: 'あなたについて',
       help: '集計のためにお伺いします。匿名のため、個人が特定されることはありません。',
       items: [
+        { key: 'clinic', type: 'choice', onlyIf: function () { return CONFIG.clinics.length > 0; },
+          title: 'ご利用の院はどちらですか？',
+          help: '院ごとのURLから開いた方は、すでに選ばれています。',
+          choices: CONFIG.clinics },
         { key: 'period', type: 'choice',
           title: '通院を始めてから、どのくらいになりますか？',
           choices: ['1ヶ月未満', '1〜3ヶ月'].concat(LONG_PERIODS) },
