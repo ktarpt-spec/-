@@ -190,7 +190,29 @@ function buildSurvey() {
       ],
     },
     {
-      title: 'あなたについて',
+      title: 'ご意見をお聞かせください',
+      items: [
+        { key: 'improve', type: 'paragraph', required: false,
+          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】はありますか？（任意）' },
+        { key: 'praise', type: 'paragraph', required: false,
+          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】はありますか？（任意）' },
+        CONFIG.therapists.length ? {
+          key: 'therapist', type: 'choice', required: false, other: true,
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
+          help: '1人お選びください。一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
+          choices: CONFIG.therapists.concat([NO_THERAPIST]),
+        } : {
+          key: 'therapist', type: 'text', required: false,
+          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
+          help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。',
+        },
+        { key: 'other', type: 'paragraph', required: false,
+          title: 'その他、何か伝えたいことはありますか？（任意）',
+          help: 'ご自由にお書きください。' },
+      ],
+    },
+    {
+      title: '最後に、あなたについて', // 顧客情報は最後に聞く
       help: '集計のためにお伺いします。匿名のため、個人が特定されることはありません。',
       items: [
         { key: 'clinic', type: 'choice', onlyIf: function () { return CONFIG.clinics.length > 0; },
@@ -218,28 +240,6 @@ function buildSurvey() {
           choices: ['20代以下', '30代', '40代', '50代', '60代', '70代', '80代以上', '回答しない'] },
       ],
     },
-    {
-      title: '最後に、ご意見をお聞かせください',
-      items: [
-        { key: 'improve', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【改善したらもっと良くなる点】はありますか？（任意）' },
-        { key: 'praise', type: 'paragraph', required: false,
-          title: 'サービスやスタッフの対応、院内の環境などで、【すごいと思う、良い点】はありますか？（任意）' },
-        CONFIG.therapists.length ? {
-          key: 'therapist', type: 'choice', required: false, other: true,
-          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
-          help: '1人お選びください。一覧にない場合は「その他」に名前をお書きください。スタッフの励みと表彰に活用させていただきます。',
-          choices: CONFIG.therapists.concat([NO_THERAPIST]),
-        } : {
-          key: 'therapist', type: 'text', required: false,
-          title: '痛みの改善に一番力になってくれたセラピストは、どなたですか？（任意）',
-          help: '名字やニックネームだけでも構いません。スタッフの励みと表彰に活用させていただきます。',
-        },
-        { key: 'other', type: 'paragraph', required: false,
-          title: 'その他、何か伝えたいことはありますか？（任意）',
-          help: 'ご自由にお書きください。' },
-      ],
-    },
   ];
 }
 
@@ -257,7 +257,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約8分（選択式が中心です。最後の自由記述はすべて任意です）',
+    '・所要時間：約8分（選択式が中心です。自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
