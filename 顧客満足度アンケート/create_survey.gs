@@ -123,9 +123,6 @@ function buildSurvey() {
           title: '最近1週間、痛みは生活の楽しみをどのくらい妨げましたか？', help: PEG_HELP },
         { key: 'peg_activity', type: 'scale', min: 0, max: 10, labels: ['全く妨げなかった', '完全に妨げた'],
           title: '最近1週間、痛みは日常の活動（仕事・家事・外出など）をどのくらい妨げましたか？', help: PEG_HELP },
-        { key: 'expect', type: 'choice',
-          title: 'このまま通い続けると、さらに良くなると感じますか？',
-          choices: FEEL5.slice() },
         { key: 'selfcare', type: 'choice',
           title: 'ご自宅での運動（セルフケア）は、どのくらいできていますか？',
           choices: FREQ5.concat(['運動の指導を受けていない']) },
@@ -146,41 +143,24 @@ function buildSurvey() {
       title: '認知行動療法・ダイアリーについて',
       help: '痛みへの考え方や、日々の記録（ダイアリー）についてお伺いします。' + PICK_ONE,
       items: [
-        { key: 'k_diary_use', type: 'choice',
-          title: 'ダイアリー（日々の痛みや生活の記録）は、どのくらい記入していますか？',
-          choices: FREQ5.concat(['ダイアリーを使っていない・知らない']) },
-        agree('k_diary', 'ダイアリーは、体の状態や痛みのパターンに気づくのに役立っていますか？',
-          { group: 'K（認知・ダイアリー）', na: true, help: 'ダイアリーを使っていない方は「該当しない」をお選びください。' }),
+        agree('k_diary', 'ダイアリー（日々の痛みや生活の記録）は、体の状態や痛みのパターンに気づくのに役立っていますか？',
+          { group: 'K（認知・ダイアリー）', na: true, help: 'ダイアリーを使っていない・知らない方は「該当しない」をお選びください。' }),
         agree('k_cbt', '認知行動療法（痛みへの考え方や生活習慣を一緒に見直す時間）は、痛みの改善に役立っていますか？',
           { group: 'K（認知・ダイアリー）', na: true, help: '受けていない、またはわからない場合は「該当しない」をお選びください。' }),
         agree('k_mind', '痛みに対する考え方や向き合い方は、良い方向に変わりましたか？', { group: 'K（認知・ダイアリー）' }),
       ],
     },
     {
-      title: 'スタッフの対応・気遣いについて',
+      // 挨拶・身だしなみは差が出にくいので、スタッフ用チェックリストと覆面調査で見る
+      title: 'スタッフの対応・予約・院内環境について',
       help: PICK_ONE,
       items: [
-        agree('s_greet', '挨拶やお出迎え・お見送りは気持ちよいですか？', { group: 'S（気遣い・サービス）' }),
-        agree('s_care', '身体の状態や気持ちに寄り添った対応をしてもらえていますか？', { group: 'S（気遣い・サービス）' }),
+        agree('s_care', '名前や前回の話を覚えているなど、自分の体の状態や気持ちをわかって対応してもらえていると感じますか？', { group: 'S（気遣い・サービス）' }),
         agree('s_talk', '不安や要望を、遠慮せずに相談できますか？', { group: 'S（気遣い・サービス）' }),
-        agree('s_personal', '名前で呼ぶ、前回の話を覚えているなど、「自分を大切にしてくれている」と感じますか？', { group: 'S（気遣い・サービス）' }),
-      ],
-    },
-    {
-      title: '予約・待ち時間について',
-      help: PICK_ONE,
-      items: [
         agree('s_reserve', '希望する日時に、予約が取りやすいですか？', { group: 'S（予約・待ち時間）' }),
         agree('s_wait', '来院してから施術が始まるまでの待ち時間は、気にならない程度ですか？', { group: 'S（予約・待ち時間）' }),
         agree('s_booking', '予約やLINEでの連絡に、すぐ対応してもらえていますか？', { group: 'S（予約・待ち時間）' }),
-      ],
-    },
-    {
-      title: '院内環境・清潔感について',
-      help: PICK_ONE,
-      items: [
         agree('c_clean', '院内（受付・施術室・トイレなど）は清潔に保たれていますか？', { group: 'C（清潔感）' }),
-        agree('c_staff', 'スタッフの身だしなみ（髪・爪・ユニフォーム・においなど）に清潔感がありますか？', { group: 'C（清潔感）' }),
       ],
     },
     {
@@ -277,7 +257,7 @@ function description() {
     '私たちは「痛みでお困りの方が、最初に選ぶ場所」になることを目指しています。',
     '皆さまの率直なお声を、治療とサービスの改善に必ず活かしてまいります。',
     '',
-    '・所要時間：約9分（選択式が中心です。最後の自由記述はすべて任意です）',
+    '・所要時間：約8分（選択式が中心です。最後の自由記述はすべて任意です）',
     '・このアンケートは匿名です。お名前やご連絡先は伺いません。',
     '　回答内容によってご本人が特定されることはありません。',
     '・回答期限：' + CONFIG.deadline,
@@ -529,10 +509,8 @@ function computeKpis(rows) {
     peg ? '平均PEG ' + peg.avg.toFixed(1) + ' ' : '');
   add('成果', 'セルフケア実践率（週3日以上）', '全員',
     share(rows, 'selfcare', ACTIVE), TARGETS.selfcare, '');
-  add('成果', '改善の見込み（「とても感じる」）', '全員',
-    share(rows, 'expect', [FEEL5[0]]), TARGETS.topbox, '');
-  add('認知', 'ダイアリー記入率（週3日以上）', '全員',
-    share(rows, 'k_diary_use', ACTIVE), TARGETS.diary, '');
+  add('認知', 'ダイアリー利用率（「該当しない」以外）', '全員',
+    share(rows, 'k_diary', AGREE5), TARGETS.diary, '');
 
   // 3. Q・S・C（最高評価＝「とてもそう思う」の割合）
   const agreeItems = [];
@@ -636,7 +614,7 @@ function computeKpis(rows) {
     ['痛みの期間（慢性度）', 'chronic', null],
     ['年代（3区分）', 'age3', ['50代以下', '60代', '70代以上']],
     ['性別', 'gender', ['女性', '男性']],
-    ['ダイアリーの記入', 'k_diary_use', null],
+    ['ダイアリーが役立っているか', 'k_diary', null],
     ['認知行動療法が役立っているか', 'k_cbt', null],
   ];
   rows.forEach(function (r) { if (AGE3[r.age]) r.age3 = AGE3[r.age]; });
