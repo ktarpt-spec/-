@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【ストーリー型・デザインイメージ】整痛院ふっか 銀座院｜年内限定 初回500円</title>
+<style>
+:root{
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","IPAPMincho","IPAMincho",serif;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","IPAPGothic",sans-serif;
+  --bg:#fffaf3; --alt:#f6eee4; --card:#ffffff; --ink:#3b302b; --ink2:#6b5d55; --line:#e6d9cb;
+  --accent:#b4503a; --accent-soft:#f8e4da; --teal:#2f5d62; --line-green:#06c755; --tbd:#fff1a8;
+}
+*{box-sizing:border-box}
+html{background:#e9e2d8}
+body{margin:0 auto;max-width:480px;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","IPAPGothic","Yu Gothic",Meiryo,sans-serif;
+  font-size:17px;line-height:1.9;letter-spacing:.02em;padding-bottom:96px;-webkit-text-size-adjust:100%}
+mark.tbd{background:var(--tbd);color:inherit;padding:0 2px;border-radius:2px}
+.sec{padding:44px 22px}
+.sec.alt{background:var(--alt)}
+h1{font-size:34px;line-height:1.45;margin:6px 0 14px;letter-spacing:.04em;color:var(--ink)}
+h2{font-size:23px;line-height:1.6;text-align:center;margin:0 0 26px;color:var(--teal)}
+h2::after{content:"";display:block;width:40px;height:3px;background:var(--accent);margin:14px auto 0;border-radius:2px}
+h3{font-size:18px;line-height:1.6;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 18px}
+.badge{background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:9px 12px;border-radius:999px;line-height:1.5;margin:0 0 18px}
+.eyebrow{display:inline-block;color:var(--teal);font-weight:700;border-bottom:2px solid var(--teal);margin-bottom:6px;font-size:16px}
+.lead{font-size:19px;font-weight:700;line-height:1.75}
+.ph{border:2px dashed #cdbba8;background:repeating-linear-gradient(135deg,#f3e9dd 0 10px,#efe3d5 10px 20px);border-radius:14px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--ink2);font-size:14px;margin:6px 0 22px}
+.note{font-size:14px;color:var(--ink2);line-height:1.7}
+.point{background:var(--card);border-left:5px solid var(--accent);padding:14px 16px;font-weight:700;border-radius:0 10px 10px 0}
+blockquote{margin:0 0 18px;background:var(--card);border-radius:12px;padding:16px 18px;color:var(--ink);font-weight:500;border:1px solid var(--line)}
+.sign{font-weight:700;color:var(--teal);font-size:15px}
+.check{list-style:none;margin:0 0 20px;padding:0}
+.check li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 48px;margin-bottom:10px;line-height:1.65}
+.check li::before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border:2px solid var(--accent);border-radius:5px;color:var(--accent);font-weight:900;font-size:15px;line-height:19px;text-align:center}
+.feature{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.feature .no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.feature p{margin:0;font-size:16px;color:var(--ink2);line-height:1.8}
+.voice{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:#efe3d5;border:2px dashed #cdbba8;font-size:12px;color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.vbody{flex:1}
+.who{font-weight:700;margin:0 0 8px;font-size:15px}
+.lines i{display:block;height:9px;background:#eee4d9;border-radius:5px;margin-bottom:8px}
+.lines i:nth-child(3){width:65%}
+.src{font-size:12px;color:var(--ink2);margin:6px 0 0;line-height:1.6}
+.steps{list-style:none;margin:0 0 16px;padding:0;position:relative}
+.steps li{display:flex;gap:14px;padding-bottom:16px;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.sn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps p{margin:0;font-size:15px;color:var(--ink2);line-height:1.7}
+.offer{background:var(--card);border:3px solid var(--accent);border-radius:16px;padding:18px 18px 8px;margin:4px 0 20px;box-shadow:0 6px 18px rgba(180,80,58,.12)}
+.offer-label{background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center;border-radius:8px;padding:6px;font-size:16px}
+.offer-includes{font-size:14px;color:var(--ink2);text-align:center;margin:10px 0 0}
+.offer-price{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.regular{font-size:14px;color:var(--ink2);text-decoration:line-through}
+.arrow{color:var(--accent);font-size:13px}
+.now{color:var(--accent);font-weight:700;font-size:20px;line-height:1}
+.now b{font-size:56px;letter-spacing:0}
+.now small{font-size:13px;color:var(--ink2);font-weight:400}
+.offer-points{list-style:none;padding:0;margin:8px 0 6px}
+.offer-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;padding:7px 0;border-top:1px dashed var(--line)}
+.pt{flex:none;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-top:3px}
+.cta{margin:8px 0 6px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;padding:13px 10px;margin-bottom:12px;min-height:68px}
+.btn-main{font-size:19px;font-weight:700;line-height:1.4}
+.btn-sub{font-size:13px;line-height:1.4;margin-top:2px}
+.btn-line{background:var(--line-green);color:#fff;box-shadow:0 4px 0 #04a045}
+.btn-tel{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.cta-note{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:0}
+.guarantee{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:18px}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:14px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;outline:2px solid var(--teal);outline-offset:3px}
+.guarantee p{margin:0;font-size:15px;line-height:1.75}
+.qa{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+.qa p{display:flex;gap:10px;margin:0;line-height:1.7}
+.qa .q{font-weight:700;margin-bottom:8px}
+.qa .a{font-size:15.5px;color:var(--ink2)}
+.qa .ic{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qa .q .ic{background:var(--teal)}
+.qa .a .ic{background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{width:5.5em;color:var(--teal);white-space:nowrap}
+.sec-fv{padding-top:22px}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;max-width:480px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.96);border-top:1px solid var(--line);z-index:10}
+.sticky a{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 4px;font-size:16px}
+.sticky .s-line{background:var(--line-green);color:#fff;flex:1.4}
+.sticky .s-tel{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+
+.letter{background:#fffdf8;padding-top:36px;padding-bottom:36px}
+.letter + .letter{border-top:0}
+.letter + .letter::before{content:"＊　＊　＊";display:block;text-align:center;color:#c9b8a5;letter-spacing:.3em;font-size:13px;margin:-14px 0 26px}
+.sec-top{background:linear-gradient(#f6ede2,#fffdf8 70%) !important;padding-top:22px}
+.sec-top .eyebrow{font-family:var(--serif);border-bottom-color:var(--accent);color:var(--accent)}
+.sec-top h1{font-family:var(--serif);font-size:38px;line-height:1.4;letter-spacing:.02em;margin:10px 0 12px}
+.sec-top .lead{font-family:var(--serif);font-size:19px}
+.story{font-family:var(--serif);font-size:17.5px;line-height:2.05;margin:0 0 20px}
+.dialog{font-family:var(--serif);font-size:19px;line-height:1.85;font-weight:700;color:#7d3424;margin:4px 0 22px;padding:2px 0 2px 16px;border-left:3px solid #e3b7a8}
+.big{font-family:var(--serif);font-size:25px;line-height:1.7;font-weight:700;text-align:center;margin:34px 0 34px;color:var(--ink)}
+.sub{font-size:18.5px;margin:34px 0 14px;line-height:1.6}
+.sub span{background:linear-gradient(transparent 62%,#f7d9cc 62%);padding:0 2px}
+.tried{list-style:none;padding:16px 16px 6px;margin:0 0 22px;background:#f5f0ea;border-radius:12px}
+.tried li{position:relative;padding:0 0 10px 34px;font-size:16px;line-height:1.7;color:#5d514a}
+.tried li::before{content:"×";position:absolute;left:2px;top:1px;width:22px;height:22px;border-radius:50%;background:#b9aea4;color:#fff;font-weight:700;font-size:14px;line-height:22px;text-align:center}
+.disclaimer{font-size:12.5px;color:var(--ink2);background:#f3ece3;border-radius:8px;padding:8px 12px;line-height:1.6}
+.ba{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 4px;margin:4px 0 22px}
+.ba-h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.ba-h span:first-child{color:var(--ink2)}
+.ba-h span:last-child{color:var(--teal)}
+.ba-r{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ba-r:last-child{border-bottom:0}
+.ba-a{flex:1;margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.ba-b{flex:1;margin:0;font-size:14.5px;line-height:1.6;font-weight:700;color:var(--teal)}
+.ba-arrow{flex:none;color:var(--accent);font-size:11px}
+.ps{font-family:var(--serif);font-size:16.5px;line-height:1.95;margin:0 0 16px}
+.ps b{font-family:var(--sans);color:var(--accent);margin-right:8px}
+.sec-you .sign,.sec-ps .sign{text-align:right}
+.sec-you .sign{font-family:var(--serif)}
+
+.caption{font-family:var(--serif);font-size:14px;color:var(--ink2);line-height:1.75;margin:-8px 0 20px;padding-left:10px;border-left:2px solid var(--line)}
+.drop::first-letter{float:left;font-size:3.3em;line-height:1;margin:8px 8px 0 0;color:var(--accent);font-weight:700}
+.panel{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel li{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-size:15px;line-height:1.5;font-weight:700;color:var(--teal);display:flex;align-items:center;justify-content:center;min-height:62px}
+.coupon{margin:4px 0 22px}
+.coupon-cut{font-size:12px;color:var(--ink2);text-align:right;margin-bottom:4px}
+.coupon-in{border:3px dashed var(--accent);border-radius:12px;background:#fff;padding:16px 18px 12px}
+.coupon-t{text-align:center;font-size:22px;font-weight:700;color:var(--accent);margin:0}
+.coupon-c{text-align:center;font-size:13px;color:var(--ink2);margin:0 0 12px}
+.coupon-lead{background:var(--accent-soft);border-radius:8px;text-align:center;font-weight:700;padding:8px;font-size:15.5px;margin:0 0 12px}
+.coupon-row{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px;font-size:14.5px}
+.coupon-row span{flex:none}
+.coupon-row i{flex:1;border-bottom:1px solid #bba;height:1px;margin-bottom:6px}
+.coupon-f{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:6px 0 0}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
+</style>
+</head>
+<body>
+
+<section id="top" class="sec sec-top letter">
+  
+  <div class="badge">年内限定｜12月19日(土)23:59まで<br>銀座院 先着<mark class="tbd">【10】</mark>名様</div>
+  <div class="ph"><span><mark class="tbd">【イメージ写真／イラスト】</mark>お正月の神社。長い石段の下で笑う家族と、一段目に足をかけようとする女性の後ろ姿（※写真はイメージです）</span></div>
+  <p class="caption">「おばあちゃん、ほんとに登るの？」孫がつぶやく<br>「無理だって」息子が笑う。「母さんは去年、ここのベンチで待ってたんだから」</p>
+  <h1 style="font-size:30px">私が石段の前に立つと、<br>家族は笑った。<br>しかし、私が<br>登りはじめると——！</h1>
+  <p class="disclaimer">※この物語は、銀座院に寄せられるご相談の声をもとに構成したフィクションです。登場人物は架空の人物です。効果には個人差があります。</p>
+</section>
+
+<section id="laugh" class="sec sec-laugh letter">
+  
+  <p class="story drop">孫のさくらが、おみくじの話をしていたところでした。今年のお正月、私たち家族は、地元の八幡さまに初詣に来ていました。本殿までは、急な石段がおよそ200段あります。</p>
+  <p class="dialog">「じゃあ、お義母さんは、いつものベンチで待っていてくださいね」</p>
+  <p class="story">お嫁さんが、やさしくそう言ってくれました。去年も、その前の年も、私は石段の下のベンチで、家族が戻ってくるのを待っていたからです。</p>
+  <p class="story">でも、今年は違う。私は、そう決めていました。家族みんなが驚く顔を思い浮かべながら、私は石段の一段目の前に立ちました。</p>
+  <p class="dialog">「今年は、私も登るわ」</p>
+  <p class="story">一瞬の沈黙のあと、息子がふき出しました。</p>
+  <p class="dialog">「母さん、また冗談を」</p>
+  <p class="story">みんなも笑いました。誰も、私が登れるとは思っていなかったのです。</p>
+  <p class="story">「おばあちゃん、ほんとに登れるの？」孫が、お嫁さんに小声で聞いているのが聞こえました。</p>
+  <p class="dialog">「無理だって」と息子。「母さんは、この7年、ここを一段だって登ったことがないんだから。……でも見てみろよ。格好だけは、やる気まんまんだな」</p>
+  <p class="story">笑い声のなか、私はしゃがんで、靴ひもを結びなおしました。それから、銀座で教わったとおりに手すりにつかまって、ゆっくりと2つの体操をしました。</p>
+  <p class="dialog">「何それ、ラジオ体操？」と夫。</p>
+  <p class="dialog">「おばあちゃん、おもしろーい！」と孫。</p>
+  <p class="story">家族みんなが、笑いのうずに巻きこまれました。</p>
+</section>
+
+<section id="climb" class="sec sec-climb letter">
+  <h2>石段を登りはじめると</h2>
+  <p class="story">笑い声が、すっと消えました。</p>
+  <p class="story">私は一段目に、右足をのせました。背すじをのばして、足の付け根から、脚を前へ。教わったとおりに。二段目。三段目。後ろで、誰かが息をのむのがわかりました。</p>
+  <p class="story">登りながら、周りの音が遠くなっていきました。聞こえるのは、自分の呼吸と、遠くで鳴る鈴の音だけ。</p>
+  <p class="story">頭のなかに、この7年のことが次々とよみがえってきました。</p>
+  <p class="story">朝、ベッドから起き上がるのに5分かかった日。スーパーのカートにすがるように歩いた日。そして、去年のお正月。このベンチに座って、石段を登っていく家族の背中を見送った日。上から手を振る孫に、笑って手を振り返しながら、マスクの下で唇をかんでいたこと。</p>
+  <p class="big">もう、下で待つのは<br>おしまい。</p>
+  <p class="story">百段目の踊り場で、一度だけ足を止めて、深呼吸をしました。見上げると、本殿の屋根が見えました。そしてまた、一段ずつ。</p>
+</section>
+
+<section id="win" class="sec sec-win letter">
+  <h2>完全なる逆転！</h2>
+  <p class="story">最後の一段をのぼりきった瞬間、後ろから、わっと声があがりました。</p>
+  <p class="dialog">「おばあちゃん、すごーい！」</p>
+  <p class="story">孫が駆け上がってきて、私に抱きつきました。息子は、ぽかんと口をあけたまま。お嫁さんは目をうるませて、夫は黙って、私の背中をぽんぽんとたたきました。</p>
+  <p class="story">それからは、質問ぜめです。</p>
+  <p class="dialog">「母さん、いつの間に？」「どこか通ってたの？」「手術したの？」「なんで黙ってたのよ！」</p>
+  <p class="story">「ちょっと前までは、全然ダメだったのよ」と、私は答えました。</p>
+  <p class="dialog">「うそだろ」と息子が笑いました。「絶対、何かしてるって。それも、相当長いこと」</p>
+  <p class="story">「ほんの数か月よ」と私は言いました。「みんなを驚かせたくて、内緒にしていたの」</p>
+  <p class="story">そして、全部を話しました。</p>
+  <p class="dialog">「整痛院ふっかって、聞いたことある？ 東銀座にある整体院なんだけどね」</p>
+</section>
+
+<section id="how" class="sec sec-how letter">
+  <h2>どうやって、<br>石段を登れるようになったのか</h2>
+  <p class="story">それから私は、7年間ずっと痛みに悩んでいたことを話しました。</p>
+  <p class="story">腰が痛みはじめたのは、59歳のとき。やがて、股関節まで痛むようになりました。整形外科、整骨院、マッサージ、骨盤ベルト、サプリメント……。どれも、その場しのぎでした。病院では「年齢的なものですね」。私は、自分の体をあきらめていました。</p>
+  <p class="story">転機は、去年の秋。スマホに届いた、銀座院からのLINEでした。そこには、私と同じように腰と股関節の痛みに悩んでいた女性が、どうやって痛みの「原因」を知ったのかが書いてありました。</p>
+  <p class="story">何より心ひかれたのは、「痛い場所だけでなく、まず原因を探す」ということ。そして、「家でやるセルフケアは、一人ひとりに合わせて2つだけ」ということでした。何十種類もの体操を覚える必要はない。それなら、私にもできるかもしれない。</p>
+  <p class="story">初回は500円。だめでもともと。主治医の先生にも相談したうえで、私はLINEで申し込みました。</p>
+  <p class="story">初めての日。90分かけて、立ち方や歩き方、股関節がどこまで動くかを、ていねいに見てもらいました。検査が終わると、先生はこう言いました。</p>
+  <p class="dialog">「佐藤さんの場合、股関節の動きが硬くなった分を、腰がずっとかばってきたのかもしれません」</p>
+  <p class="story">7年間で初めて、自分の痛みに「理由」があるとわかった瞬間でした。</p>
+  <p class="story">教わったセルフケアは、本当に2つだけ。歯みがきのついでにできるくらい、簡単なものでした。続けるうちに、少しずつ、少しずつ、朝の起き上がりが楽になっていきました。雨の日に痛みがぶり返して落ちこんだこともありましたが、先生の「痛みには波があります。原因はわかっているから、大丈夫」という言葉に支えられました。</p>
+  <p class="story">そして、ある日、私は決めたのです。次のお正月は、あの石段を、自分の足で登ろう。家族には、内緒で。</p>
+</section>
+
+<section id="now" class="sec sec-now letter">
+  <h2>あれから、もうすぐ1年</h2>
+  <p class="story">痛みが、まったくなくなったわけではありません。寒い朝や、がんばりすぎた次の日には、腰が重たい日もあります。</p>
+  <p class="story">それでも、今の私には「次は、どこへ行こう」という楽しみがあります。春には、夫と念願の温泉旅行にも行きました。孫は、会うたびに「おばあちゃん、今年も一緒に石段登ろうね」と言ってくれます。</p>
+  <p class="note">※個人の体験を描いたフィクションです。効果には個人差があります。</p>
+</section>
+
+<section id="you" class="sec sec-you letter">
+  <h2>「年だから」と、<br>あきらめる前に</h2>
+  <p class="story">あなたも、去年までの私と同じように、石段の下のベンチで家族を待っているかもしれません。</p>
+  <p class="story">「年だから仕方ない」「もう、よくはならない」。その考えを、一度だけ、脇に置いてみてください。</p>
+  <p class="story">痛みには、理由があることが少なくありません。理由がわかれば、やるべきことが見えてきます。私に必要だったのは、特別な才能でも、強い意志でもなく、自分の痛みの「理由」を知ることでした。</p>
+  <p class="sign">佐藤美智子・66歳（物語の登場人物・架空）</p>
+</section>
+
+<section id="panel" class="sec sec-panel alt">
+  <h2>あなたのお悩みは、<br>どれですか？</h2>
+  <ul class="panel"><li>朝の腰のこわばり</li><li>立ち上がりの腰の痛み</li><li>歩き始めの股関節の痛み</li><li>長く歩けない</li><li>階段の上り下りがつらい</li><li>靴下・爪切りがつらい</li><li>お尻や脚のしびれ</li><li>手術をすすめられた</li></ul>
+  <p>当てはまるものを選んで、お申し込みのときにお知らせください。どのお悩みでも、初回は同じ500円です。</p>
+</section>
+
+<section id="offer" class="sec sec-offer">
+  <h2>院長より、<br>年内限定のご案内</h2>
+  <div class="ph"><span><mark class="tbd">【写真】</mark>髙橋院長のバストアップ（白衣・やわらかい表情）</span></div>
+  <p class="sign">整痛院ふっか 銀座院 院長　髙橋 翼（柔道整復師）</p>
+  <p>最後までお読みいただき、ありがとうございます。銀座院 院長の髙橋です。</p>
+  <p>佐藤さんの物語は架空のお話です。けれど、「家族と一緒に出かけたい」「下で待つのは、もう嫌だ」というお気持ちは、銀座院にいらっしゃる方から、私たちが実際にうかがってきたものです。<mark class="tbd">【実際によく聞く声か確認】</mark></p>
+  <p>年末は、寒さと忙しさで痛みが強くなりやすい時期です。次のお正月を、少しでも明るい気持ちで迎えていただくために、今回、10名様に限り、初回の検査と施術を500円でお受けすることにしました。女性スタッフも在籍していますので、安心してお越しください。</p>
+  
+  <div class="offer offer-detail">
+    <div class="offer-label">初回90分　検査＋施術</div>
+    <p class="offer-includes">カウンセリング・検査・原因のご説明・施術・セルフケア指導まで</p>
+    <div class="offer-price">
+      <span class="regular">通常<mark class="tbd">【○,○○○】</mark>円</span>
+      <span class="arrow">▶</span>
+      <span class="now"><b>500</b>円<small>（税込）</small></span>
+    </div>
+    <ul class="offer-points">
+      <li><span class="pt">保証</span><span>全額返金保証つき</span></li>
+      <li><span class="pt">特典</span><span>『股関節痛ハンドブック』＋非公開動画「股関節セルフケア3選」<mark class="tbd">【提供可否を確認】</mark></span></li>
+      <li><span class="pt">期限</span><span>12月19日(土)23:59まで</span></li>
+      <li><span class="pt">人数</span><span>先着<mark class="tbd">【10】</mark>名様</span></li>
+      <li><span class="pt">来院</span><span>ご来院は<mark class="tbd">【2027年1月31日(日)】</mark>までのご都合のよい日でOK</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="risk" class="sec sec-risk alt">
+  <h2>安心して<br>お申し込みいただくために</h2>
+  <div class="guarantee"><div class="seal">全額<br>返金<br>保証</div><div><h3>全額返金保証</h3><p>万が一、初回の施術にご満足いただけなかった場合は、初回料金を全額お返しいたします。<mark class="tbd">【返金の条件・手続きを確認のうえ記載】</mark></p></div></div>
+  <ul class="check"><li>無理な回数券のおすすめはいたしません。続けるかどうかは、あなたが決めてください<mark class="tbd">【方針を確認】</mark></li><li>動きやすい服装でお越しください<mark class="tbd">【着替え貸出の有無を確認】</mark></li><li>お支払いは<mark class="tbd">【現金・クレジットカード等、対応している方法を記載】</mark></li></ul>
+</section>
+
+<section id="coupon" class="sec sec-coupon">
+  <h2>お申し込みは、<br>LINEでクーポンを送るだけ</h2>
+  <div class="coupon"><div class="coupon-cut">✂ 切り取り線</div><div class="coupon-in"><p class="coupon-t">年内500円クーポン</p><p class="coupon-c">整痛院ふっか 銀座院</p><p class="coupon-lead">LINEで「年内500円クーポン」と送信</p><div class="coupon-row"><span>お名前</span><i></i></div><div class="coupon-row"><span>ご希望の日時（第2希望まで）</span><i></i></div><div class="coupon-row"><span>お悩み（上のリストから）</span><i></i></div><p class="coupon-f">お申し込み期限：12月19日(土)23:59／ご来院：<mark class="tbd">【2027年1月31日(日)】</mark>まで／先着<mark class="tbd">【10】</mark>名様</p></div></div>
+  
+  <div class="cta">
+    <a class="btn btn-line" href="#line"><span class="btn-main">LINEで空き状況を確認する</span><span class="btn-sub">メッセージを送るだけ。かんたん1分</span></a>
+    <a class="btn btn-tel" href="tel:0362641233"><span class="btn-main">電話で予約する</span><span class="btn-sub">03-6264-1233（受付 9:00〜21:00）</span></a>
+    <p class="cta-note">※施術中はお電話に出られないことがあります。折り返しご連絡いたします。</p>
+  </div>
+</section>
+
+<section id="faq" class="sec sec-faq alt">
+  <h2>よくあるご質問</h2>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>痛みが強くても受けられますか？</span></p><p class="a"><span class="ic">A</span><span>はい。お体の状態を確認しながら、痛みの強さに合わせて施術いたします。<mark class="tbd">【表現を確認】</mark></span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>手術をすすめられています。相談できますか？</span></p><p class="a"><span class="ic">A</span><span>はい、ご相談ください。手術を受けるかどうかは、主治医の先生とよくご相談のうえ、ご本人が判断されることが大切です。当院ではお体の状態をお伝えし、できることをご提案いたします。</span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>来院日は年明けでも大丈夫ですか？</span></p><p class="a"><span class="ic">A</span><span>はい。お申し込みが期限内であれば、ご来院は<mark class="tbd">【2027年1月31日(日)】</mark>までのご都合のよい日で大丈夫です。<mark class="tbd">【年末年始の休診日を確認】</mark></span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>保険は使えますか？</span></p><p class="a"><span class="ic">A</span><span>保険適用外の施術となります。</span></p></div>
+</section>
+
+<section id="access" class="sec sec-access">
+  <h2>アクセス</h2>
+  <div class="ph"><span><mark class="tbd">【Googleマップ埋め込み】</mark>＋<mark class="tbd">【入口・ビル外観の写真】</mark></span></div>
+  <table><tr><th>院名</th><td>整痛院ふっか 銀座院</td></tr><tr><th>住所</th><td>〒104-0061 東京都中央区銀座3丁目13-19 ACN銀座ビルディング3F</td></tr><tr><th>最寄り駅</th><td>東銀座駅 3番出口 徒歩2分／新富町駅 徒歩4分／銀座駅 徒歩7分</td></tr><tr><th>受付時間</th><td>受付 9:00〜21:00（不定休）</td></tr><tr><th>電話</th><td>03-6264-1233</td></tr><tr><th>駐車場</th><td>専用駐車場はございません</td></tr></table>
+</section>
+
+<section id="ps" class="sec sec-ps alt">
+  
+  <p class="ps"><b>P.S.</b>次のお正月を、どこで迎えたいですか？ 石段の下のベンチか、それとも——。年内のご案内は、12月19日(土)23:59で締め切ります。（院長 髙橋）</p>
+  <p class="ps"><b>P.P.S.</b>先着<mark class="tbd">【10】</mark>名様に達した時点で、期限前でも受付を終了いたします。</p>
+  
+  <div class="cta">
+    <a class="btn btn-line" href="#line"><span class="btn-main">LINEで空き状況を確認する</span><span class="btn-sub">メッセージを送るだけ。かんたん1分</span></a>
+    <a class="btn btn-tel" href="tel:0362641233"><span class="btn-main">電話で予約する</span><span class="btn-sub">03-6264-1233（受付 9:00〜21:00）</span></a>
+    <p class="cta-note">※施術中はお電話に出られないことがあります。折り返しご連絡いたします。</p>
+  </div>
+</section>
+<footer>© 整痛院ふっか 銀座院<br>※本ページはデザインイメージです。物語はフィクションです。写真・黄色ハイライト部分は差し替え／確認が必要です。</footer>
+<nav class="sticky"><a class="s-line" href="#line">LINEで予約・相談</a><a class="s-tel" href="tel:0362641233">電話する</a></nav>
+</body>
+</html>
