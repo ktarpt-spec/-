@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【デザインイメージ】整痛院ふっか 銀座院｜年内限定 初回500円</title>
+<style>
+:root{
+  --bg:#fffaf3; --alt:#f6eee4; --card:#ffffff; --ink:#3b302b; --ink2:#6b5d55; --line:#e6d9cb;
+  --accent:#b4503a; --accent-soft:#f8e4da; --teal:#2f5d62; --line-green:#06c755; --tbd:#fff1a8;
+}
+*{box-sizing:border-box}
+html{background:#e9e2d8}
+body{margin:0 auto;max-width:480px;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","IPAPGothic","Yu Gothic",Meiryo,sans-serif;
+  font-size:17px;line-height:1.9;letter-spacing:.02em;padding-bottom:96px;-webkit-text-size-adjust:100%}
+mark.tbd{background:var(--tbd);color:inherit;padding:0 2px;border-radius:2px}
+.sec{padding:44px 22px}
+.sec.alt{background:var(--alt)}
+h1{font-size:34px;line-height:1.45;margin:6px 0 14px;letter-spacing:.04em;color:var(--ink)}
+h2{font-size:23px;line-height:1.6;text-align:center;margin:0 0 26px;color:var(--teal)}
+h2::after{content:"";display:block;width:40px;height:3px;background:var(--accent);margin:14px auto 0;border-radius:2px}
+h3{font-size:18px;line-height:1.6;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 18px}
+.badge{background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:9px 12px;border-radius:999px;line-height:1.5;margin:0 0 18px}
+.eyebrow{display:inline-block;color:var(--teal);font-weight:700;border-bottom:2px solid var(--teal);margin-bottom:6px;font-size:16px}
+.lead{font-size:19px;font-weight:700;line-height:1.75}
+.ph{border:2px dashed #cdbba8;background:repeating-linear-gradient(135deg,#f3e9dd 0 10px,#efe3d5 10px 20px);border-radius:14px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--ink2);font-size:14px;margin:6px 0 22px}
+.note{font-size:14px;color:var(--ink2);line-height:1.7}
+.point{background:var(--card);border-left:5px solid var(--accent);padding:14px 16px;font-weight:700;border-radius:0 10px 10px 0}
+blockquote{margin:0 0 18px;background:var(--card);border-radius:12px;padding:16px 18px;color:var(--ink);font-weight:500;border:1px solid var(--line)}
+.sign{font-weight:700;color:var(--teal);font-size:15px}
+.check{list-style:none;margin:0 0 20px;padding:0}
+.check li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 48px;margin-bottom:10px;line-height:1.65}
+.check li::before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border:2px solid var(--accent);border-radius:5px;color:var(--accent);font-weight:900;font-size:15px;line-height:19px;text-align:center}
+.feature{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.feature .no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.feature p{margin:0;font-size:16px;color:var(--ink2);line-height:1.8}
+.voice{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:#efe3d5;border:2px dashed #cdbba8;font-size:12px;color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.vbody{flex:1}
+.who{font-weight:700;margin:0 0 8px;font-size:15px}
+.lines i{display:block;height:9px;background:#eee4d9;border-radius:5px;margin-bottom:8px}
+.lines i:nth-child(3){width:65%}
+.src{font-size:12px;color:var(--ink2);margin:6px 0 0;line-height:1.6}
+.steps{list-style:none;margin:0 0 16px;padding:0;position:relative}
+.steps li{display:flex;gap:14px;padding-bottom:16px;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.sn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps p{margin:0;font-size:15px;color:var(--ink2);line-height:1.7}
+.offer{background:var(--card);border:3px solid var(--accent);border-radius:16px;padding:18px 18px 8px;margin:4px 0 20px;box-shadow:0 6px 18px rgba(180,80,58,.12)}
+.offer-label{background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center;border-radius:8px;padding:6px;font-size:16px}
+.offer-includes{font-size:14px;color:var(--ink2);text-align:center;margin:10px 0 0}
+.offer-price{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.regular{font-size:14px;color:var(--ink2);text-decoration:line-through}
+.arrow{color:var(--accent);font-size:13px}
+.now{color:var(--accent);font-weight:700;font-size:20px;line-height:1}
+.now b{font-size:56px;letter-spacing:0}
+.now small{font-size:13px;color:var(--ink2);font-weight:400}
+.offer-points{list-style:none;padding:0;margin:8px 0 6px}
+.offer-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;padding:7px 0;border-top:1px dashed var(--line)}
+.pt{flex:none;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-top:3px}
+.cta{margin:8px 0 6px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;padding:13px 10px;margin-bottom:12px;min-height:68px}
+.btn-main{font-size:19px;font-weight:700;line-height:1.4}
+.btn-sub{font-size:13px;line-height:1.4;margin-top:2px}
+.btn-line{background:var(--line-green);color:#fff;box-shadow:0 4px 0 #04a045}
+.btn-tel{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.cta-note{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:0}
+.guarantee{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:18px}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:14px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;outline:2px solid var(--teal);outline-offset:3px}
+.guarantee p{margin:0;font-size:15px;line-height:1.75}
+.qa{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+.qa p{display:flex;gap:10px;margin:0;line-height:1.7}
+.qa .q{font-weight:700;margin-bottom:8px}
+.qa .a{font-size:15.5px;color:var(--ink2)}
+.qa .ic{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qa .q .ic{background:var(--teal)}
+.qa .a .ic{background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{width:5.5em;color:var(--teal);white-space:nowrap}
+.sec-fv{padding-top:22px}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;max-width:480px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.96);border-top:1px solid var(--line);z-index:10}
+.sticky a{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 4px;font-size:16px}
+.sticky .s-line{background:var(--line-green);color:#fff;flex:1.4}
+.sticky .s-tel{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
+</style>
+</head>
+<body>
+
+<section id="fv" class="sec sec-fv">
+  
+  <div class="badge">年内限定｜12月19日(土)23:59まで<br>銀座院 先着<mark class="tbd">【10】</mark>名様</div>
+  <p class="eyebrow">腰痛・股関節痛でお悩みの、50代からの女性へ</p>
+  <h1>「年のせい」と<br>あきらめる前に。</h1>
+  <p class="lead">腰と股関節の痛み。本当の原因を、90分かけて一緒に探しませんか？</p>
+  <div class="ph"><span><mark class="tbd">【写真】</mark>髙橋院長と天白さんが並んだ笑顔の写真（明るい院内）</span></div>
+  
+  <div class="offer">
+    <div class="offer-label">初回90分　検査＋施術</div>
+    
+    <div class="offer-price">
+      <span class="regular">通常<mark class="tbd">【○,○○○】</mark>円</span>
+      <span class="arrow">▶</span>
+      <span class="now"><b>500</b>円<small>（税込）</small></span>
+    </div>
+    <ul class="offer-points">
+      <li><span class="pt">保証</span><span>全額返金保証つき</span></li>
+      
+      <li><span class="pt">期限</span><span>12月19日(土)23:59まで</span></li>
+      <li><span class="pt">人数</span><span>先着【10】名様</span></li>
+      
+    </ul>
+  </div>
+  
+  <div class="cta">
+    <a class="btn btn-line" href="#line"><span class="btn-main">LINEで空き状況を確認する</span><span class="btn-sub">メッセージを送るだけ。かんたん1分</span></a>
+    <a class="btn btn-tel" href="tel:0362641233"><span class="btn-main">電話で予約する</span><span class="btn-sub">03-6264-1233（受付 9:00〜21:00）</span></a>
+    <p class="cta-note">※施術中はお電話に出られないことがあります。折り返しご連絡いたします。</p>
+  </div>
+  <p class="note">湿布・痛み止め・電気治療で変わらなかった方こそ、ご相談ください。</p>
+</section>
+
+<section id="check" class="sec sec-check alt">
+  <h2>ひとつでも当てはまったら、<br>この先を読んでみてください</h2>
+  <ul class="check"><li>朝起きると腰が固まったようで、動き出すまでがつらい</li><li>立ち上がりや歩き始めに、脚の付け根（股関節）がズキッと痛む</li><li>靴下をはく、足の爪を切る姿勢がつらくなってきた</li><li>長く歩くと痛むので、買い物や旅行を控えるようになった</li><li>病院で「年齢のせい」と言われ、湿布と痛み止めだけで様子を見ている</li><li>手術をすすめられたけれど、できれば避けたいと思っている</li></ul>
+  <p>そのお悩み、「年だから仕方ない」とあきらめるのは、まだ早いかもしれません。</p>
+</section>
+
+<section id="why" class="sec sec-why">
+  <h2>痛い場所だけをケアしても、<br>痛みをくり返してしまう理由</h2>
+  <p>腰と股関節は、骨盤をはさんでつながっています。股関節の動きが硬くなると、そのぶん腰が無理をして動き、腰が痛む。腰をかばう姿勢が続くと、今度は股関節に負担がかかる──。</p>
+  <p class="point">「痛みが出ている場所」と「痛みをつくっている原因」が、別のところにあることは少なくありません。</p>
+  <p>マッサージや湿布でその場は楽になっても、原因が残っていれば痛みは戻ってきます。ふっか銀座院では、まず90分かけて、あなたの痛みの原因を探すことから始めます。</p>
+  <div class="ph"><span><mark class="tbd">【図解】</mark>腰・骨盤・股関節のつながりを示すシンプルなイラスト</span></div>
+</section>
+
+<section id="letter" class="sec sec-letter alt">
+  <h2>年内に、どうしても<br>お伝えしたいことがあります</h2>
+  <div class="ph"><span><mark class="tbd">【写真】</mark>髙橋院長のバストアップ（白衣・やわらかい表情）</span></div>
+  <p class="sign">整痛院ふっか 銀座院 院長　髙橋 翼（柔道整復師）</p>
+  <p>はじめまして。銀座院 院長の髙橋翼です。</p>
+  <p>銀座院には「どこに行っても良くならなかった」という方が多くいらっしゃいます。お話をうかがっていると、よくこんな言葉を耳にします。</p>
+  <blockquote>「孫と一緒に、公園を歩きたい」<br>「友人との旅行を、あきらめたくない」<br>「お正月くらいは、痛みを気にせず過ごしたい」</blockquote>
+  <p>どれも、本当にささやかな願いです。私は柔道整復師として<mark class="tbd">【13】</mark>年、痛みと向き合ってきました。その中で確信しているのは、痛みには“理由”があるということ。理由がわかれば、やるべきことが見えてきます。</p>
+  <p>年末は、寒さと忙しさで痛みが強くなりやすい時期です。だからこそ年内に一度、ご自身の体の状態を知っていただきたい。そう考えて今回、10名様限定で、初回の検査と施術を500円でお受けすることにしました。</p>
+  <p>新しい年を、痛みを気にせず迎えるための第一歩。銀座院でお手伝いさせてください。</p>
+</section>
+
+<section id="staff" class="sec sec-staff">
+  <h2>女性スタッフも在籍しています</h2>
+  <div class="ph"><span><mark class="tbd">【写真】</mark>天白さんの笑顔の写真</span></div>
+  <p class="sign">天白 雅美（MSMメソッド認定）</p>
+  <p>宮崎県で腰痛専門の整体院を開業し、4店舗を展開。銀座院の立ち上げメンバーとして施術を担当しています。</p>
+  <blockquote>体の痛みは、ご家族にもなかなかわかってもらえないものです。「こんなこと聞いていいのかな」ということも、遠慮なくお話しください。一緒に、痛みの原因を探していきましょう。<mark class="tbd">【天白さんご本人の確認後に掲載】</mark></blockquote>
+  <p class="note">女性スタッフをご希望の方は、お申し込み時にお伝えください。<mark class="tbd">【指名対応の可否を確認】</mark></p>
+</section>
+
+<section id="features" class="sec sec-features alt">
+  <h2>ふっか銀座院が<br>大切にしている3つのこと</h2>
+  <div class="feature"><div class="no">01</div><div><h3>90分のマンツーマン検査で「原因」を探します</h3><p>姿勢・歩き方・関節の動きを細かく確認し、痛みの原因を見つけてから施術します。</p></div></div>
+  <div class="feature"><div class="no">02</div><div><h3>腰と股関節を“セット”で見ます</h3><p>痛む場所だけでなく、骨盤・股関節・背骨のつながりから、体全体のバランスを整えます（MSMメソッド）。</p></div></div>
+  <div class="feature"><div class="no">03</div><div><h3>ご自宅でできるセルフケアまでお伝えします</h3><p>通院の合間もご自身で体を整えられるよう、お一人おひとりに合ったセルフケアをお伝えします。</p></div></div>
+</section>
+
+<section id="voice" class="sec sec-voice">
+  <h2>実際に通われている皆さまの声</h2>
+  <div class="voice"><div class="avatar">写真</div><div class="vbody"><p class="who">50代 女性　Sさん（股関節痛）</p><div class="lines"><i></i><i></i><i></i></div><p class="src">ここに実際のお客様の声（本文・写真）を掲載 <mark class="tbd">【既存LP「手術回避」掲載の声を転載】</mark></p></div></div>
+  <div class="voice"><div class="avatar">写真</div><div class="vbody"><p class="who">50代 女性　H様（坐骨神経痛）</p><div class="lines"><i></i><i></i><i></i></div><p class="src">ここに実際のお客様の声（本文・写真）を掲載 <mark class="tbd">【既存LP掲載の声を転載】</mark></p></div></div>
+  <div class="voice"><div class="avatar">写真</div><div class="vbody"><p class="who">70代 女性　K様（脊柱管狭窄症）</p><div class="lines"><i></i><i></i><i></i></div><p class="src">ここに実際のお客様の声（本文・写真）を掲載 <mark class="tbd">【既存LP掲載の声を転載】</mark></p></div></div>
+  <p class="note">※個人の感想であり、効果を保証するものではありません。</p>
+</section>
+
+<section id="flow" class="sec sec-flow alt">
+  <h2>初回90分の流れ</h2>
+  <ol class="steps"><li><span class="sn">1</span><div><b>カウンセリング</b><p>お悩みや生活のご様子を、じっくりうかがいます</p></div></li><li><span class="sn">2</span><div><b>検査</b><p>姿勢・歩き方・関節の動きを確認します</p></div></li><li><span class="sn">3</span><div><b>原因のご説明</b><p>検査の結果と、痛みの原因をわかりやすくお伝えします</p></div></li><li><span class="sn">4</span><div><b>施術</b><p>原因に合わせて、体のバランスを整えます</p></div></li><li><span class="sn">5</span><div><b>セルフケア指導</b><p>ご自宅でできるケアをお伝えします</p></div></li><li><span class="sn">6</span><div><b>今後のご提案</b><p>ご希望の方にだけ、今後のプランをご提案します</p></div></li></ol>
+  <p class="note">動きやすい服装でお越しください。<mark class="tbd">【着替え貸出の有無を確認】</mark></p>
+</section>
+
+<section id="offer" class="sec sec-offer">
+  <h2>年内限定｜銀座院 先着10名様</h2>
+  
+  <div class="offer offer-detail">
+    <div class="offer-label">初回90分　検査＋施術</div>
+    <p class="offer-includes">カウンセリング・検査・原因のご説明・施術・セルフケア指導まで</p>
+    <div class="offer-price">
+      <span class="regular">通常<mark class="tbd">【○,○○○】</mark>円</span>
+      <span class="arrow">▶</span>
+      <span class="now"><b>500</b>円<small>（税込）</small></span>
+    </div>
+    <ul class="offer-points">
+      <li><span class="pt">保証</span><span>全額返金保証つき</span></li>
+      <li><span class="pt">特典</span><span>『股関節痛ハンドブック』＋非公開動画「股関節セルフケア3選」<mark class="tbd">【提供可否を確認】</mark></span></li>
+      <li><span class="pt">期限</span><span>12月19日(土)23:59まで</span></li>
+      <li><span class="pt">人数</span><span>先着【10】名様</span></li>
+      <li><span class="pt">来院</span><span>ご来院は<mark class="tbd">【2027年1月31日(日)】</mark>までのご都合のよい日でOK</span></li>
+    </ul>
+  </div>
+  
+  <div class="cta">
+    <a class="btn btn-line" href="#line"><span class="btn-main">LINEで空き状況を確認する</span><span class="btn-sub">メッセージを送るだけ。かんたん1分</span></a>
+    <a class="btn btn-tel" href="tel:0362641233"><span class="btn-main">電話で予約する</span><span class="btn-sub">03-6264-1233（受付 9:00〜21:00）</span></a>
+    <p class="cta-note">※施術中はお電話に出られないことがあります。折り返しご連絡いたします。</p>
+  </div>
+</section>
+
+<section id="why500" class="sec sec-why500 alt">
+  <h2>「500円なんて、<br>何かあるのでは？」</h2>
+  <p>そう思われた方もいらっしゃるかもしれません。理由はふたつです。</p>
+  <div class="feature"><div class="no">1</div><div><h3>まずは体感して、ご自身で判断していただきたいから</h3><p>長く痛みに悩んできた方ほど「どうせここも同じでは」と感じていらっしゃいます。言葉で説明するより、一度ご自身の体で感じていただくのがいちばんだと考えています。</p></div></div>
+  <div class="feature"><div class="no">2</div><div><h3>年内に一人でも多くの方に、痛みの原因を知っていただきたいから</h3><p>寒さで痛みが強くなりやすい今だからこそ、ご自身の体の状態を知るきっかけにしていただきたいと考えています。</p></div></div>
+  <p>ただし、お一人に90分をかけるため、ご案内できるのは10名様までとさせていただきます。</p>
+</section>
+
+<section id="guarantee" class="sec sec-guarantee">
+  <h2>安心してお越しいただくために</h2>
+  <div class="guarantee"><div class="seal">全額<br>返金<br>保証</div><div><h3>全額返金保証</h3><p>万が一、初回の施術にご満足いただけなかった場合は、初回料金を全額お返しいたします。<mark class="tbd">【返金の条件・手続きを確認のうえ記載】</mark></p></div></div>
+  <ul class="check"><li>無理な回数券のおすすめはいたしません<mark class="tbd">【方針を確認】</mark></li><li>女性スタッフ在籍</li><li>東銀座駅から徒歩2分</li><li>完全予約制<mark class="tbd">【確認】</mark></li></ul>
+</section>
+
+<section id="faq" class="sec sec-faq alt">
+  <h2>よくあるご質問</h2>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>痛みが強くても受けられますか？</span></p><p class="a"><span class="ic">A</span><span>はい。お体の状態を確認しながら、痛みの強さに合わせて施術いたします。<mark class="tbd">【表現を確認】</mark></span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>手術をすすめられています。相談できますか？</span></p><p class="a"><span class="ic">A</span><span>はい、ご相談ください。手術を受けるかどうかは、主治医の先生とよくご相談のうえ、ご本人が判断されることが大切です。当院ではお体の状態をお伝えし、できることをご提案いたします。</span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>70代・80代でも大丈夫ですか？</span></p><p class="a"><span class="ic">A</span><span>はい。80代の方も通われています。お体の状態に合わせて施術いたします。</span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>保険は使えますか？</span></p><p class="a"><span class="ic">A</span><span>保険適用外の施術となります。</span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>来院日は年明けでも大丈夫ですか？</span></p><p class="a"><span class="ic">A</span><span>はい。お申し込みが期限内であれば、ご来院は<mark class="tbd">【2027年1月31日(日)】</mark>までのご都合のよい日で大丈夫です。<mark class="tbd">【年末年始の休診日を確認】</mark></span></p></div>
+  <div class="qa"><p class="q"><span class="ic">Q</span><span>支払い方法を教えてください。</span></p><p class="a"><span class="ic">A</span><span><mark class="tbd">【現金・クレジットカード等、対応している方法を記載】</mark></span></p></div>
+</section>
+
+<section id="closing" class="sec sec-closing">
+  <h2>痛みでやりたいことを<br>我慢する一年は、<br>今年で終わりにしませんか</h2>
+  <p>「もっと早く来ればよかった」。初めてご来院された方から、よくいただく言葉です。<mark class="tbd">【実際によく聞く言葉か確認】</mark></p>
+  <p>お正月を、そして新しい一年を、痛みを気にせず過ごすために。まずは90分、あなたの体の声を一緒に聞かせてください。</p>
+  <p class="sign">銀座院 院長　髙橋 翼</p>
+  <div class="badge">お申し込み期限 12月19日(土)23:59<br>先着<mark class="tbd">【10】</mark>名様</div>
+  
+  <div class="cta">
+    <a class="btn btn-line" href="#line"><span class="btn-main">LINEで空き状況を確認する</span><span class="btn-sub">メッセージを送るだけ。かんたん1分</span></a>
+    <a class="btn btn-tel" href="tel:0362641233"><span class="btn-main">電話で予約する</span><span class="btn-sub">03-6264-1233（受付 9:00〜21:00）</span></a>
+    <p class="cta-note">※施術中はお電話に出られないことがあります。折り返しご連絡いたします。</p>
+  </div>
+</section>
+
+<section id="access" class="sec sec-access alt">
+  <h2>アクセス</h2>
+  <div class="ph"><span><mark class="tbd">【Googleマップ埋め込み】</mark>＋<mark class="tbd">【入口・ビル外観の写真】</mark></span></div>
+  <table><tr><th>院名</th><td>整痛院ふっか 銀座院</td></tr><tr><th>住所</th><td>〒104-0061 東京都中央区銀座3丁目13-19 ACN銀座ビルディング3F</td></tr><tr><th>最寄り駅</th><td>東銀座駅 3番出口 徒歩2分／新富町駅 徒歩4分／銀座駅 徒歩7分</td></tr><tr><th>受付時間</th><td>受付 9:00〜21:00（不定休）</td></tr><tr><th>電話</th><td>03-6264-1233</td></tr><tr><th>駐車場</th><td>専用駐車場はございません</td></tr></table>
+</section>
+<footer>© 整痛院ふっか 銀座院<br>※本ページはデザインイメージです。写真・お客様の声・黄色ハイライト部分は差し替え／確認が必要です。</footer>
+<nav class="sticky"><a class="s-line" href="#line">LINEで予約・相談</a><a class="s-tel" href="tel:0362641233">電話する</a></nav>
+</body>
+</html>
