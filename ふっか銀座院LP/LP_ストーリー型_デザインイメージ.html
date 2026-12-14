@@ -54,7 +54,7 @@ blockquote{margin:0 0 18px;background:var(--card);border-radius:12px;padding:16p
 .offer-label{background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center;border-radius:8px;padding:6px;font-size:16px}
 .offer-includes{font-size:14px;color:var(--ink2);text-align:center;margin:10px 0 0}
 .offer-price{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
-.regular{font-size:14px;color:var(--ink2);text-decoration:line-through}
+.regular{font-size:14px;color:var(--ink2)}.regular s{text-decoration:line-through}
 .arrow{color:var(--accent);font-size:13px}
 .now{color:var(--accent);font-weight:700;font-size:20px;line-height:1}
 .now b{font-size:56px;letter-spacing:0}
@@ -117,6 +117,21 @@ th{width:5.5em;color:var(--teal);white-space:nowrap}
 .ps b{font-family:var(--sans);color:var(--accent);margin-right:8px}
 .sec-you .sign,.sec-ps .sign{text-align:right}
 .sec-you .sign{font-family:var(--serif)}
+
+.caption{font-family:var(--serif);font-size:14px;color:var(--ink2);line-height:1.75;margin:-8px 0 20px;padding-left:10px;border-left:2px solid var(--line)}
+.drop::first-letter{float:left;font-size:3.3em;line-height:1;margin:8px 8px 0 0;color:var(--accent);font-weight:700}
+.panel{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel li{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-size:15px;line-height:1.5;font-weight:700;color:var(--teal);display:flex;align-items:center;justify-content:center;min-height:62px}
+.coupon{margin:4px 0 22px}
+.coupon-cut{font-size:12px;color:var(--ink2);text-align:right;margin-bottom:4px}
+.coupon-in{border:3px dashed var(--accent);border-radius:12px;background:#fff;padding:16px 18px 12px}
+.coupon-t{text-align:center;font-size:22px;font-weight:700;color:var(--accent);margin:0}
+.coupon-c{text-align:center;font-size:13px;color:var(--ink2);margin:0 0 12px}
+.coupon-lead{background:var(--accent-soft);border-radius:8px;text-align:center;font-weight:700;padding:8px;font-size:15.5px;margin:0 0 12px}
+.coupon-row{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px;font-size:14.5px}
+.coupon-row span{flex:none}
+.coupon-row i{flex:1;border-bottom:1px solid #bba;height:1px;margin-bottom:6px}
+.coupon-f{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:6px 0 0}
 footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
 </style>
 </head>
@@ -124,7 +139,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
 
 <section id="top" class="sec sec-top letter">
   
-  <div class="badge">年内限定｜12月19日(土)23:59まで<br>銀座院 先着<mark class="tbd">【10】</mark>名様</div>
+  <div class="badge">年内限定｜12月17日(木)23:59まで<br>銀座院 先着<mark class="tbd">【10】</mark>名様</div>
   <p class="eyebrow">崖っぷち主婦の、小さな逆転物語</p>
   <h1>「ばあば、<br>来なくていいよ」</h1>
   <p class="lead">孫のやさしい一言に泣いた62歳の私が、もう一度、笑って歩き出すまで。</p>
@@ -261,14 +276,14 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
     <div class="offer-label">初回90分　検査＋施術</div>
     <p class="offer-includes">カウンセリング・検査・原因のご説明・施術・セルフケア指導まで</p>
     <div class="offer-price">
-      <span class="regular">通常<mark class="tbd">【○,○○○】</mark>円</span>
+      <span class="regular">通常 <s>12,000円</s></span>
       <span class="arrow">▶</span>
       <span class="now"><b>500</b>円<small>（税込）</small></span>
     </div>
     <ul class="offer-points">
       <li><span class="pt">保証</span><span>全額返金保証つき</span></li>
       <li><span class="pt">特典</span><span>『股関節痛ハンドブック』＋非公開動画「股関節セルフケア3選」<mark class="tbd">【提供可否を確認】</mark></span></li>
-      <li><span class="pt">期限</span><span>12月19日(土)23:59まで</span></li>
+      <li><span class="pt">期限</span><span>12月17日(木)23:59まで</span></li>
       <li><span class="pt">人数</span><span>先着<mark class="tbd">【10】</mark>名様</span></li>
       <li><span class="pt">来院</span><span>ご来院は<mark class="tbd">【2027年1月31日(日)】</mark>までのご都合のよい日でOK</span></li>
     </ul>
@@ -324,7 +339,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:20px}
 
 <section id="ps" class="sec sec-ps alt">
   
-  <p class="ps"><b>P.S.</b>年内のご案内は、12月19日(土)23:59で締め切ります。あなたにとっても「あの日、行ってみてよかった」と思える一日になるよう、心を込めてお待ちしています。（院長 髙橋）</p>
+  <p class="ps"><b>P.S.</b>年内のご案内は、12月17日(木)23:59で締め切ります。あなたにとっても「あの日、行ってみてよかった」と思える一日になるよう、心を込めてお待ちしています。（院長 髙橋）</p>
   <p class="ps"><b>P.P.S.</b>先着<mark class="tbd">【10】</mark>名様に達した時点で、期限前でも受付を終了いたします。</p>
   
   <div class="cta">
